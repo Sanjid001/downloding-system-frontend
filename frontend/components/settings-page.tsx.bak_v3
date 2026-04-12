@@ -1,0 +1,1312 @@
+"use client"
+
+import { useState, type ReactNode } from "react"
+import {
+  FolderOpen,
+  Play,
+  Cookie,
+  Server,
+  ChevronDown,
+  Save,
+  RotateCcw,
+  Settings2,
+  Download,
+  Subtitles,
+  Languages,
+  Brain,
+  Volume2,
+  Cpu,
+  Wifi,
+  Shield,
+  Zap,
+  HardDrive,
+  Bug,
+  Trash2,
+  MonitorSpeaker,
+  SlidersHorizontal,
+  Mic,
+  AudioWaveform,
+  FileVideo,
+  type LucideIcon,
+} from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Slider } from "@/components/ui/slider"
+import { PageHeader } from "@/components/page-header"
+import { cn } from "@/lib/utils"
+
+/* ═══════════════════════════════════════════════════════ */
+/*            REUSABLE PRIMITIVES (FUTURE-PROOF)           */
+/* ═══════════════════════════════════════════════════════ */
+
+/* ───── Toggle Switch ───── */
+function Toggle({
+  enabled,
+  onChange,
+  size = "default",
+}: {
+  enabled: boolean
+  onChange: (val: boolean) => void
+  size?: "default" | "sm"
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={enabled}
+      onClick={() => onChange(!enabled)}
+      className={cn(
+        "relative inline-flex shrink-0 items-center rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        size === "sm" ? "h-5 w-9" : "h-6 w-11",
+        enabled
+          ? "bg-primary shadow-[0_0_12px_oklch(0.80_0.16_85_/_0.3)]"
+          : "bg-muted-foreground/20"
+      )}
+    >
+      <span
+        className={cn(
+          "inline-block rounded-full transition-all duration-300",
+          size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4",
+          enabled
+            ? cn(
+              "bg-primary-foreground",
+              size === "sm" ? "translate-x-[18px]" : "translate-x-[22px]"
+            )
+            : cn(
+              "bg-foreground/60",
+              "translate-x-[3px]"
+            )
+        )}
+      />
+    </button>
+  )
+}
+
+/* ───── Select Dropdown ───── */
+function Select({
+  value,
+  onChange,
+  options,
+  className,
+  disabled = false,
+}: {
+  value: string
+  onChange: (val: string) => void
+  options: { value: string; label: string }[]
+  className?: string
+  disabled?: boolean
+}) {
+  return (
+    <div className={cn("relative group", className)}>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        disabled={disabled}
+        className={cn(
+          "w-full appearance-none h-9 rounded-lg bg-secondary/80 border border-border text-sm text-foreground pl-3 pr-8 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary/50 transition-all duration-200 hover:border-primary/30 hover:bg-secondary",
+          disabled && "opacity-60 cursor-not-allowed"
+        )}
+      >
+        {options.map((opt) => (
+          <option key={opt.value} value={opt.value}>
+            {opt.label}
+          </option>
+        ))}
+      </select>
+      <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none transition-transform group-focus-within:text-primary" />
+    </div>
+  )
+}
+
+/* ───── Section Card ───── */
+function SectionCard({
+  title,
+  icon: Icon,
+  description,
+  badge,
+  children,
+  delay = 0,
+}: {
+  title: string
+  icon: LucideIcon
+  description?: string
+  badge?: string
+  children: ReactNode
+  delay?: number
+}) {
+  return (
+    <div
+      className="settings-section glow-border rounded-xl border border-border bg-card/70 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-border/80"
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      <div className="px-6 py-4 border-b border-border/60 flex items-center gap-3">
+        <div className="flex items-center justify-center h-8 w-8 rounded-lg bg-primary/10 text-primary">
+          <Icon className="h-4 w-4" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2">
+            <h3 className="text-sm font-semibold tracking-tight text-foreground">{title}</h3>
+            {badge && (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-primary/15 text-primary border border-primary/20">
+                {badge}
+              </span>
+            )}
+          </div>
+          {description && (
+            <p className="text-xs text-muted-foreground mt-0.5">{description}</p>
+          )}
+        </div>
+      </div>
+      <div className="px-6 py-5 space-y-4">{children}</div>
+    </div>
+  )
+}
+
+/* ───── Setting Row ───── */
+function SettingRow({
+  label,
+  description,
+  children,
+  indent = false,
+}: {
+  label: string
+  description?: string
+  children: ReactNode
+  indent?: boolean
+}) {
+  return (
+    <div className={cn("flex items-center justify-between gap-6", indent && "pl-8 relative before:absolute before:left-4 before:top-1/2 before:-translate-y-1/2 before:h-4 before:w-px before:bg-border")}>
+      <div className="min-w-0">
+        <p className={cn("text-sm text-foreground", indent ? "font-normal text-foreground/80" : "font-medium")}>{label}</p>
+        {description && <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">{description}</p>}
+      </div>
+      <div className="shrink-0 flex items-center gap-3">{children}</div>
+    </div>
+  )
+}
+
+/* ───── Inline Toggle Row ───── */
+function InlineToggle({
+  label,
+  enabled,
+  onChange,
+  icon: Icon,
+}: {
+  label: string
+  enabled: boolean
+  onChange: (val: boolean) => void
+  icon?: LucideIcon
+}) {
+  return (
+    <label className={cn(
+      "flex items-center gap-2.5 px-3 py-2 rounded-lg border cursor-pointer transition-all duration-200",
+      enabled
+        ? "border-primary/30 bg-primary/5"
+        : "border-border/50 bg-secondary/30 hover:border-border"
+    )}>
+      <Toggle enabled={enabled} onChange={onChange} size="sm" />
+      {Icon && <Icon className={cn("h-3.5 w-3.5", enabled ? "text-primary" : "text-muted-foreground")} />}
+      <span className={cn("text-xs font-medium", enabled ? "text-foreground" : "text-muted-foreground")}>{label}</span>
+    </label>
+  )
+}
+
+/* ───── Divider ───── */
+function Divider() {
+  return <div className="h-px bg-border/50" />
+}
+
+/* ───── Status Indicator ───── */
+function StatusIndicator({ status, label }: { status: "connected" | "disconnected" | "loading"; label: string }) {
+  return (
+    <div className="flex items-center gap-2">
+      <div className={cn(
+        "h-2 w-2 rounded-full",
+        status === "connected" && "bg-success status-dot-pulse",
+        status === "disconnected" && "bg-destructive",
+        status === "loading" && "bg-warning animate-pulse"
+      )} />
+      <span className={cn(
+        "text-xs font-medium",
+        status === "connected" && "text-success",
+        status === "disconnected" && "text-destructive",
+        status === "loading" && "text-warning"
+      )}>{label}</span>
+    </div>
+  )
+}
+
+/* ───── TextInput ───── */
+function TextInput({ value, onChange, placeholder, className, mono = false }: {
+  value: string
+  onChange: (val: string) => void
+  placeholder?: string
+  className?: string
+  mono?: boolean
+}) {
+  return (
+    <input
+      type="text"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder={placeholder}
+      className={cn(
+        "h-9 rounded-lg bg-secondary/80 border border-border text-sm text-foreground px-3 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary/50 transition-all duration-200 hover:border-primary/30",
+        mono && "font-mono text-xs",
+        className
+      )}
+    />
+  )
+}
+
+/* ───── NumberInput ───── */
+function NumberInput({ value, onChange, placeholder, className }: {
+  value: string
+  onChange: (val: string) => void
+  placeholder?: string
+  className?: string
+}) {
+  return (
+    <input
+      type="number"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder={placeholder}
+      className={cn(
+        "h-9 rounded-lg bg-secondary/80 border border-border text-sm text-foreground px-3 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary/50 transition-all duration-200 hover:border-primary/30 font-mono",
+        className
+      )}
+    />
+  )
+}
+
+/* ───── FieldLabel ───── */
+function FieldLabel({ children }: { children: ReactNode }) {
+  return <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{children}</span>
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/*              MAIN SETTINGS PAGE                        */
+/* ═══════════════════════════════════════════════════════ */
+import { useEffect } from "react"
+import { nexusApi } from "@/lib/api"
+import { useDebouncedConfigUpdate } from "@/hooks/use-debounced-config"
+
+export function SettingsPage() {
+  const [saveState, setSaveState] = useState<"idle" | "saving" | "saved">("idle")
+  const [pathPulse, setPathPulse] = useState(false)
+  const [ollamaModels, setOllamaModels] = useState<{ value: string; label: string }[]>([{ value: "llama3", label: "llama3" }])
+  const [ollamaConnected, setOllamaConnected] = useState<"connected" | "disconnected" | "loading">("loading")
+  const [ttsVoices, setTtsVoices] = useState<{ id: string; name: string; engine: string; language?: string }[]>([])
+  const [whisperModels, setWhisperModels] = useState<{ value: string; label: string }[]>([])
+  const [whisperLanguages, setWhisperLanguages] = useState<{ value: string; label: string }[]>([])
+  const [storageStats, setStorageStats] = useState<{ temp_human?: string; log_human?: string; cache_human?: string; model_cache_human?: string; total_human?: string } | null>(null)
+  const [storageBusy, setStorageBusy] = useState(false)
+  const [previewText, setPreviewText] = useState("This is Cygnova TTS preview. Voice, speed, and pitch should match final dubbing output.")
+  const [previewState, setPreviewState] = useState<"idle" | "loading" | "ok" | "error">("idle")
+  const [previewError, setPreviewError] = useState("")
+  const scheduleConfigUpdate = useDebouncedConfigUpdate(500)
+  const [s, setS] = useState({
+    // General Download
+    default_output_dir: "downloads",
+    default_quality: "Best",
+    max_concurrent_downloads: 3,
+    max_threads: 8,
+    rate_limit: 0,
+
+    // Auto Subtitles
+    auto_subtitle: true,
+    premium_modern_subtitles: true,
+    preferred_subtitle_langs: ["en"],
+    whisper_model: "base",
+
+    // Auto Dubbing
+    auto_dub: false,
+    keep_transcript: false,
+    keep_audio: false,
+    keep_original_video: true,
+    keep_original_subtitle: true,
+    default_dub_language: "en",
+    auto_character_selection: false,
+
+    // Emotion Detection
+    emotion_detection: false,
+    emotion_sensitivity: [1.0],
+
+    // TTS Engine
+    tts_engine: "kokoro-tts",
+    dubbing_voice: "en-US-AriaNeural",
+    tts_speed: [1.0],
+    tts_pitch: [1.0],
+
+    // Local AI / Ollama
+    ollama_enabled: true,
+    ollama_endpoint: "http://localhost:11434",
+    ollama_model: "llama3",
+    whisper_device: "cuda",
+    whisper_quantization: "float16",
+    whisper_batch_size: 16,
+
+    // Browser Auth
+    use_cookies: false,
+    browser: "chrome",
+    cookie_status: "disconnected",
+
+    // Network
+    proxy_enabled: false,
+    proxy_url: "",
+    user_agent: "default",
+    retry_count: 3,
+    timeout: 60,
+
+    // Advanced
+    gpu_acceleration: true,
+    hardware_decoding: true,
+    power_profile: "auto",
+    launch_on_startup: false,
+    minimize_to_tray: false,
+    sound_notif: true,
+    desktop_notif: true,
+    auto_update: true,
+    debug_mode: false,
+    experimental_features: false,
+    log_level: "info",
+    cache_size: "0 GB",
+    auto_cleanup: true,
+  })
+
+  useEffect(() => {
+    nexusApi.getConfig().then(data => {
+      setS(prev => ({ ...prev, ...data }))
+    })
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    const loadWhisper = async () => {
+      try {
+        const [modelsRes, langsRes] = await Promise.all([
+          nexusApi.getWhisperModels(),
+          nexusApi.getWhisperLanguages(),
+        ])
+        if (!active) return
+        const models = Array.isArray(modelsRes?.installed_models) ? modelsRes.installed_models : []
+        setWhisperModels(models.map((m: string) => ({ value: String(m), label: String(m) })))
+        const langs = Array.isArray(langsRes?.languages) ? langsRes.languages : []
+        setWhisperLanguages(
+          langs.map((l: any) => ({
+            value: String(l.code || ""),
+            label: String(l.name || l.code || ""),
+          })).filter((l: any) => l.value)
+        )
+      } catch {
+        if (!active) return
+        setWhisperModels([])
+        setWhisperLanguages([])
+      }
+    }
+
+    const loadStorage = async () => {
+      try {
+        const stats = await nexusApi.getStorageStats()
+        if (!active) return
+        setStorageStats({
+          temp_human: stats?.temp_human,
+          log_human: stats?.log_human,
+          cache_human: stats?.cache_human,
+          model_cache_human: stats?.model_cache_human,
+          total_human: stats?.total_human,
+        })
+        if (stats?.total_human) {
+          setS((p) => ({ ...p, cache_size: stats.total_human }))
+        }
+      } catch {
+        if (!active) return
+        setStorageStats(null)
+      }
+    }
+
+    loadWhisper()
+    loadStorage()
+    const id = window.setInterval(loadStorage, 15000)
+    return () => {
+      active = false
+      window.clearInterval(id)
+    }
+  }, [])
+
+  const refreshOllamaStatus = () => {
+    setOllamaConnected("loading")
+    return nexusApi.getOllamaStatus()
+      .then((status) => {
+        const list = Array.isArray(status?.models) ? status.models : []
+        const normalized: Array<{ value: string; label: string }> = list
+          .map((m: any) => String(typeof m === "string" ? m : m?.name || m?.model || "").trim())
+          .filter(Boolean)
+          .map((name: string) => ({ value: name, label: name }))
+        if (normalized.length > 0) {
+          setOllamaModels(normalized)
+          setOllamaConnected("connected")
+          setS((prev) => {
+            if (!normalized.some((x: { value: string }) => x.value === prev.ollama_model)) {
+              nexusApi.updateConfig({ ollama_model: normalized[0].value }).catch(() => { })
+              return { ...prev, ollama_model: normalized[0].value }
+            }
+            return prev
+          })
+        } else {
+          setOllamaConnected("disconnected")
+        }
+      })
+      .catch(() => {
+        setOllamaConnected("disconnected")
+      })
+  }
+
+  useEffect(() => {
+    let active = true
+    refreshOllamaStatus().finally(() => {
+      if (!active) return
+    })
+    return () => { active = false }
+  }, [])
+
+  useEffect(() => {
+    nexusApi.getVoicesList(s.tts_engine)
+      .then((rows) => {
+        const mapped = (rows || []).map((v: any) => ({
+          id: String(v?.id || ""),
+          name: String(v?.name || v?.id || "unknown"),
+          engine: resolveEngineLabel(String(s.tts_engine)),
+          language: "",
+        })).filter((v: any) => v.id)
+        setTtsVoices(mapped)
+      })
+      .catch(() => setTtsVoices([]))
+  }, [s.tts_engine])
+
+  const u = (key: string, value: any) => {
+    setS((p) => {
+      const newState = { ...p, [key]: value }
+      // CYGNOVA FIX: debounce all settings writes to reduce request churn and aborted noise.
+      if (key === "dubbing_voice") {
+        scheduleConfigUpdate({ [key]: value, tts_voice: value })
+      } else {
+        scheduleConfigUpdate({ [key]: value })
+      }
+      return newState
+    })
+  }
+
+  const handleAutoSubtitleSetting = (enabled: boolean) => {
+    if (enabled) {
+      setS((p) => ({ ...p, auto_subtitle: true, auto_dub: false }))
+      nexusApi.updateConfig({ auto_subtitle: true, auto_dub: false })
+      return
+    }
+    u("auto_subtitle", false)
+  }
+
+  const handleAutoDubSetting = (enabled: boolean) => {
+    if (enabled) {
+      setS((p) => ({ ...p, auto_dub: true, auto_subtitle: false }))
+      nexusApi.updateConfig({ auto_dub: true, auto_subtitle: false })
+      return
+    }
+    u("auto_dub", false)
+  }
+
+  const triggerPathPulse = () => {
+    setPathPulse(true)
+    window.setTimeout(() => setPathPulse(false), 360)
+  }
+
+  const handleSelectDefaultPath = async () => {
+    try {
+      if (navigator.vibrate) {
+        navigator.vibrate(10)
+      }
+      triggerPathPulse()
+      const result = await nexusApi.selectFolder(s.default_output_dir)
+      if (result?.status === "ok" && result.path) {
+        u("default_output_dir", result.path)
+      }
+    } catch (err) {
+      console.warn("Default path selection failed:", err)
+    }
+  }
+
+  const handleClearCache = async () => {
+    if (storageBusy) return
+    setStorageBusy(true)
+    try {
+      const result = await nexusApi.cleanupStorage({ remove_logs_older_than_days: 7 })
+      const after = result?.after || {}
+      setStorageStats({
+        temp_human: after.temp_human,
+        log_human: after.log_human,
+        cache_human: after.cache_human,
+        model_cache_human: after.model_cache_human,
+        total_human: after.total_human,
+      })
+      if (after.total_human) {
+        u("cache_size", after.total_human)
+      }
+    } catch (err) {
+      console.warn("Storage cleanup failed:", err)
+    } finally {
+      setStorageBusy(false)
+    }
+  }
+
+  const handleReset = async () => {
+    if (confirm("Are you sure you want to reset all settings to defaults?")) {
+      const defaults = await nexusApi.resetConfig()
+      setS(prev => ({ ...prev, ...defaults }))
+    }
+  }
+
+  const handleSave = () => {
+    setSaveState("saving")
+    nexusApi.updateConfig(s)
+      .then(() => setSaveState("saved"))
+      .finally(() => {
+        setTimeout(() => setSaveState("idle"), 1500)
+      })
+  }
+
+  const handleLoadCookies = async () => {
+    try {
+      u("cookie_status", "loading")
+      const response = await nexusApi.loadCookies(String(s.browser || "chrome"))
+      if (response?.status === "ok") {
+        setS((prev) => ({ ...prev, use_cookies: true, cookie_status: "connected" }))
+        await nexusApi.updateConfig({ use_cookies: true, cookie_status: "connected", browser: s.browser })
+      } else {
+        u("cookie_status", "disconnected")
+      }
+    } catch {
+      u("cookie_status", "error")
+    }
+  }
+
+  const handlePreviewTts = async () => {
+    setPreviewError("")
+    setPreviewState("loading")
+    try {
+      const jsonPreview = await nexusApi.ttsPreview(String(s.tts_engine || "edge_tts"), String(s.dubbing_voice || ""), previewText)
+      if (jsonPreview?.status === "ok" && jsonPreview.audio_base64) {
+        const audio = new Audio(`data:${jsonPreview.mime || "audio/mpeg"};base64,${jsonPreview.audio_base64}`)
+        await audio.play()
+      } else {
+        const blob = await nexusApi.previewTts({
+          text: previewText,
+          tts_engine: s.tts_engine,
+          voice: s.dubbing_voice,
+          target_lang: s.default_dub_language,
+          speed: Number(s.tts_speed?.[0] ?? 1),
+          pitch: Number(s.tts_pitch?.[0] ?? 1),
+          emotion_detection: Boolean(s.emotion_detection),
+          emotion_sensitivity: Number(s.emotion_sensitivity?.[0] ?? 1),
+        })
+        const audioUrl = URL.createObjectURL(blob)
+        const audio = new Audio(audioUrl)
+        audio.onended = () => URL.revokeObjectURL(audioUrl)
+        await audio.play()
+      }
+      setPreviewState("ok")
+    } catch (err: any) {
+      setPreviewState("error")
+      setPreviewError(String(err?.message || "Preview failed"))
+    }
+  }
+
+  const resolveEngineLabel = (engineValue: string) => {
+    const normalized = String(engineValue || "").toLowerCase().replace(/\s+/g, "").replace(/-/g, "")
+    const map: Record<string, string> = {
+      "kokorotts": "Kokoro TTS",
+      "pipertts": "Piper Neural TTS",
+      "coquitts": "Coqui TTS (XTTS)",
+      "xttsv2": "Coqui TTS (XTTS)",
+      "edgetts": "Microsoft Edge TTS",
+      "openaitts": "Microsoft Edge TTS",
+      "elevenlabs": "Microsoft Edge TTS",
+      "gtts": "Google TTS (gTTS)",
+    }
+    return map[normalized] || engineValue
+  }
+
+  const activeEngineLabel = resolveEngineLabel(String(s.tts_engine))
+  const voicesForEngine = ttsVoices.filter((v) => v.engine === activeEngineLabel)
+  const voiceOptions = voicesForEngine.length
+    ? voicesForEngine.map((v) => ({ value: v.id, label: v.name }))
+    : [{ value: String(s.dubbing_voice), label: String(s.dubbing_voice) }]
+
+  useEffect(() => {
+    if (s.auto_character_selection) return
+    if (voicesForEngine.length === 0) return
+    const exists = voicesForEngine.some((v) => v.id === s.dubbing_voice)
+    if (!exists) {
+      u("dubbing_voice", voicesForEngine[0].id)
+    }
+  }, [s.tts_engine, s.auto_character_selection, s.dubbing_voice, ttsVoices])
+
+  let sectionDelay = 0
+  const nextDelay = () => { sectionDelay += 60; return sectionDelay }
+
+  return (
+    <div className="p-6 lg:p-8 max-w-[960px]">
+      <PageHeader title="Settings" description="Configure CYGNOVA preferences, AI engines, and system options" />
+
+      <div className="space-y-4">
+
+        {/* ═══ General Download ═══ */}
+        <SectionCard
+          title="General Download"
+          icon={Download}
+          description="Default quality, paths, and download limits"
+          delay={nextDelay()}
+        >
+          <SettingRow label="Default Quality" description="Preferred video quality for all downloads">
+            <Select
+              value={s.default_quality}
+              onChange={(v) => u("default_quality", v)}
+              className="w-40"
+              options={[
+                { value: "Best", label: "Best" },
+                { value: "2160p", label: "4K (2160p)" },
+                { value: "1080p", label: "1080p" },
+                { value: "720p", label: "720p" },
+                { value: "480p", label: "480p" },
+                { value: "audio", label: "Audio Only" },
+                { value: "video", label: "Video Only" },
+              ]}
+            />
+          </SettingRow>
+          <SettingRow label="Default Path" description={s.default_output_dir}>
+            <Button
+              variant="ghost"
+              size="sm"
+              className={cn(
+                "text-primary hover:text-primary hover:bg-primary/10 text-xs font-semibold gap-1.5",
+                pathPulse && "nexus-pulse-button"
+              )}
+              onClick={handleSelectDefaultPath}
+            >
+              <FolderOpen className="h-3.5 w-3.5" />
+              Change
+            </Button>
+          </SettingRow>
+          <Divider />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="space-y-1.5">
+              <FieldLabel>Concurrent Downloads</FieldLabel>
+              <Select
+                value={String(s.max_concurrent_downloads)}
+                onChange={(v) => u("max_concurrent_downloads", parseInt(v))}
+                options={[
+                  { value: "1", label: "1" },
+                  { value: "3", label: "3 (Default)" },
+                  { value: "5", label: "5" },
+                  { value: "10", label: "10" },
+                ]}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <FieldLabel>Threads per Download</FieldLabel>
+              <Select
+                value={String(s.max_threads)}
+                onChange={(v) => u("max_threads", parseInt(v))}
+                options={[
+                  { value: "4", label: "4 Threads" },
+                  { value: "8", label: "8 Threads" },
+                  { value: "16", label: "16 Threads" },
+                  { value: "32", label: "32 Threads" },
+                ]}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <FieldLabel>Speed Limit (MB/s)</FieldLabel>
+              <NumberInput value={String(s.rate_limit)} onChange={(v) => u("rate_limit", parseInt(v))} placeholder="0 = unlimited" className="w-full" />
+            </div>
+          </div>
+        </SectionCard>
+
+        {/* ═══ Auto Subtitles ═══ */}
+        <SectionCard
+          title="Auto Subtitles"
+          icon={Subtitles}
+          description="Automatic subtitle generation with Whisper AI"
+          delay={nextDelay()}
+        >
+          <SettingRow label="Enable Auto Subtitle Generation" description="Auto-generate subtitles for every download">
+            <Toggle enabled={s.auto_subtitle} onChange={handleAutoSubtitleSetting} />
+          </SettingRow>
+          <SettingRow label="Premium Modern Subtitles (ASS)" description="Rich styled format with animations and effects" indent>
+            <Toggle enabled={s.premium_modern_subtitles} onChange={(v) => u("premium_modern_subtitles", v)} />
+          </SettingRow>
+          <Divider />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <FieldLabel>Target Language</FieldLabel>
+              <Select
+                value={s.preferred_subtitle_langs[0] || "en"}
+                onChange={(v) => u("preferred_subtitle_langs", [v])}
+                options={[
+                  { value: "auto", label: "Auto Detect" },
+                  ...(whisperLanguages.length > 0
+                    ? whisperLanguages
+                    : [
+                        { value: "en", label: "English" },
+                        { value: "bn", label: "Bengali" },
+                        { value: "hi", label: "Hindi" },
+                        { value: "es", label: "Spanish" },
+                        { value: "fr", label: "French" },
+                        { value: "ja", label: "Japanese" },
+                        { value: "ko", label: "Korean" },
+                        { value: "zh", label: "Chinese" },
+                        { value: "ar", label: "Arabic" },
+                        { value: "de", label: "German" },
+                      ]),
+                ]}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <FieldLabel>Whisper Model</FieldLabel>
+              <Select
+                value={s.whisper_model}
+                onChange={(v) => u("whisper_model", v)}
+                options={
+                  whisperModels.length > 0
+                    ? whisperModels.map((m) => ({
+                        value: m.value,
+                        label: m.label,
+                      }))
+                    : [
+                        { value: "turbo", label: "Turbo" },
+                        { value: "large-v3", label: "Large v3 (Best)" },
+                        { value: "base", label: "Base" },
+                      ]
+                }
+              />
+            </div>
+          </div>
+        </SectionCard>
+
+        {/* ═══ Auto Dubbing ═══ */}
+        <SectionCard
+          title="Auto Dubbing"
+          icon={Languages}
+          description="AI-powered automatic voice dubbing"
+          delay={nextDelay()}
+        >
+          <SettingRow label="Enable Auto Dubbing" description="Automatically dub audio into target language">
+            <Toggle enabled={s.auto_dub} onChange={handleAutoDubSetting} />
+          </SettingRow>
+          <div className="flex flex-wrap items-center gap-2">
+            <InlineToggle label="Auto Character Selection" enabled={s.auto_character_selection} onChange={(v) => u("auto_character_selection", v)} icon={Mic} />
+            <InlineToggle label="Keep Transcript" enabled={s.keep_transcript} onChange={(v) => u("keep_transcript", v)} icon={Subtitles} />
+            <InlineToggle label="Keep Audio (Original Only)" enabled={s.keep_audio} onChange={(v) => u("keep_audio", v)} icon={Volume2} />
+            <InlineToggle label="Keep Original Video" enabled={Boolean((s as any).keep_original_video)} onChange={(v) => u("keep_original_video", v)} icon={FileVideo} />
+            <InlineToggle label="Keep Original Subtitle" enabled={Boolean((s as any).keep_original_subtitle)} onChange={(v) => u("keep_original_subtitle", v)} icon={Subtitles} />
+          </div>
+          <div className="space-y-1.5 max-w-[200px]">
+            <FieldLabel>Dub to Language</FieldLabel>
+            <Select
+              value={s.default_dub_language}
+              onChange={(v) => u("default_dub_language", v)}
+              options={[
+                { value: "en", label: "English" },
+                { value: "bn", label: "Bengali" },
+                { value: "hi", label: "Hindi" },
+                { value: "es", label: "Spanish" },
+                { value: "fr", label: "French" },
+                { value: "ja", label: "Japanese" },
+                { value: "ko", label: "Korean" },
+                { value: "zh", label: "Chinese" },
+                { value: "de", label: "German" },
+                { value: "ar", label: "Arabic" },
+              ]}
+            />
+          </div>
+        </SectionCard>
+
+        {/* ═══ Emotion Detection ═══ */}
+        <SectionCard
+          title="Emotion Detection"
+          icon={Brain}
+          description="Detect speaker emotions for enhanced dubbing"
+          badge="AI"
+          delay={nextDelay()}
+        >
+          <SettingRow label="Enable Emotion Detection" description="Analyze speech patterns for emotional context">
+            <Toggle enabled={s.emotion_detection} onChange={(v) => u("emotion_detection", v)} />
+          </SettingRow>
+          <div className="flex items-center gap-4">
+            <FieldLabel>Sensitivity</FieldLabel>
+            <div className="flex-1 max-w-[240px]">
+              <Slider
+                value={s.emotion_sensitivity}
+                onValueChange={(v) => u("emotion_sensitivity", v)}
+                min={0.1}
+                max={1}
+                step={0.1}
+                className="[&_[role=slider]]:bg-primary [&_[role=slider]]:border-primary/50 [&_[role=slider]]:shadow-[0_0_8px_oklch(0.80_0.16_85_/_0.3)]"
+              />
+            </div>
+            <span className="text-sm font-mono text-primary font-semibold w-8 text-right">{s.emotion_sensitivity[0].toFixed(1)}</span>
+          </div>
+        </SectionCard>
+
+        {/* ═══ TTS Engine ═══ */}
+        <SectionCard
+          title="TTS Engine"
+          icon={AudioWaveform}
+          description="Text-to-speech engine, voice, and audio tuning"
+          delay={nextDelay()}
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="space-y-1.5 sm:col-span-2">
+              <FieldLabel>Engine</FieldLabel>
+              <div className="flex items-center gap-2">
+                <Select
+                  value={s.tts_engine}
+                  onChange={(v) => {
+                    u("tts_engine", v)
+                    nexusApi.getVoicesList(v).then((rows) => {
+                      const mapped = (rows || []).map((voice: any) => ({
+                        id: String(voice?.id || ""),
+                        name: String(voice?.name || voice?.id || "unknown"),
+                        engine: resolveEngineLabel(v),
+                        language: "",
+                      })).filter((voice: any) => voice.id)
+                      setTtsVoices(mapped)
+                      if (mapped.length > 0) {
+                        u("dubbing_voice", mapped[0].id)
+                      }
+                    }).catch(() => setTtsVoices([]))
+                  }}
+                  className="flex-1"
+                  options={[
+                    { value: "kokoro-tts", label: "Kokoro TTS" },
+                    { value: "piper-tts", label: "Piper TTS" },
+                    { value: "coqui-tts", label: "Coqui TTS" },
+                    { value: "edge-tts", label: "Edge TTS" },
+                    { value: "bark", label: "Bark" },
+                    { value: "xtts-v2", label: "XTTS v2" },
+                    { value: "elevenlabs", label: "ElevenLabs (Cloud)" },
+                    { value: "openai-tts", label: "OpenAI TTS (Cloud)" },
+                  ]}
+                />
+                <button
+                  className="h-9 w-9 flex items-center justify-center rounded-lg bg-secondary/80 border border-border hover:bg-secondary hover:border-primary/30 transition-all duration-200"
+                  onClick={() => nexusApi.getVoicesList(s.tts_engine).then((rows) => {
+                    setTtsVoices((rows || []).map((v: any) => ({
+                      id: String(v?.id || ""),
+                      name: String(v?.name || v?.id || "unknown"),
+                      engine: resolveEngineLabel(String(s.tts_engine)),
+                      language: "",
+                    })).filter((v: any) => v.id))
+                  })}
+                >
+                  <Settings2 className="h-4 w-4 text-muted-foreground" />
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="space-y-1.5">
+              <FieldLabel>Voice</FieldLabel>
+              <Select
+                value={s.dubbing_voice}
+                onChange={(v) => u("dubbing_voice", v)}
+                disabled={s.auto_character_selection}
+                options={voiceOptions}
+              />
+              {s.auto_character_selection && (
+                <p className="text-[10px] text-muted-foreground mt-1">Voice auto-selected from source speaker profile.</p>
+              )}
+            </div>
+            <div className="space-y-1.5">
+              <FieldLabel>Speed</FieldLabel>
+              <div className="flex items-center gap-2">
+                <Slider
+                  value={s.tts_speed}
+                  onValueChange={(v) => u("tts_speed", v)}
+                  min={0.5}
+                  max={2.0}
+                  step={0.1}
+                  className="flex-1 [&_[role=slider]]:bg-primary [&_[role=slider]]:border-primary/50"
+                />
+                <span className="text-xs font-mono text-muted-foreground w-8 text-right">{s.tts_speed[0].toFixed(1)}x</span>
+              </div>
+            </div>
+            <div className="space-y-1.5">
+              <FieldLabel>Pitch</FieldLabel>
+              <div className="flex items-center gap-2">
+                <Slider
+                  value={s.tts_pitch}
+                  onValueChange={(v) => u("tts_pitch", v)}
+                  min={0.5}
+                  max={2.0}
+                  step={0.1}
+                  className="flex-1 [&_[role=slider]]:bg-primary [&_[role=slider]]:border-primary/50"
+                />
+                <span className="text-xs font-mono text-muted-foreground w-8 text-right">{s.tts_pitch[0].toFixed(1)}x</span>
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center justify-between pt-1">
+            <div className="flex items-center gap-2">
+              <AudioWaveform className="h-3.5 w-3.5 text-primary/60" />
+              <span className="text-[11px] text-muted-foreground">
+                {voicesForEngine.length > 0 ? `Engine ready (${voicesForEngine.length} voices)` : "Engine ready"}
+              </span>
+            </div>
+            <Button
+              size="sm"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-5 gap-1.5 shadow-[0_0_16px_oklch(0.80_0.16_85_/_0.2)]"
+              onClick={handlePreviewTts}
+              disabled={previewState === "loading"}
+            >
+              <Play className="h-3.5 w-3.5" />
+              {previewState === "loading" ? "Playing..." : "Preview"}
+            </Button>
+          </div>
+          <div className="space-y-1.5">
+            <FieldLabel>Preview Text</FieldLabel>
+            <TextInput value={previewText} onChange={setPreviewText} className="w-full" />
+            {previewState === "ok" && <p className="text-[11px] text-emerald-400">Preview played using production TTS pipeline.</p>}
+            {previewState === "error" && <p className="text-[11px] text-destructive">Preview failed: {previewError}</p>}
+          </div>
+        </SectionCard>
+
+        {/* ═══ Local AI / Ollama ═══ */}
+        <SectionCard
+          title="Local AI / Ollama"
+          icon={Cpu}
+          description="Local AI model configuration and Whisper settings"
+          badge="Local"
+          delay={nextDelay()}
+        >
+          <SettingRow label="Enable Local Ollama" description="Connect to local Ollama instance for AI processing">
+            <Toggle enabled={s.ollama_enabled} onChange={(v) => u("ollama_enabled", v)} />
+          </SettingRow>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <FieldLabel>Endpoint</FieldLabel>
+              <TextInput value={s.ollama_endpoint} onChange={(v) => u("ollama_endpoint", v)} mono className="w-full" />
+            </div>
+            <div className="space-y-1.5">
+              <FieldLabel>Default Model</FieldLabel>
+              <Select
+                value={s.ollama_model}
+                onChange={(v) => u("ollama_model", v)}
+                options={ollamaModels}
+              />
+            </div>
+          </div>
+          <Divider />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="space-y-1.5">
+              <FieldLabel>Compute Device</FieldLabel>
+              <Select
+                value={s.whisper_device}
+                onChange={(v) => u("whisper_device", v)}
+                options={[
+                  { value: "cuda", label: "CUDA (GPU)" },
+                  { value: "cpu", label: "CPU" },
+                  { value: "mps", label: "MPS (Apple)" },
+                ]}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <FieldLabel>Quantization</FieldLabel>
+              <Select
+                value={s.whisper_quantization}
+                onChange={(v) => u("whisper_quantization", v)}
+                options={[
+                  { value: "float32", label: "float32" },
+                  { value: "float16", label: "float16" },
+                  { value: "int8", label: "int8" },
+                ]}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <FieldLabel>Batch Size</FieldLabel>
+              <Select
+                value={String(s.whisper_batch_size)}
+                onChange={(v) => u("whisper_batch_size", parseInt(v))}
+                options={[
+                  { value: "8", label: "8" },
+                  { value: "16", label: "16" },
+                  { value: "32", label: "32" },
+                  { value: "64", label: "64" },
+                ]}
+              />
+            </div>
+          </div>
+          <div className="flex items-center gap-4 pt-1 px-1">
+            <StatusIndicator
+              status={ollamaConnected}
+              label={ollamaConnected === "connected" ? "Ollama Connected" : ollamaConnected === "loading" ? "Checking Ollama..." : "Ollama Offline"}
+            />
+            <div className="flex items-center gap-1.5">
+              <Server className="h-3 w-3 text-muted-foreground" />
+              <span className="text-[11px] text-muted-foreground">
+                {'Model: ' + s.ollama_model}
+              </span>
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 text-[10px]"
+              onClick={refreshOllamaStatus}
+            >
+              Refresh
+            </Button>
+          </div>
+        </SectionCard>
+
+        {/* ═══ Browser Authentication ═══ */}
+        <SectionCard
+          title="Browser Authentication"
+          icon={Shield}
+          description="Cookie import for authenticated downloads"
+          delay={nextDelay()}
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <InlineToggle label="Use Cookies" enabled={s.use_cookies} onChange={(v) => u("use_cookies", v)} icon={Cookie} />
+            <div className="space-y-1.5 flex-1 max-w-[200px]">
+              <FieldLabel>Browser</FieldLabel>
+              <Select
+                value={s.browser}
+                onChange={(v) => u("browser", v)}
+                options={[
+                  { value: "chrome", label: "Chrome" },
+                  { value: "firefox", label: "Firefox" },
+                  { value: "edge", label: "Edge" },
+                  { value: "brave", label: "Brave" },
+                  { value: "opera", label: "Opera" },
+                ]}
+              />
+            </div>
+            <div className="flex items-end h-full">
+              <Button
+                size="sm"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-4 gap-1.5"
+                onClick={handleLoadCookies}
+              >
+                <Cookie className="h-3.5 w-3.5" />
+                Load Cookies
+              </Button>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <StatusIndicator
+              status={s.cookie_status === "connected" ? "connected" : s.cookie_status === "loading" ? "loading" : "disconnected"}
+              label={'Status: ' + s.cookie_status}
+            />
+          </div>
+        </SectionCard>
+
+        {/* ═══ Network ═══ */}
+        <SectionCard
+          title="Network"
+          icon={Wifi}
+          description="Proxy, user agent, and connection settings"
+          delay={nextDelay()}
+        >
+          <SettingRow label="Use Proxy" description="Route downloads through a proxy server">
+            <Toggle enabled={s.proxy_enabled} onChange={(v) => u("proxy_enabled", v)} />
+          </SettingRow>
+          {s.proxy_enabled && (
+            <SettingRow label="Proxy URL" indent>
+              <TextInput value={s.proxy_url} onChange={(v) => u("proxy_url", v)} placeholder="socks5://127.0.0.1:1080" mono className="w-64" />
+            </SettingRow>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="space-y-1.5">
+              <FieldLabel>User Agent</FieldLabel>
+              <Select
+                value={s.user_agent}
+                onChange={(v) => u("user_agent", v)}
+                options={[
+                  { value: "default", label: "Default" },
+                  { value: "chrome", label: "Chrome" },
+                  { value: "firefox", label: "Firefox" },
+                  { value: "custom", label: "Custom" },
+                ]}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <FieldLabel>Retry Attempts</FieldLabel>
+              <Select
+                value={String(s.retry_count)}
+                onChange={(v) => u("retry_count", parseInt(v))}
+                options={[
+                  { value: "1", label: "1" },
+                  { value: "3", label: "3" },
+                  { value: "5", label: "5" },
+                  { value: "10", label: "10" },
+                ]}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <FieldLabel>Timeout (sec)</FieldLabel>
+              <NumberInput value={String(s.timeout)} onChange={(v) => u("timeout", parseInt(v))} className="w-full" />
+            </div>
+          </div>
+        </SectionCard>
+
+        {/* ═══ Advanced ═══ */}
+        <SectionCard
+          title="Advanced"
+          icon={SlidersHorizontal}
+          description="Performance, system, and developer options"
+          delay={nextDelay()}
+        >
+          {/* Performance */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <Zap className="h-3.5 w-3.5 text-primary/60" />
+              <span className="text-xs font-semibold text-foreground/70 uppercase tracking-wider">Performance</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 pl-5">
+              <SettingRow label="GPU Acceleration" description="CUDA-based AI processing">
+                <Toggle enabled={s.gpu_acceleration} onChange={(v) => u("gpu_acceleration", v)} />
+              </SettingRow>
+              <SettingRow label="Hardware Decoding" description="Hardware video decoder">
+                <Toggle enabled={s.hardware_decoding} onChange={(v) => u("hardware_decoding", v)} />
+              </SettingRow>
+            </div>
+            <div className="pl-5 text-xs text-muted-foreground">
+              Power profiles are managed in Core Sync (runtime optimization).
+            </div>
+          </div>
+
+          <Divider />
+
+          {/* System */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <MonitorSpeaker className="h-3.5 w-3.5 text-primary/60" />
+              <span className="text-xs font-semibold text-foreground/70 uppercase tracking-wider">System</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 pl-5">
+              <SettingRow label="Launch on Startup">
+                <Toggle enabled={s.launch_on_startup} onChange={(v) => u("launch_on_startup", v)} />
+              </SettingRow>
+              <SettingRow label="Minimize to Tray">
+                <Toggle enabled={s.minimize_to_tray} onChange={(v) => u("minimize_to_tray", v)} />
+              </SettingRow>
+              <SettingRow label="Sound Notifications">
+                <Toggle enabled={s.sound_notif} onChange={(v) => u("sound_notif", v)} />
+              </SettingRow>
+              <SettingRow label="Desktop Notifications">
+                <Toggle enabled={s.desktop_notif} onChange={(v) => u("desktop_notif", v)} />
+              </SettingRow>
+              <SettingRow label="Auto Update" description="Check for updates automatically">
+                <Toggle enabled={s.auto_update} onChange={(v) => u("auto_update", v)} />
+              </SettingRow>
+            </div>
+          </div>
+
+          <Divider />
+
+          {/* Developer */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <Bug className="h-3.5 w-3.5 text-primary/60" />
+              <span className="text-xs font-semibold text-foreground/70 uppercase tracking-wider">Developer</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 pl-5">
+              <SettingRow label="Debug Mode" description="Verbose logging">
+                <Toggle enabled={s.debug_mode} onChange={(v) => u("debug_mode", v)} />
+              </SettingRow>
+              <SettingRow label="Experimental Features" description="Beta features (unstable)">
+                <Toggle enabled={s.experimental_features} onChange={(v) => u("experimental_features", v)} />
+              </SettingRow>
+              <SettingRow label="Log Level">
+                <Select
+                  value={s.log_level}
+                  onChange={(v) => u("log_level", v)}
+                  className="w-28"
+                  options={[
+                    { value: "error", label: "Error" },
+                    { value: "warn", label: "Warn" },
+                    { value: "info", label: "Info" },
+                    { value: "debug", label: "Debug" },
+                    { value: "trace", label: "Trace" },
+                  ]}
+                />
+              </SettingRow>
+            </div>
+          </div>
+
+          <Divider />
+
+          {/* Storage */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <HardDrive className="h-3.5 w-3.5 text-primary/60" />
+              <span className="text-xs font-semibold text-foreground/70 uppercase tracking-wider">Storage</span>
+            </div>
+            <div className="pl-5 space-y-3">
+              <SettingRow label="Cache Size" description="Current temp cache usage">
+                <div className="flex items-center gap-3">
+                  <span className="text-sm font-mono text-primary font-semibold">{s.cache_size}</span>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="h-8 text-xs border-border text-foreground hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 gap-1"
+                    onClick={handleClearCache}
+                    disabled={storageBusy}
+                  >
+                    <Trash2 className="h-3 w-3" />
+                    {storageBusy ? "Clearing..." : "Clear"}
+                  </Button>
+                </div>
+              </SettingRow>
+              {storageStats && (
+                <div className="grid grid-cols-2 gap-2 text-[11px] text-muted-foreground">
+                  <div>Temp: <span className="font-mono text-foreground/80">{storageStats.temp_human || "0 B"}</span></div>
+                  <div>Logs: <span className="font-mono text-foreground/80">{storageStats.log_human || "0 B"}</span></div>
+                  <div>Cache: <span className="font-mono text-foreground/80">{storageStats.cache_human || "0 B"}</span></div>
+                  <div>Models: <span className="font-mono text-foreground/80">{storageStats.model_cache_human || "0 B"}</span></div>
+                </div>
+              )}
+              <SettingRow label="Auto Cleanup" description="Remove old temp files automatically">
+                <Toggle enabled={s.auto_cleanup} onChange={(v) => u("auto_cleanup", v)} />
+              </SettingRow>
+            </div>
+          </div>
+        </SectionCard>
+
+        {/* ═══ Action Buttons ═══ */}
+        <div className="flex items-center justify-between pt-3 pb-8">
+          <div className="flex items-center gap-2">
+            <div className="h-1.5 w-1.5 rounded-full bg-primary/40" />
+            <span className="text-[11px] text-muted-foreground font-mono">v3.0.0</span>
+          </div>
+          <div className="flex gap-3">
+            <Button
+              variant="outline"
+              className="border-border text-foreground hover:bg-secondary font-medium gap-2"
+              onClick={handleReset}
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reset to Defaults
+            </Button>
+            <Button
+              className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-6 gap-2 shadow-[0_0_20px_oklch(0.80_0.16_85_/_0.2)]"
+              onClick={handleSave}
+            >
+              <Save className="h-3.5 w-3.5" />
+              {saveState === "saving" ? "Saving..." : saveState === "saved" ? "Saved" : "Save Settings"}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

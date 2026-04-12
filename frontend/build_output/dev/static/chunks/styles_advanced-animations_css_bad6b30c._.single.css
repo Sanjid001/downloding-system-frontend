@@ -1,0 +1,413 @@
+/* [project]/styles/advanced-animations.css [app-client] (css) */
+@keyframes progress-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px #3b82f680, inset 0 0 10px #3b82f633;
+  }
+
+  50% {
+    box-shadow: 0 0 20px #3b82f6, inset 0 0 20px #3b82f666;
+  }
+}
+
+@keyframes progress-shimmer {
+  0% {
+    left: -100%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes progress-flow {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes metric-pulse {
+  0%, 100% {
+    opacity: .8;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes metric-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px #3b82f64d;
+  }
+
+  50% {
+    box-shadow: 0 0 30px #3b82f6cc, 0 0 50px #9333ea66;
+  }
+}
+
+@keyframes bar-expand {
+  0% {
+    opacity: 0;
+    width: 0%;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    width: 100%;
+  }
+}
+
+@keyframes scan-line-vertical {
+  0% {
+    top: -100%;
+  }
+
+  100% {
+    top: 100%;
+  }
+}
+
+@keyframes quantum-glow-rotate {
+  0% {
+    transform: rotate(0);
+    box-shadow: 0 0 20px #10b98180;
+  }
+
+  50% {
+    box-shadow: 0 0 40px #10b981, 0 0 60px #22c55e80;
+  }
+
+  100% {
+    transform: rotate(360deg);
+    box-shadow: 0 0 20px #10b98180;
+  }
+}
+
+@keyframes data-pulse-flow {
+  0% {
+    opacity: 0;
+    transform: translateX(-150%)scale(.5);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateX(0%)scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(150%)scale(.5);
+  }
+}
+
+@keyframes status-indicator {
+  0%, 100% {
+    background-color: #10b9814d;
+    box-shadow: 0 0 5px #10b9814d;
+  }
+
+  50% {
+    background-color: #10b981cc;
+    box-shadow: 0 0 15px #10b981cc;
+  }
+}
+
+@keyframes slide-down {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ripple-effect {
+  0% {
+    box-shadow: 0 0 #3b82f6b3;
+  }
+
+  70% {
+    box-shadow: 0 0 0 30px #3b82f600;
+  }
+
+  100% {
+    box-shadow: 0 0 #3b82f600;
+  }
+}
+
+.animate-progress-glow {
+  animation: 2s ease-in-out infinite progress-glow;
+}
+
+.animate-progress-shimmer {
+  animation: 2s ease-in-out infinite progress-shimmer;
+}
+
+.animate-progress-flow {
+  animation: 2s ease-in-out infinite progress-flow;
+}
+
+.animate-metric-pulse {
+  animation: 3s ease-in-out infinite metric-pulse;
+}
+
+.animate-metric-glow {
+  animation: 3s ease-in-out infinite metric-glow;
+}
+
+.animate-bar-expand {
+  animation: 1s ease-out forwards bar-expand;
+}
+
+.animate-scan-vertical {
+  animation: 3s ease-in-out infinite scan-line-vertical;
+}
+
+.animate-quantum-rotate {
+  animation: 8s linear infinite quantum-glow-rotate;
+}
+
+.animate-data-flow {
+  animation: 2s ease-in-out infinite data-pulse-flow;
+}
+
+.animate-status-active {
+  animation: 2s ease-in-out infinite status-indicator;
+}
+
+.animate-slide-in {
+  animation: .3s ease-out forwards slide-down;
+}
+
+.animate-ripple {
+  animation: 1s ease-out ripple-effect;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0%;
+  }
+
+  50% {
+    background-position: 100%;
+  }
+
+  100% {
+    background-position: 0%;
+  }
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: 3s ease-in-out infinite gradient-shift;
+}
+
+.glow-pulse {
+  animation: 2s ease-in-out infinite metric-glow;
+  box-shadow: 0 0 10px #3b82f680, 0 0 20px #9333ea4d, inset 0 0 10px #3b82f61a;
+}
+
+.glow-quantum {
+  animation: 8s linear infinite quantum-glow-rotate;
+  box-shadow: 0 0 15px #10b98166, 0 0 30px #22c55e33, inset 0 0 15px #10b9811a;
+}
+
+.glow-strong {
+  box-shadow: 0 0 20px #3b82f6cc, 0 0 40px #9333ea99;
+}
+
+.progress-container {
+  background: #0f172a80;
+  border: 1px solid #64c8ff33;
+  border-radius: 20px;
+  padding: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #3b82f6 0%, #06b6d4 25%, #10b981 50%, #06b6d4 75%, #3b82f6 100%) 0 0 / 200% 100%;
+  border-radius: 18px;
+  height: 8px;
+  animation: 2s ease-in-out infinite progress-glow;
+  position: relative;
+}
+
+.progress-bar:before {
+  content: "";
+  background: linear-gradient(90deg, #0000, #ffffff80, #0000);
+  width: 100%;
+  height: 100%;
+  animation: 2s ease-in-out infinite progress-shimmer;
+  position: absolute;
+  top: 0;
+  left: -100%;
+}
+
+.metric-card {
+  background: linear-gradient(135deg, #3b82f61a, #9333ea1a);
+  border: 1px solid #64c8ff33;
+  border-radius: 16px;
+  padding: 16px;
+  transition: all .3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card:hover {
+  background: linear-gradient(135deg, #3b82f626, #9333ea26);
+  border-color: #64c8ff66;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px #3b82f633;
+}
+
+.metric-card:before {
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, #0000, #fff3, #0000);
+  width: 100%;
+  height: 100%;
+  animation: 4s ease-in-out infinite progress-shimmer;
+  position: absolute;
+  top: 0;
+  left: -100%;
+}
+
+.status-badge {
+  border-radius: 20px;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.status-badge.active {
+  color: #10b981;
+  background: #10b98133;
+  border: 1px solid #10b98180;
+}
+
+.status-badge.processing {
+  color: #3b82f6;
+  background: #3b82f633;
+  border: 1px solid #3b82f680;
+  animation: 2s ease-in-out infinite metric-pulse;
+}
+
+.status-badge.pending {
+  color: #f59e0b;
+  background: #f99e0b33;
+  border: 1px solid #f99e0b80;
+}
+
+.status-badge.complete {
+  color: #22c55e;
+  background: #22c55e33;
+  border: 1px solid #22c55e80;
+}
+
+.task-item {
+  background: linear-gradient(135deg, #1e293bcc, #0f172acc);
+  border: 1px solid #64c8ff26;
+  border-radius: 16px;
+  padding: 16px;
+  transition: all .3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.task-item:hover {
+  background: linear-gradient(135deg, #1e293bf2, #0f172af2);
+  border-color: #64c8ff4d;
+  transform: translateX(4px);
+  box-shadow: 0 10px 25px #3b82f626;
+}
+
+.task-item:before {
+  content: "";
+  background: linear-gradient(90deg, #0000, #64c8ff1a, #0000);
+  width: 100%;
+  height: 100%;
+  animation: 3s ease-in-out infinite neural-flow;
+  position: absolute;
+  top: 0;
+  left: -100%;
+}
+
+.value-highlight {
+  color: #06b6d4;
+  font-weight: 700;
+  animation: 3s ease-in-out infinite metric-pulse;
+}
+
+.value-highlight.high {
+  color: #10b981;
+}
+
+.value-highlight.warning {
+  color: #f59e0b;
+}
+
+.value-highlight.critical {
+  color: #ef4444;
+}
+
+@keyframes spinner-rotate {
+  0% {
+    transform: rotate(0);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinner-dash {
+  0% {
+    stroke-dasharray: 1 150;
+    stroke-dashoffset: 0;
+  }
+
+  50% {
+    stroke-dasharray: 90 150;
+    stroke-dashoffset: -35px;
+  }
+
+  100% {
+    stroke-dasharray: 90 150;
+    stroke-dashoffset: -124px;
+  }
+}
+
+.spinner {
+  animation: 2s linear infinite spinner-rotate;
+}
+
+.spinner-circle {
+  animation: 1.5s ease-in-out infinite spinner-dash;
+}
+
+/*# sourceMappingURL=styles_advanced-animations_css_bad6b30c._.single.css.map*/

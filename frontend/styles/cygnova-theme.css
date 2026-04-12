@@ -1,0 +1,176 @@
+/* CYGNOVA NEXUS V6 ULTRA - Design System */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Color Palette */
+  --bg: #00020e;
+  --panel: rgba(0, 4, 24, 0.92);
+  --border: rgba(0, 180, 255, 0.18);
+
+  --cyan: #00e5ff;
+  --purple: #7b2fff;
+  --pink: #e7127e;
+  --green: #00ff87;
+  --yellow: #ffd43b;
+  --red: #ff4060;
+  --orange: #ff6b00;
+  --teal: #20c997;
+  --blue: #4c6ef5;
+
+  --text: rgba(180, 220, 255, 0.88);
+  --text-dim: rgba(80, 140, 255, 0.38);
+
+  /* Fonts */
+  --fh: 'Orbitron', monospace;
+  --fm: 'Share Tech Mono', monospace;
+  --fu: 'Rajdhani', sans-serif;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* Global Resets */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  font-family: var(--fm);
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(0, 4, 30, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 200, 255, 0.15);
+}
+
+.glass-dark {
+  background: rgba(0, 2, 12, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 150, 255, 0.1);
+}
+
+/* Scanline Effect */
+.scanline {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.035) 3px,
+    rgba(0, 0, 0, 0.035) 4px
+  );
+  animation: scan-move 20s linear infinite;
+}
+
+@keyframes scan-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 500px; }
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 20px currentColor; }
+  50% { box-shadow: 0 0 40px currentColor; }
+  100% { box-shadow: 0 0 20px currentColor; }
+}
+
+@keyframes burst {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes float-in {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes float-out {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+}
+
+@keyframes rotation {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 120, 255, 0.25);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Utility Classes */
+.cursor-none {
+  cursor: none;
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(0, 229, 255, 0.7);
+}
+
+.border-glow {
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+}
+
+.active-glow {
+  color: var(--cyan);
+  text-shadow: 0 0 20px rgba(0, 229, 255, 0.8);
+}
+
+.pulse-animation {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.glow-animation {
+  animation: glow 3s ease-in-out infinite;
+}

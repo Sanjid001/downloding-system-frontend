@@ -1,0 +1,9 @@
+{
+  "/ai-tools/page": "app/ai-tools/page.js",
+  "/conversions/page": "app/conversions/page.js",
+  "/downloads/page": "app/downloads/page.js",
+  "/page": "app/page.js",
+  "/settings/page": "app/settings/page.js",
+  "/system/page": "app/system/page.js",
+  "/system/process/page": "app/system/process/page.js"
+}

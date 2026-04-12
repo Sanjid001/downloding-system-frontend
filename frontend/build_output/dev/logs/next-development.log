@@ -1,0 +1,222 @@
+[00:00:01.368] Server  LOG     ✓ Ready in 982ms
+[00:00:27.583] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:27.668] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:27.686] Server  ERROR   (node:24252) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[00:01:21.791] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:03:05.962] Server  LOG     ✓ Compiled in 1751ms
+[00:03:28.287] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:14:34.514] Server  LOG     ✓ Compiled in 590ms
+[00:14:41.366] Browser WARN    Clipboard read failed: {}
+[00:14:42.523] Browser WARN    Clipboard read failed: {}
+[00:14:44.291] Browser WARN    Clipboard read failed: {}
+[00:14:45.836] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:14:48.446] Browser WARN    Clipboard read failed: {}
+[00:14:53.840] Server  LOG     ✓ Compiled in 486ms
+[00:15:05.718] Server  LOG     ✓ Compiled in 417ms
+[00:15:16.208] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:15:16.388] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RedirectErrorBoundary router={{...}}>
+      <InnerLayoutRouter url="/system/pr..." tree={[...]} params={{}} cacheNode={{rsc:<Fragment>, ...}} ...>
+        <SegmentViewNode type="page" pagePath="system/pro...">
+          <SegmentTrieNode>
+          <ClientPageRoot Component={function ProcessRoute} serverProvidedParams={{...}}>
+            <ProcessRoute params={Promise} searchParams={Promise}>
+              <div className="theme-system">
+                <ProcessSystemPage>
+                  <div className="flex h-[ca..." style={{...}}>
+                    <style>
+                    <div>
+                    <div>
+                    <div className="w-[265px] ..." style={{...}}>
+                      <div>
+                      <div className="flex-1 fle...">
+                        <div className="px-3.5 py-...">
+                          <div className="flex justi...">
+                            <span>
+                            <span className="text-xs te..." style={{...}}>
++                             18
+-                             12
+                              ...
+                          ...
+                        ...
+        ...
+      ...
+
+[00:15:41.295] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:15:41.494] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RedirectErrorBoundary router={{...}}>
+      <InnerLayoutRouter url="/system/pr..." tree={[...]} params={{}} cacheNode={{rsc:<Fragment>, ...}} ...>
+        <SegmentViewNode type="page" pagePath="system/pro...">
+          <SegmentTrieNode>
+          <ClientPageRoot Component={function ProcessRoute} serverProvidedParams={{...}}>
+            <ProcessRoute params={Promise} searchParams={Promise}>
+              <div className="theme-system">
+                <ProcessSystemPage>
+                  <div className="flex h-[ca..." style={{...}}>
+                    <style>
+                    <div>
+                    <div>
+                    <div className="w-[265px] ..." style={{...}}>
+                      <div>
+                      <div className="flex-1 fle...">
+                        <div className="px-3.5 py-...">
+                          <div className="flex justi...">
+                            <span>
+                            <span className="text-xs te..." style={{...}}>
++                             23
+-                             22
+                              ...
+                          ...
+                        ...
+        ...
+      ...
+
+[00:15:44.019] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:15:44.240] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RedirectErrorBoundary router={{...}}>
+      <InnerLayoutRouter url="/system/pr..." tree={[...]} params={{}} cacheNode={{rsc:<Fragment>, ...}} ...>
+        <SegmentViewNode type="page" pagePath="system/pro...">
+          <SegmentTrieNode>
+          <ClientPageRoot Component={function ProcessRoute} serverProvidedParams={{...}}>
+            <ProcessRoute params={Promise} searchParams={Promise}>
+              <div className="theme-system">
+                <ProcessSystemPage>
+                  <div className="flex h-[ca..." style={{...}}>
+                    <style>
+                    <div>
+                    <div>
+                    <div className="w-[265px] ..." style={{...}}>
+                      <div>
+                      <div className="flex-1 fle...">
+                        <div className="px-3.5 py-...">
+                          <div className="flex justi...">
+                            <span>
+                            <span className="text-xs te..." style={{...}}>
++                             30
+-                             11
+                              ...
+                          ...
+                        ...
+        ...
+      ...
+
+[00:18:13.867] Browser WARN    Failed to request UI recommendation: {}
+[00:18:53.322] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:18:53.942] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RedirectErrorBoundary router={{...}}>
+      <InnerLayoutRouter url="/system/pr..." tree={[...]} params={{}} cacheNode={{rsc:<Fragment>, ...}} ...>
+        <SegmentViewNode type="page" pagePath="system/pro...">
+          <SegmentTrieNode>
+          <ClientPageRoot Component={function ProcessRoute} serverProvidedParams={{...}}>
+            <ProcessRoute params={Promise} searchParams={Promise}>
+              <div className="theme-system">
+                <ProcessSystemPage>
+                  <div className="flex h-[ca..." style={{...}}>
+                    <style>
+                    <div>
+                    <div>
+                    <div className="w-[265px] ..." style={{...}}>
+                      <div>
+                      <div className="flex-1 fle...">
+                        <div className="px-3.5 py-...">
+                          <div className="flex justi...">
+                            <span>
+                            <span className="text-xs te..." style={{...}}>
++                             25
+-                             28
+                              ...
+                          ...
+                        ...
+        ...
+      ...
+
+[00:19:49.992] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:19:50.252] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RedirectErrorBoundary router={{...}}>
+      <InnerLayoutRouter url="/system/pr..." tree={[...]} params={{}} cacheNode={{rsc:<Fragment>, ...}} ...>
+        <SegmentViewNode type="page" pagePath="system/pro...">
+          <SegmentTrieNode>
+          <ClientPageRoot Component={function ProcessRoute} serverProvidedParams={{...}}>
+            <ProcessRoute params={Promise} searchParams={Promise}>
+              <div className="theme-system">
+                <ProcessSystemPage>
+                  <div className="flex h-[ca..." style={{...}}>
+                    <style>
+                    <div>
+                    <div>
+                    <div className="w-[265px] ..." style={{...}}>
+                      <div>
+                      <div className="flex-1 fle...">
+                        <div className="px-3.5 py-...">
+                          <div className="flex justi...">
+                            <span>
+                            <span className="text-xs te..." style={{...}}>
++                             26
+-                             9
+                              ...
+                          ...
+                        ...
+        ...
+      ...
+

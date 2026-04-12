@@ -1,0 +1,5251 @@
+(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push([typeof document === "object" ? document.currentScript : undefined,
+"[project]/lib/utils.ts [app-client] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "cn",
+    ()=>cn
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/clsx/dist/clsx.mjs [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$tailwind$2d$merge$2f$dist$2f$bundle$2d$mjs$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/tailwind-merge/dist/bundle-mjs.mjs [app-client] (ecmascript)");
+;
+;
+function cn(...inputs) {
+    return (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$tailwind$2d$merge$2f$dist$2f$bundle$2d$mjs$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["twMerge"])((0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$clsx$2f$dist$2f$clsx$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["clsx"])(inputs));
+}
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),
+"[project]/components/app-sidebar.tsx [app-client] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "AppSidebar",
+    ()=>AppSidebar
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$house$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Home$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/house.js [app-client] (ecmascript) <export default as Home>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$download$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Download$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/download.js [app-client] (ecmascript) <export default as Download>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$brain$2d$circuit$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BrainCircuit$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/brain-circuit.js [app-client] (ecmascript) <export default as BrainCircuit>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$zap$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Zap$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/zap.js [app-client] (ecmascript) <export default as Zap>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$settings$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Settings$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/settings.js [app-client] (ecmascript) <export default as Settings>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$archive$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Archive$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/archive.js [app-client] (ecmascript) <export default as Archive>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$gem$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Gem$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/gem.js [app-client] (ecmascript) <export default as Gem>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$left$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronLeft$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-left.js [app-client] (ecmascript) <export default as ChevronLeft>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$right$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronRight$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-right.js [app-client] (ecmascript) <export default as ChevronRight>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$gauge$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Gauge$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/gauge.js [app-client] (ecmascript) <export default as Gauge>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$scissors$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Scissors$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/scissors.js [app-client] (ecmascript) <export default as Scissors>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/utils.ts [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+;
+var _s = __turbopack_context__.k.signature();
+"use client";
+;
+;
+;
+;
+;
+const navItems = [
+    {
+        href: "/",
+        label: "Dashboard",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$house$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Home$3e$__["Home"]
+    },
+    {
+        href: "/downloads",
+        label: "Quantum DL",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$download$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Download$3e$__["Download"]
+    },
+    {
+        href: "/conversions",
+        label: "Synthesis Lab",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$brain$2d$circuit$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BrainCircuit$3e$__["BrainCircuit"]
+    },
+    {
+        href: "/ai-tools",
+        label: "Neural Foundry",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$zap$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Zap$3e$__["Zap"]
+    },
+    {
+        href: "/video-editor",
+        label: "Video Editor",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$scissors$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Scissors$3e$__["Scissors"]
+    },
+    {
+        href: "/settings",
+        label: "Architecture",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$settings$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Settings$3e$__["Settings"]
+    },
+    {
+        href: "/optimization",
+        label: "Core Sync",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$gauge$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Gauge$3e$__["Gauge"]
+    },
+    {
+        href: "/history",
+        label: "Archive Matrix",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$archive$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Archive$3e$__["Archive"]
+    },
+    {
+        href: "/about",
+        label: "Developer",
+        icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$gem$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Gem$3e$__["Gem"]
+    }
+];
+function AppSidebar() {
+    _s();
+    const pathname = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["usePathname"])();
+    const [collapsed, setCollapsed] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("aside", {
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("flex flex-col border-r border-sidebar-border bg-sidebar transition-all duration-300 nexus-side-shell", collapsed ? "w-16" : "w-56"),
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "flex items-center gap-2 px-4 py-5 border-b border-sidebar-border",
+                children: [
+                    !collapsed && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "flex flex-col items-center w-full",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "text-lg font-extrabold tracking-widest text-primary drop-shadow-[0_0_12px_oklch(0.80_0.16_85_/_0.4)]",
+                                children: "CYGNOVA"
+                            }, void 0, false, {
+                                fileName: "[project]/components/app-sidebar.tsx",
+                                lineNumber: 47,
+                                columnNumber: 13
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "text-[10px] tracking-[0.25em] text-muted-foreground uppercase",
+                                children: "NEXUS DL"
+                            }, void 0, false, {
+                                fileName: "[project]/components/app-sidebar.tsx",
+                                lineNumber: 50,
+                                columnNumber: 13
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/app-sidebar.tsx",
+                        lineNumber: 46,
+                        columnNumber: 11
+                    }, this),
+                    collapsed && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 border border-primary/30 mx-auto",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                            className: "text-xs font-extrabold text-primary",
+                            children: "C"
+                        }, void 0, false, {
+                            fileName: "[project]/components/app-sidebar.tsx",
+                            lineNumber: 57,
+                            columnNumber: 13
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/components/app-sidebar.tsx",
+                        lineNumber: 56,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/app-sidebar.tsx",
+                lineNumber: 44,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
+                className: "flex-1 flex flex-col gap-1 px-2 py-3",
+                children: navItems.map((item)=>{
+                    const isActive = pathname === item.href;
+                    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                        href: item.href,
+                        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 nexus-nav-item", isActive ? "bg-primary/15 text-primary nexus-nav-active" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"),
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(item.icon, {
+                                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("h-4 w-4 shrink-0", isActive && "text-primary drop-shadow-[0_0_6px_oklch(0.80_0.16_85_/_0.5)]")
+                            }, void 0, false, {
+                                fileName: "[project]/components/app-sidebar.tsx",
+                                lineNumber: 76,
+                                columnNumber: 15
+                            }, this),
+                            !collapsed && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                children: item.label
+                            }, void 0, false, {
+                                fileName: "[project]/components/app-sidebar.tsx",
+                                lineNumber: 77,
+                                columnNumber: 30
+                            }, this)
+                        ]
+                    }, item.href, true, {
+                        fileName: "[project]/components/app-sidebar.tsx",
+                        lineNumber: 66,
+                        columnNumber: 13
+                    }, this);
+                })
+            }, void 0, false, {
+                fileName: "[project]/components/app-sidebar.tsx",
+                lineNumber: 62,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "border-t border-sidebar-border p-2 nexus-side-footer",
+                children: [
+                    !collapsed && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "mb-2 rounded-lg border border-sidebar-border bg-secondary/20 px-2 py-1 text-center text-[10px] text-muted-foreground/70",
+                        children: "v3.0.0 - system stable"
+                    }, void 0, false, {
+                        fileName: "[project]/components/app-sidebar.tsx",
+                        lineNumber: 85,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        onClick: ()=>setCollapsed(!collapsed),
+                        className: "flex w-full items-center justify-center rounded-lg p-2 text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors",
+                        children: collapsed ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$right$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronRight$3e$__["ChevronRight"], {
+                            className: "h-4 w-4"
+                        }, void 0, false, {
+                            fileName: "[project]/components/app-sidebar.tsx",
+                            lineNumber: 94,
+                            columnNumber: 13
+                        }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$left$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronLeft$3e$__["ChevronLeft"], {
+                            className: "h-4 w-4"
+                        }, void 0, false, {
+                            fileName: "[project]/components/app-sidebar.tsx",
+                            lineNumber: 96,
+                            columnNumber: 13
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/components/app-sidebar.tsx",
+                        lineNumber: 89,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/app-sidebar.tsx",
+                lineNumber: 83,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/components/app-sidebar.tsx",
+        lineNumber: 38,
+        columnNumber: 5
+    }, this);
+}
+_s(AppSidebar, "08JhlLD2LM6Uel+hWLLKL/dSZrM=", false, function() {
+    return [
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["usePathname"]
+    ];
+});
+_c = AppSidebar;
+var _c;
+__turbopack_context__.k.register(_c, "AppSidebar");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),
+"[project]/components/ui/input.tsx [app-client] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "Input",
+    ()=>Input
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/utils.ts [app-client] (ecmascript)");
+;
+;
+function Input({ className, type, ...props }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+        type: type,
+        "data-slot": "input",
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])('file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm', 'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]', 'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive', className),
+        ...props
+    }, void 0, false, {
+        fileName: "[project]/components/ui/input.tsx",
+        lineNumber: 7,
+        columnNumber: 5
+    }, this);
+}
+_c = Input;
+;
+var _c;
+__turbopack_context__.k.register(_c, "Input");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),
+"[project]/components/ui/button.tsx [app-client] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "Button",
+    ()=>Button,
+    "buttonVariants",
+    ()=>buttonVariants
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$slot$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/@radix-ui/react-slot/dist/index.mjs [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$class$2d$variance$2d$authority$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/class-variance-authority/dist/index.mjs [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/utils.ts [app-client] (ecmascript)");
+;
+;
+;
+;
+const buttonVariants = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$class$2d$variance$2d$authority$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cva"])("inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive", {
+    variants: {
+        variant: {
+            default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+            destructive: 'bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60',
+            outline: 'border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50',
+            secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
+            ghost: 'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
+            link: 'text-primary underline-offset-4 hover:underline'
+        },
+        size: {
+            default: 'h-9 px-4 py-2 has-[>svg]:px-3',
+            sm: 'h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5',
+            lg: 'h-10 rounded-md px-6 has-[>svg]:px-4',
+            icon: 'size-9',
+            'icon-sm': 'size-8',
+            'icon-lg': 'size-10'
+        }
+    },
+    defaultVariants: {
+        variant: 'default',
+        size: 'default'
+    }
+});
+function Button({ className, variant, size, asChild = false, ...props }) {
+    const Comp = asChild ? __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$slot$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Slot"] : 'button';
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Comp, {
+        "data-slot": "button",
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])(buttonVariants({
+            variant,
+            size,
+            className
+        })),
+        ...props
+    }, void 0, false, {
+        fileName: "[project]/components/ui/button.tsx",
+        lineNumber: 52,
+        columnNumber: 5
+    }, this);
+}
+_c = Button;
+;
+var _c;
+__turbopack_context__.k.register(_c, "Button");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),
+"[project]/components/app-shell.tsx [app-client] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "AppShell",
+    ()=>AppShell
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/navigation.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Search$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/search.js [app-client] (ecmascript) <export default as Search>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$app$2d$sidebar$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/app-sidebar.tsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/ui/input.tsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/ui/button.tsx [app-client] (ecmascript)");
+;
+var _s = __turbopack_context__.k.signature();
+"use client";
+;
+;
+;
+;
+;
+;
+function AppShell({ children }) {
+    _s();
+    const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"])();
+    const [searchText, setSearchText] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
+    const submitSearch = ()=>{
+        const q = searchText.trim();
+        router.push(q ? `/history?q=${encodeURIComponent(q)}` : "/history");
+    };
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "flex h-screen overflow-hidden bg-background",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$app$2d$sidebar$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AppSidebar"], {}, void 0, false, {
+                fileName: "[project]/components/app-shell.tsx",
+                lineNumber: 21,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
+                className: "flex-1 overflow-auto",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "sticky top-0 z-30 border-b border-border/60 bg-background/90 backdrop-blur-md px-5 py-3",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex items-center gap-2 w-full lg:max-w-lg",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Search$3e$__["Search"], {
+                                    className: "h-4 w-4 text-muted-foreground"
+                                }, void 0, false, {
+                                    fileName: "[project]/components/app-shell.tsx",
+                                    lineNumber: 25,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
+                                    type: "search",
+                                    value: searchText,
+                                    onChange: (e)=>setSearchText(e.target.value),
+                                    onKeyDown: (e)=>{
+                                        if (e.key === "Enter") submitSearch();
+                                    },
+                                    placeholder: "Search history, file name, or URL...",
+                                    className: "h-9"
+                                }, void 0, false, {
+                                    fileName: "[project]/components/app-shell.tsx",
+                                    lineNumber: 26,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                    size: "sm",
+                                    onClick: submitSearch,
+                                    children: "Search"
+                                }, void 0, false, {
+                                    fileName: "[project]/components/app-shell.tsx",
+                                    lineNumber: 36,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/components/app-shell.tsx",
+                            lineNumber: 24,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/components/app-shell.tsx",
+                        lineNumber: 23,
+                        columnNumber: 9
+                    }, this),
+                    children
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/app-shell.tsx",
+                lineNumber: 22,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/components/app-shell.tsx",
+        lineNumber: 20,
+        columnNumber: 5
+    }, this);
+}
+_s(AppShell, "f3gr+H8xojteASqchwtPk2qWGfo=", false, function() {
+    return [
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"]
+    ];
+});
+_c = AppShell;
+var _c;
+__turbopack_context__.k.register(_c, "AppShell");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),
+"[project]/components/ui/slider.tsx [app-client] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "Slider",
+    ()=>Slider
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$slider$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/@radix-ui/react-slider/dist/index.mjs [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/utils.ts [app-client] (ecmascript)");
+;
+var _s = __turbopack_context__.k.signature();
+'use client';
+;
+;
+;
+function Slider({ className, defaultValue, value, min = 0, max = 100, ...props }) {
+    _s();
+    const _values = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"]({
+        "Slider.useMemo[_values]": ()=>Array.isArray(value) ? value : Array.isArray(defaultValue) ? defaultValue : [
+                min,
+                max
+            ]
+    }["Slider.useMemo[_values]"], [
+        value,
+        defaultValue,
+        min,
+        max
+    ]);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$slider$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Root"], {
+        "data-slot": "slider",
+        defaultValue: defaultValue,
+        value: value,
+        min: min,
+        max: max,
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])('relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col', className),
+        ...props,
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$slider$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Track"], {
+                "data-slot": "slider-track",
+                className: 'bg-muted relative grow overflow-hidden rounded-full data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5',
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$slider$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Range"], {
+                    "data-slot": "slider-range",
+                    className: 'bg-primary absolute data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full'
+                }, void 0, false, {
+                    fileName: "[project]/components/ui/slider.tsx",
+                    lineNumber: 45,
+                    columnNumber: 9
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/components/ui/slider.tsx",
+                lineNumber: 39,
+                columnNumber: 7
+            }, this),
+            Array.from({
+                length: _values.length
+            }, (_, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$slider$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Thumb"], {
+                    "data-slot": "slider-thumb",
+                    className: "border-primary ring-ring/50 block size-4 shrink-0 rounded-full border bg-white shadow-sm transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
+                }, index, false, {
+                    fileName: "[project]/components/ui/slider.tsx",
+                    lineNumber: 53,
+                    columnNumber: 9
+                }, this))
+        ]
+    }, void 0, true, {
+        fileName: "[project]/components/ui/slider.tsx",
+        lineNumber: 27,
+        columnNumber: 5
+    }, this);
+}
+_s(Slider, "g0y/PG/feYg861SE8jxuAUMRVc0=");
+_c = Slider;
+;
+var _c;
+__turbopack_context__.k.register(_c, "Slider");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),
+"[project]/components/page-header.tsx [app-client] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "PageHeader",
+    ()=>PageHeader
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$settings$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Settings$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/settings.js [app-client] (ecmascript) <export default as Settings>");
+"use client";
+;
+;
+function PageHeader({ title, description, icon: Icon }) {
+    const IconComp = Icon || __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$settings$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Settings$3e$__["Settings"];
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "mb-8",
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "flex items-center gap-3 mb-1",
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    className: "flex items-center justify-center h-10 w-10 rounded-xl bg-primary/10 border border-primary/20",
+                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(IconComp, {
+                        className: "h-5 w-5 text-primary"
+                    }, void 0, false, {
+                        fileName: "[project]/components/page-header.tsx",
+                        lineNumber: 11,
+                        columnNumber: 11
+                    }, this)
+                }, void 0, false, {
+                    fileName: "[project]/components/page-header.tsx",
+                    lineNumber: 10,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
+                            className: "text-2xl font-semibold tracking-wide text-foreground text-balance",
+                            children: title
+                        }, void 0, false, {
+                            fileName: "[project]/components/page-header.tsx",
+                            lineNumber: 14,
+                            columnNumber: 11
+                        }, this),
+                        description && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            className: "text-sm text-muted-foreground leading-relaxed",
+                            children: description
+                        }, void 0, false, {
+                            fileName: "[project]/components/page-header.tsx",
+                            lineNumber: 16,
+                            columnNumber: 13
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/components/page-header.tsx",
+                    lineNumber: 13,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/components/page-header.tsx",
+            lineNumber: 9,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/components/page-header.tsx",
+        lineNumber: 8,
+        columnNumber: 5
+    }, this);
+}
+_c = PageHeader;
+var _c;
+__turbopack_context__.k.register(_c, "PageHeader");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),
+"[project]/lib/api.ts [app-client] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+/**
+ * Cygnova Nexus API Client
+ * Centralized logic for backend communication
+ */ __turbopack_context__.s([
+    "API_BASE",
+    ()=>API_BASE,
+    "nexusApi",
+    ()=>nexusApi
+]);
+const API_BASE = "/api" // Proxied by next.config.mjs
+;
+let configBuffer = {};
+let configTimer = null;
+let configWaiters = [];
+const CONFIG_DEBOUNCE_MS = 220;
+let ollamaCache = null;
+const OLLAMA_CACHE_MS = 3000;
+const nexusApi = {
+    _getApiToken: ()=>{
+        if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+        ;
+        return String(window.localStorage.getItem("nexus_api_token") || window.__NEXUS_API_TOKEN__ || "").trim();
+    },
+    _getUserEmail: ()=>{
+        if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+        ;
+        return String(window.localStorage.getItem("nexus_user_email") || "").trim().toLowerCase();
+    },
+    _getAccessToken: ()=>{
+        if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+        ;
+        return String(window.localStorage.getItem("nexus_access_token") || "").trim();
+    },
+    // Helper for safe fetching
+    _fetch: async (url, init)=>{
+        try {
+            const headers = new Headers(init?.headers || {});
+            const accessToken = nexusApi._getAccessToken();
+            if (accessToken) {
+                headers.set("Authorization", `Bearer ${accessToken}`);
+            }
+            const token = nexusApi._getApiToken();
+            if (token) {
+                headers.set("x-nexus-token", token);
+            }
+            const method = String(init?.method || "GET").toUpperCase();
+            const retriableMethod = method === "GET" || method === "HEAD" || method === "OPTIONS" || method === "DELETE";
+            const retriableRoute = url.includes("/open-folder") || url.includes("/history/");
+            const retries = retriableMethod || retriableRoute ? 1 : 0;
+            let timeoutMs = method === "GET" ? 12000 : 30000;
+            // External/local heavy TTS engines (e.g., Chatterbox) can legitimately
+            // take longer on first run/model warmup. Keep UI responsive but avoid false failures.
+            if (url.includes("/ai/tts/preview")) {
+                timeoutMs = 180000;
+            }
+            const runFetch = async ()=>{
+                const ctrl = new AbortController();
+                const t = setTimeout(()=>ctrl.abort(`Timeout ${timeoutMs}ms`), timeoutMs);
+                try {
+                    return await fetch(url, {
+                        ...init,
+                        headers,
+                        signal: ctrl.signal
+                    });
+                } finally{
+                    clearTimeout(t);
+                }
+            };
+            let resp = null;
+            let lastError = null;
+            for(let attempt = 0; attempt <= retries; attempt += 1){
+                try {
+                    resp = await runFetch();
+                    if (resp.status >= 500 && attempt < retries) {
+                        await new Promise((r)=>setTimeout(r, 300 * (attempt + 1)));
+                        continue;
+                    }
+                    break;
+                } catch (err) {
+                    lastError = err;
+                    if (attempt >= retries) throw err;
+                    await new Promise((r)=>setTimeout(r, 300 * (attempt + 1)));
+                }
+            }
+            if (!resp) {
+                throw lastError || new Error(`Network error at ${url}`);
+            }
+            const text = await resp.text();
+            if (!resp.ok) {
+                console.warn(`API Error: ${resp.status} ${resp.statusText} at ${url}`, text);
+                throw new Error(`API Error ${resp.status}: ${text.slice(0, 100)}`);
+            }
+            try {
+                return JSON.parse(text);
+            } catch (e) {
+                console.warn(`Malformed JSON at ${url}:`, text);
+                throw new Error(`Malformed JSON response from ${url}`);
+            }
+        } catch (err) {
+            console.warn(`Network or API Failure at ${url}:`, err);
+            throw err;
+        }
+    },
+    // Downloads
+    startDownload: async (data)=>{
+        return nexusApi._fetch(`${API_BASE}/download`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+    },
+    startBatchDownload: async (data)=>{
+        return nexusApi._fetch(`${API_BASE}/download/batch`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+    },
+    listDubbingCheckpoints: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/ai/dubbing/checkpoints`);
+    },
+    resumeDubbingCheckpoint: async (job_id)=>{
+        return nexusApi._fetch(`${API_BASE}/ai/dubbing/resume`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                job_id
+            })
+        });
+    },
+    deleteDubbingCheckpoint: async (job_id)=>{
+        return nexusApi._fetch(`${API_BASE}/ai/dubbing/checkpoints/${encodeURIComponent(job_id)}`, {
+            method: "DELETE"
+        });
+    },
+    trimVideo: async (payload)=>{
+        return nexusApi._fetch(`${API_BASE}/video/trim`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+    },
+    mergeVideos: async (payload)=>{
+        return nexusApi._fetch(`${API_BASE}/video/merge`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+    },
+    checkSitePolicy: async (url)=>{
+        const qs = new URLSearchParams({
+            url: String(url || "")
+        }).toString();
+        return nexusApi._fetch(`${API_BASE}/site-policy/check?${qs}`);
+    },
+    getTasks: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/tasks`);
+    },
+    getLipSyncStatus: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/ai/lipsync/status`);
+    },
+    pauseTask: async (id)=>{
+        return nexusApi._fetch(`${API_BASE}/tasks/${id}/pause`, {
+            method: "POST"
+        });
+    },
+    resumeTask: async (id)=>{
+        return nexusApi._fetch(`${API_BASE}/tasks/${id}/resume`, {
+            method: "POST"
+        });
+    },
+    cancelTask: async (id)=>{
+        return nexusApi._fetch(`${API_BASE}/tasks/${id}`, {
+            method: "DELETE"
+        });
+    },
+    openFolder: async (path = "")=>{
+        return nexusApi._fetch(`${API_BASE}/open-folder`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                path
+            })
+        });
+    },
+    selectFolder: async (start_dir = "")=>{
+        return nexusApi._fetch(`${API_BASE}/select-folder`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                start_dir
+            })
+        });
+    },
+    selectFile: async (start_dir = "")=>{
+        return nexusApi._fetch(`${API_BASE}/select-file`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                start_dir
+            })
+        });
+    },
+    openFile: async (file_path)=>{
+        return nexusApi._fetch(`${API_BASE}/open-file`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                file_path
+            })
+        });
+    },
+    // History
+    getHistory: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/history`);
+    },
+    deleteHistoryItem: async (id)=>{
+        return nexusApi._fetch(`${API_BASE}/history/${id}`, {
+            method: "DELETE"
+        });
+    },
+    clearHistory: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/history`, {
+            method: "DELETE"
+        });
+    },
+    // AI Processing
+    localProcess: async (data)=>{
+        return nexusApi._fetch(`${API_BASE}/ai/local/process`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+    },
+    getVoices: async (engine)=>{
+        const query = engine ? `?engine=${encodeURIComponent(engine)}` : "";
+        return nexusApi._fetch(`${API_BASE}/ai/voices${query}`);
+    },
+    // CYGNOVA V3: get voices as flat array for settings-friendly selectors
+    getVoicesList: async (engine)=>{
+        try {
+            const query = engine ? `?engine=${encodeURIComponent(engine)}` : "";
+            const res = await nexusApi._fetch(`${API_BASE}/ai/voices${query}`);
+            if (Array.isArray(res?.voices)) return res.voices;
+            if (Array.isArray(res?.profiles)) {
+                return res.profiles.map((p)=>({
+                        id: String(p?.id || ""),
+                        name: String(p?.name || p?.id || "voice")
+                    }));
+            }
+            return [];
+        } catch  {
+            return [];
+        }
+    },
+    getOllamaStatus: async ()=>{
+        const now = Date.now();
+        if (ollamaCache && now - ollamaCache.ts <= OLLAMA_CACHE_MS) {
+            return ollamaCache.data;
+        }
+        const data = await nexusApi._fetch(`${API_BASE}/ai/ollama/status`);
+        ollamaCache = {
+            ts: now,
+            data
+        };
+        return data;
+    },
+    getWhisperStatus: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/ai/whisper/status`);
+    },
+    getWhisperModels: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/ai/whisper/models`);
+    },
+    getWhisperLanguages: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/ai/whisper/languages`);
+    },
+    getTtsStatus: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/ai/tts/status`);
+    },
+    getAiBrainStatus: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/ai/brain/status`);
+    },
+    getProvidersStatus: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/ai/providers/status`);
+    },
+    getProvidersConfig: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/ai/providers/config`);
+    },
+    updateProvidersConfig: async (payload)=>{
+        return nexusApi._fetch(`${API_BASE}/ai/providers/config`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+    },
+    testProvider: async (provider = "auto")=>{
+        return nexusApi._fetch(`${API_BASE}/ai/providers/test`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                provider,
+                operation: "ai"
+            })
+        });
+    },
+    testProviderByOperation: async (provider = "auto", operation = "ai")=>{
+        return nexusApi._fetch(`${API_BASE}/ai/providers/test`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                provider,
+                operation
+            })
+        });
+    },
+    getProvidersQuota: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/ai/providers/quota`);
+    },
+    getProvidersAnalytics: async (limit = 200)=>{
+        return nexusApi._fetch(`${API_BASE}/ai/providers/analytics?limit=${encodeURIComponent(String(limit))}`);
+    },
+    previewTts: async (payload)=>{
+        const resp = await fetch(`${API_BASE}/ai/tts/preview`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+        if (!resp.ok) {
+            const message = await resp.text();
+            throw new Error(message || `TTS preview failed (${resp.status})`);
+        }
+        return resp.blob();
+    },
+    // CYGNOVA V3: TTS preview via JSON(base64) API mode
+    ttsPreview: async (engine, voice, text)=>{
+        try {
+            const res = await nexusApi._fetch(`${API_BASE}/ai/tts/preview?format=json`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    tts_engine: engine,
+                    voice,
+                    text: text || "Ami CYGNOVA AI. Eti ekti voice preview."
+                })
+            });
+            return res;
+        } catch (e) {
+            return {
+                status: "error",
+                message: String(e)
+            };
+        }
+    },
+    uploadVoiceProfile: async (payload)=>{
+        const form = new FormData();
+        form.append("engine", payload.engine);
+        form.append("profile_name", payload.profile_name || "voice");
+        form.append("language", payload.language || "en");
+        form.append("style", String(payload.style || "neutral"));
+        form.append("energy", String(Number(payload.energy ?? 0.5)));
+        form.append("warmth", String(Number(payload.warmth ?? 0.5)));
+        form.append("pace", String(Number(payload.pace ?? 1.0)));
+        form.append("pitch", String(Number(payload.pitch ?? 1.0)));
+        form.append("expressiveness", String(Number(payload.expressiveness ?? 0.5)));
+        form.append("sample", payload.file);
+        const res = await fetch(`${API_BASE}/ai/voice-profiles/upload`, {
+            method: "POST",
+            body: form
+        });
+        if (!res.ok) {
+            const txt = await res.text();
+            throw new Error(txt || `Voice upload failed (${res.status})`);
+        }
+        return res.json();
+    },
+    listVoiceProfiles: async (engine)=>{
+        return nexusApi._fetch(`${API_BASE}/ai/voice-profiles?engine=${encodeURIComponent(engine)}`);
+    },
+    deleteVoiceProfile: async (engine, profilePath)=>{
+        return nexusApi._fetch(`${API_BASE}/ai/voice-profiles?engine=${encodeURIComponent(engine)}&profile_path=${encodeURIComponent(profilePath)}`, {
+            method: "DELETE"
+        });
+    },
+    selectVoiceProfile: async (engine, profilePath)=>{
+        return nexusApi._fetch(`${API_BASE}/ai/voice-profiles/select`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                engine,
+                profile_path: profilePath
+            })
+        });
+    },
+    // CYGNOVA V3: Universal download entry
+    universalDownload: async (url, taskId)=>{
+        return nexusApi._fetch(`${API_BASE}/download/universal`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                url,
+                task_id: taskId
+            })
+        });
+    },
+    // Config/Settings
+    getConfig: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/config`);
+    },
+    getBgmConfig: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/config/bgm`);
+    },
+    updateBgmConfig: async (payload)=>{
+        return nexusApi._fetch(`${API_BASE}/config/bgm`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload || {})
+        });
+    },
+    setBgmFolder: async (folder)=>{
+        return nexusApi._fetch(`${API_BASE}/config/bgm/folder`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                folder
+            })
+        });
+    },
+    previewBgmFolder: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/config/bgm/preview`);
+    },
+    getAudioConfig: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/config/audio`);
+    },
+    updateAudioConfig: async (payload)=>{
+        return nexusApi._fetch(`${API_BASE}/config/audio`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload || {})
+        });
+    },
+    getPerfConfig: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/config/perf`);
+    },
+    updatePerfConfig: async (payload)=>{
+        return nexusApi._fetch(`${API_BASE}/config/perf`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload || {})
+        });
+    },
+    getHubAssets: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/hub/assets`);
+    },
+    getHubPresets: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/hub/presets`);
+    },
+    getHubRuns: async (limit = 30)=>{
+        return nexusApi._fetch(`${API_BASE}/hub/runs?limit=${encodeURIComponent(String(limit || 30))}`);
+    },
+    clearHubRuns: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/hub/runs/clear`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({})
+        });
+    },
+    saveHubPreset: async (payload)=>{
+        return nexusApi._fetch(`${API_BASE}/hub/presets/save`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload || {})
+        });
+    },
+    applyHubPreset: async (name)=>{
+        return nexusApi._fetch(`${API_BASE}/hub/presets/apply`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name
+            })
+        });
+    },
+    exportHubProject: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/hub/project/export`);
+    },
+    importHubProject: async (payload)=>{
+        return nexusApi._fetch(`${API_BASE}/hub/project/import`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload || {})
+        });
+    },
+    getAiRepairSuggestions: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/ai/repair/suggestions`);
+    },
+    applyAiRepairSuggestion: async (id)=>{
+        return nexusApi._fetch(`${API_BASE}/ai/repair/apply`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                id
+            })
+        });
+    },
+    applyAllAiRepairs: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/ai/repair/apply-all`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({})
+        });
+    },
+    getLatestReleaseReadiness: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/release/readiness/latest`);
+    },
+    getLatestReleaseReadinessJson: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/release/readiness/latest-json`);
+    },
+    getReleaseReadinessSummary: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/release/readiness/summary`);
+    },
+    runReleaseReadiness: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/release/readiness/run`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({})
+        });
+    },
+    updateConfig: async (config)=>{
+        configBuffer = {
+            ...configBuffer,
+            ...config || {}
+        };
+        if (configTimer) {
+            clearTimeout(configTimer);
+        }
+        return new Promise((resolve, reject)=>{
+            configWaiters.push({
+                resolve,
+                reject
+            });
+            configTimer = setTimeout(async ()=>{
+                const payload = {
+                    ...configBuffer
+                };
+                configBuffer = {};
+                configTimer = null;
+                const waiters = [
+                    ...configWaiters
+                ];
+                configWaiters = [];
+                try {
+                    const res = await nexusApi._fetch(`${API_BASE}/config`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    waiters.forEach((w)=>w.resolve(res));
+                } catch (err) {
+                    waiters.forEach((w)=>w.reject(err));
+                }
+            }, CONFIG_DEBOUNCE_MS);
+        });
+    },
+    login: async (email)=>{
+        return nexusApi._fetch(`${API_BASE}/auth/login`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email
+            })
+        });
+    },
+    loginWithGoogle: async (idToken)=>{
+        return nexusApi._fetch(`${API_BASE}/auth/google/login`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                id_token: idToken
+            })
+        });
+    },
+    getGoogleAuthConfig: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/auth/google/config`);
+    },
+    refreshSession: async (refreshToken)=>{
+        return nexusApi._fetch(`${API_BASE}/auth/refresh`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                refresh_token: refreshToken
+            })
+        });
+    },
+    logout: async (refreshToken)=>{
+        return nexusApi._fetch(`${API_BASE}/auth/logout`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                refresh_token: refreshToken || ""
+            })
+        });
+    },
+    listSessions: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/auth/sessions`);
+    },
+    revokeSession: async (sid)=>{
+        return nexusApi._fetch(`${API_BASE}/auth/sessions/${encodeURIComponent(sid)}/revoke`, {
+            method: "POST"
+        });
+    },
+    getPlans: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/auth/plans`);
+    },
+    getProfile: async (email)=>{
+        return nexusApi._fetch(`${API_BASE}/auth/profile?email=${encodeURIComponent(email)}`);
+    },
+    updateProfile: async (email, profileName)=>{
+        return nexusApi._fetch(`${API_BASE}/auth/profile`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email,
+                profile_name: profileName
+            })
+        });
+    },
+    confirmPayment: async (payload)=>{
+        return nexusApi._fetch(`${API_BASE}/auth/payment/confirm`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+    },
+    loadCookies: async (browser = "chrome")=>{
+        return nexusApi._fetch(`${API_BASE}/cookies/load`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                browser
+            })
+        });
+    },
+    resetConfig: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/config/reset`, {
+            method: "POST"
+        });
+    },
+    getStorageStats: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/storage/stats`);
+    },
+    cleanupStorage: async (payload = {})=>{
+        return nexusApi._fetch(`${API_BASE}/storage/cleanup`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+    },
+    cleanupStoragePreview: async (payload = {})=>{
+        return nexusApi._fetch(`${API_BASE}/storage/cleanup/preview`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+    },
+    getCurrentLogPath: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/logs/path`);
+    },
+    getCurrentLogTail: async (lines = 50)=>{
+        return nexusApi._fetch(`${API_BASE}/logs/current?lines=${encodeURIComponent(String(lines || 50))}`);
+    },
+    getLogSessions: async (limit = 20)=>{
+        return nexusApi._fetch(`${API_BASE}/logs/sessions?limit=${encodeURIComponent(String(limit || 20))}`);
+    },
+    getTaskReport: async (taskId)=>{
+        return nexusApi._fetch(`${API_BASE}/tasks/${taskId}/report`);
+    },
+    getTaskQuality: async (taskId)=>{
+        return nexusApi._fetch(`${API_BASE}/tasks/${taskId}/quality`);
+    },
+    getLatestTaskDiagnostics: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/tasks/latest/diagnostics`);
+    },
+    getTaskArtifacts: async (taskId)=>{
+        return nexusApi._fetch(`${API_BASE}/tasks/${taskId}/artifacts`);
+    },
+    getOptimizationStatus: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/optimization/status`);
+    },
+    updateOptimizationPending: async (payload)=>{
+        return nexusApi._fetch(`${API_BASE}/optimization/pending`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+    },
+    applyOptimization: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/optimization/apply`, {
+            method: "POST"
+        });
+    },
+    resetOptimizationPending: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/optimization/reset`, {
+            method: "POST"
+        });
+    },
+    // Stats
+    getStats: async ()=>{
+        return nexusApi._fetch(`${API_BASE}/stats`);
+    },
+    // WebSocket URL helper
+    getWsUrl: ()=>{
+        const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+        const params = new URLSearchParams();
+        const token = nexusApi._getApiToken();
+        const userEmail = nexusApi._getUserEmail();
+        if (token) params.set("token", token);
+        if (userEmail) params.set("user_email", userEmail);
+        const qs = params.toString();
+        return `${protocol}//${window.location.hostname}:8080/ws/progress${qs ? `?${qs}` : ""}`;
+    },
+    getDubbingWsUrl: (jobId)=>{
+        const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+        const params = new URLSearchParams();
+        const token = nexusApi._getApiToken();
+        if (token) params.set("token", token);
+        const qs = params.toString();
+        return `${protocol}//${window.location.hostname}:8080/ws/dubbing/${encodeURIComponent(jobId)}${qs ? `?${qs}` : ""}`;
+    }
+};
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),
+"[project]/hooks/use-debounced-config.ts [app-client] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "useDebouncedConfigUpdate",
+    ()=>useDebouncedConfigUpdate
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/api.ts [app-client] (ecmascript)");
+var _s = __turbopack_context__.k.signature();
+;
+;
+function useDebouncedConfigUpdate(delayMs = 250) {
+    _s();
+    const pendingRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])({});
+    const timerRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    return (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "useDebouncedConfigUpdate.useCallback": (patch)=>{
+            pendingRef.current = {
+                ...pendingRef.current,
+                ...patch
+            };
+            if (timerRef.current) {
+                window.clearTimeout(timerRef.current);
+            }
+            timerRef.current = window.setTimeout({
+                "useDebouncedConfigUpdate.useCallback": ()=>{
+                    const payload = {
+                        ...pendingRef.current
+                    };
+                    pendingRef.current = {};
+                    __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].updateConfig(payload).catch({
+                        "useDebouncedConfigUpdate.useCallback": ()=>{}
+                    }["useDebouncedConfigUpdate.useCallback"]);
+                }
+            }["useDebouncedConfigUpdate.useCallback"], delayMs);
+        }
+    }["useDebouncedConfigUpdate.useCallback"], [
+        delayMs
+    ]);
+}
+_s(useDebouncedConfigUpdate, "l5sb+IEqZIUutEeyHfT1pLqHDy8=");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),
+"[project]/hooks/use-nexus.ts [app-client] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "useNexus",
+    ()=>useNexus
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/api.ts [app-client] (ecmascript)");
+var _s = __turbopack_context__.k.signature();
+;
+;
+function useNexus() {
+    _s();
+    const [tasks, setTasks] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
+    const [stats, setStats] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    const [isConnected, setIsConnected] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [logs, setLogs] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])([]);
+    const [logsPaused, setLogsPaused] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const logsPausedRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(false);
+    const rafRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const speedSampleRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])({});
+    const pendingRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])({
+        logEvents: [],
+        taskUpdates: []
+    });
+    const dubbingSocketsRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])({});
+    const dubbingRetryRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])({});
+    const closedRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(false);
+    const coalesceTasks = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "useNexus.useCallback[coalesceTasks]": (list)=>{
+            const deduped = new Map();
+            for (const task of list){
+                const rawId = String(task?.id || task?.task_id || "").trim();
+                if (!rawId) {
+                    continue;
+                }
+                const prev = deduped.get(rawId);
+                if (!prev) {
+                    deduped.set(rawId, {
+                        ...task,
+                        id: rawId
+                    });
+                    continue;
+                }
+                const prevTs = Date.parse(String(prev?.updated_at || prev?.created_at || "")) || 0;
+                const nextTs = Date.parse(String(task?.updated_at || task?.created_at || "")) || 0;
+                deduped.set(rawId, nextTs >= prevTs ? {
+                    ...prev,
+                    ...task,
+                    id: rawId
+                } : {
+                    ...task,
+                    ...prev,
+                    id: rawId
+                });
+            }
+            return Array.from(deduped.values());
+        }
+    }["useNexus.useCallback[coalesceTasks]"], []);
+    const applyDerivedTaskMetrics = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "useNexus.useCallback[applyDerivedTaskMetrics]": (list)=>{
+            const normalized = coalesceTasks(list);
+            const now = Date.now();
+            const samples = speedSampleRef.current;
+            const ids = new Set();
+            const next = normalized.map({
+                "useNexus.useCallback[applyDerivedTaskMetrics].next": (task)=>{
+                    ids.add(task.id);
+                    if (typeof task.downloaded_bytes === "number") {
+                        const prev = samples[task.id];
+                        if (prev && now > prev.ts) {
+                            const deltaBytes = task.downloaded_bytes - prev.bytes;
+                            const deltaMs = now - prev.ts;
+                            if (deltaBytes >= 0 && deltaMs >= 350) {
+                                const mbps = deltaBytes / (deltaMs / 1000) / (1024 * 1024);
+                                if (!Number.isFinite(task.speed_value) || (task.speed_value ?? 0) <= 0) {
+                                    task = {
+                                        ...task,
+                                        speed_value: mbps
+                                    };
+                                }
+                                if (!task.speed || task.speed === "0 MB/s" || task.speed === "Processing") {
+                                    task = {
+                                        ...task,
+                                        speed: `${mbps.toFixed(2)} MB/s`
+                                    };
+                                }
+                            }
+                        }
+                        samples[task.id] = {
+                            bytes: task.downloaded_bytes ?? 0,
+                            ts: now
+                        };
+                    }
+                    return task;
+                }
+            }["useNexus.useCallback[applyDerivedTaskMetrics].next"]);
+            for (const key of Object.keys(samples)){
+                if (!ids.has(key)) delete samples[key];
+            }
+            return next;
+        }
+    }["useNexus.useCallback[applyDerivedTaskMetrics]"], [
+        coalesceTasks
+    ]);
+    // Fetch initial state
+    const refreshState = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "useNexus.useCallback[refreshState]": async ()=>{
+            try {
+                const data = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getTasks();
+                // Combine active and history if needed, but focus on mapping
+                const combined = [
+                    ...data.active || []
+                ];
+                setTasks(applyDerivedTaskMetrics(combined));
+                const s = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getStats();
+                setStats(s);
+            } catch (err) {
+                console.warn("Failed to fetch Nexus state:", err);
+            }
+        }
+    }["useNexus.useCallback[refreshState]"], []);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "useNexus.useEffect": ()=>{
+            closedRef.current = false;
+            logsPausedRef.current = logsPaused;
+        }
+    }["useNexus.useEffect"], [
+        logsPaused
+    ]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "useNexus.useEffect": ()=>{
+            refreshState();
+            const statsInterval = setInterval({
+                "useNexus.useEffect.statsInterval": async ()=>{
+                    if (typeof document !== "undefined" && document.hidden) {
+                        return;
+                    }
+                    try {
+                        const s = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getStats();
+                        setStats(s);
+                    } catch  {}
+                }
+            }["useNexus.useEffect.statsInterval"], 5000);
+            // WebSocket Setup
+            let socket = null;
+            let reconnectTimer = null;
+            let intentionalClose = false;
+            let reconnectAttempt = 0;
+            const scheduleFlush = {
+                "useNexus.useEffect.scheduleFlush": ()=>{
+                    if (rafRef.current) return;
+                    rafRef.current = window.requestAnimationFrame({
+                        "useNexus.useEffect.scheduleFlush": ()=>{
+                            rafRef.current = null;
+                            const pending = pendingRef.current;
+                            pendingRef.current = {
+                                logEvents: [],
+                                taskUpdates: []
+                            };
+                            if (pending.logEvents.length) {
+                                setLogs({
+                                    "useNexus.useEffect.scheduleFlush": (prev)=>{
+                                        let next = prev;
+                                        for (const incoming of pending.logEvents){
+                                            const head = next[0];
+                                            const isDuplicate = !!head && head.msg === incoming.msg && head.level === incoming.level && head.stage === incoming.stage;
+                                            if (!isDuplicate) {
+                                                next = [
+                                                    incoming,
+                                                    ...next
+                                                ];
+                                            }
+                                        }
+                                        return next.slice(0, 200);
+                                    }
+                                }["useNexus.useEffect.scheduleFlush"]);
+                            }
+                            if (pending.systemMetrics) {
+                                const data = pending.systemMetrics;
+                                setStats({
+                                    "useNexus.useEffect.scheduleFlush": (prev)=>{
+                                        if (!prev) {
+                                            return prev;
+                                        }
+                                        return {
+                                            ...prev,
+                                            cpu: data.cpu_percent ?? prev.cpu,
+                                            ram: data.ram_percent ?? prev.ram,
+                                            memory: data.ram_percent ?? prev.memory,
+                                            gpu_load: data.gpu_percent ?? prev.gpu_load,
+                                            gpu_temp: data.gpu_temp ?? prev.gpu_temp,
+                                            gpu_memory_used: data.gpu_memory_used_mb ?? prev.gpu_memory_used,
+                                            gpu_memory_total: data.gpu_memory_total_mb ?? prev.gpu_memory_total,
+                                            cpu_temp: data.cpu_temp ?? prev.cpu_temp,
+                                            gpu_available: data.gpu_available ?? prev.gpu_available,
+                                            power_mode: data.power_mode ?? prev.power_mode
+                                        };
+                                    }
+                                }["useNexus.useEffect.scheduleFlush"]);
+                            }
+                            if (pending.taskUpdates.length) {
+                                setTasks({
+                                    "useNexus.useEffect.scheduleFlush": (prev)=>{
+                                        let next = [
+                                            ...prev
+                                        ];
+                                        for (const data of pending.taskUpdates){
+                                            if (data.deleted) {
+                                                next = next.filter({
+                                                    "useNexus.useEffect.scheduleFlush": (t)=>t.id !== data.id
+                                                }["useNexus.useEffect.scheduleFlush"]);
+                                                continue;
+                                            }
+                                            const index = next.findIndex({
+                                                "useNexus.useEffect.scheduleFlush.index": (t)=>{
+                                                    if (data.id && t.id === data.id) return true;
+                                                    if (!data.id && data.dubbing_job_id && t.dubbing_job_id === data.dubbing_job_id) return true;
+                                                    return false;
+                                                }
+                                            }["useNexus.useEffect.scheduleFlush.index"]);
+                                            if (index > -1) {
+                                                next[index] = {
+                                                    ...next[index],
+                                                    ...data
+                                                };
+                                            } else if (data.id) {
+                                                next = [
+                                                    data,
+                                                    ...next
+                                                ];
+                                            }
+                                        }
+                                        return applyDerivedTaskMetrics(next);
+                                    }
+                                }["useNexus.useEffect.scheduleFlush"]);
+                            }
+                        }
+                    }["useNexus.useEffect.scheduleFlush"]);
+                }
+            }["useNexus.useEffect.scheduleFlush"];
+            const pushDubbingEvent = {
+                "useNexus.useEffect.pushDubbingEvent": (evt)=>{
+                    if (!evt?.job_id) return;
+                    pendingRef.current.taskUpdates.push({
+                        id: undefined,
+                        dubbing_job_id: evt.job_id,
+                        dubbing_stage: evt.stage,
+                        dubbing_stage_pct: Math.round((evt.progress_pct || 0) * 10) / 10,
+                        dubbing_eta_seconds: Number(evt.eta_seconds || 0),
+                        dubbing_message: String(evt.message || "")
+                    });
+                    scheduleFlush();
+                }
+            }["useNexus.useEffect.pushDubbingEvent"];
+            const connectDubbingStream = {
+                "useNexus.useEffect.connectDubbingStream": (jobId)=>{
+                    if (!jobId || closedRef.current) return;
+                    if (dubbingSocketsRef.current[jobId]) return;
+                    const ws = new WebSocket(__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getDubbingWsUrl(jobId));
+                    dubbingSocketsRef.current[jobId] = ws;
+                    ws.onmessage = ({
+                        "useNexus.useEffect.connectDubbingStream": (event)=>{
+                            try {
+                                const data = JSON.parse(event.data);
+                                if (data?.type === "dubbing_event") {
+                                    pushDubbingEvent(data);
+                                }
+                            } catch  {
+                                return;
+                            }
+                        }
+                    })["useNexus.useEffect.connectDubbingStream"];
+                    ws.onclose = ({
+                        "useNexus.useEffect.connectDubbingStream": ()=>{
+                            delete dubbingSocketsRef.current[jobId];
+                            if (closedRef.current) return;
+                            const attempt = (dubbingRetryRef.current[jobId] || 0) + 1;
+                            dubbingRetryRef.current[jobId] = attempt;
+                            const wait = Math.min(12000, 1000 * Math.pow(1.7, attempt)) + Math.floor(Math.random() * 250);
+                            window.setTimeout({
+                                "useNexus.useEffect.connectDubbingStream": ()=>connectDubbingStream(jobId)
+                            }["useNexus.useEffect.connectDubbingStream"], wait);
+                        }
+                    })["useNexus.useEffect.connectDubbingStream"];
+                    ws.onerror = ({
+                        "useNexus.useEffect.connectDubbingStream": ()=>{
+                            try {
+                                ws.close();
+                            } catch  {}
+                        }
+                    })["useNexus.useEffect.connectDubbingStream"];
+                }
+            }["useNexus.useEffect.connectDubbingStream"];
+            const connectWs = {
+                "useNexus.useEffect.connectWs": ()=>{
+                    if (intentionalClose) return;
+                    socket = new WebSocket(__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getWsUrl());
+                    socket.onopen = ({
+                        "useNexus.useEffect.connectWs": ()=>{
+                            reconnectAttempt = 0;
+                            setIsConnected(true);
+                        }
+                    })["useNexus.useEffect.connectWs"];
+                    socket.onclose = ({
+                        "useNexus.useEffect.connectWs": ()=>{
+                            setIsConnected(false);
+                            if (intentionalClose) return;
+                            const base = Math.min(12000, 1000 * Math.pow(1.8, reconnectAttempt));
+                            const jitter = Math.floor(Math.random() * 300);
+                            reconnectAttempt += 1;
+                            reconnectTimer = window.setTimeout(connectWs, base + jitter);
+                        }
+                    })["useNexus.useEffect.connectWs"];
+                    socket.onmessage = ({
+                        "useNexus.useEffect.connectWs": (event)=>{
+                            let data;
+                            try {
+                                data = JSON.parse(event.data);
+                            } catch  {
+                                return;
+                            }
+                            if (data.type === "LOG_EVENT") {
+                                if (logsPausedRef.current) {
+                                    return;
+                                }
+                                const incoming = data.data || {};
+                                pendingRef.current.logEvents.push(incoming);
+                                scheduleFlush();
+                            } else if (data.type === "RUNTIME_EVENT") {
+                                const evt = data.data || {};
+                                if (evt?.task_id && typeof evt?.event === "string") {
+                                    const update = {
+                                        id: evt.task_id
+                                    };
+                                    if (typeof evt.pipeline_step === "string") update.pipeline_step = evt.pipeline_step;
+                                    if (typeof evt.pipeline_percent === "number") update.pipeline_percent = Math.round(evt.pipeline_percent * 100) / 100;
+                                    if (typeof evt.detail === "string") update.pipeline_detail = evt.detail;
+                                    if (typeof evt.mode === "string") update.mode = evt.mode;
+                                    if (typeof evt.background_mode === "string") update.bg_mode = evt.background_mode;
+                                    if (evt.event === "download_speed") {
+                                        if (typeof evt.speed === "number") update.speed_value = evt.speed;
+                                        if (typeof evt.speed_text === "string") update.speed = evt.speed_text;
+                                    }
+                                    if (evt.event === "download_bytes") {
+                                        if (typeof evt.downloaded_bytes === "number") update.downloaded_bytes = evt.downloaded_bytes;
+                                        if (typeof evt.total_bytes === "number") update.total_bytes = evt.total_bytes;
+                                    }
+                                    if (evt.event === "download_percent" && typeof evt.percent === "number") {
+                                        update.progress = Math.round(evt.percent * 10) / 10;
+                                    }
+                                    if (evt.event === "download_eta" && evt.eta !== undefined) {
+                                        update.eta = String(evt.eta);
+                                    }
+                                    if (evt.event === "playlist_progress") {
+                                        if (typeof evt.overall_pct === "number") update.playlist_overall_pct = evt.overall_pct;
+                                        if (typeof evt.video_index === "number") update.playlist_video_index = evt.video_index;
+                                        if (typeof evt.total_videos === "number") update.playlist_total_videos = evt.total_videos;
+                                        if (typeof evt.completed_videos === "number") update.playlist_completed_videos = evt.completed_videos;
+                                        if (typeof evt.current_video_pct === "number") update.playlist_current_video_pct = evt.current_video_pct;
+                                        if (typeof evt.overall_pct === "number") update.progress = Math.round(evt.overall_pct * 10) / 10;
+                                        update.pipeline_detail = `Playlist ${evt.video_index ?? 0}/${evt.total_videos ?? 0} item ${(evt.current_video_pct ?? 0).toFixed ? evt.current_video_pct.toFixed(1) : evt.current_video_pct}%`;
+                                    }
+                                    if (evt.event === "current_task_status") {
+                                        if (typeof evt.status === "string") update.status = evt.status;
+                                        if (typeof evt.stage === "string") update.current_stage = evt.stage;
+                                        if (typeof evt.stage_percent === "number") update.stage_percent = Math.round(evt.stage_percent * 100) / 100;
+                                        if (typeof evt.progress === "number") update.progress = Math.round(evt.progress * 10) / 10;
+                                        if (typeof evt.file === "string") update.file = evt.file;
+                                    }
+                                    if (evt.event === "dubbing_stage") {
+                                        if (typeof evt.job_id === "string" && evt.job_id) update.dubbing_job_id = evt.job_id;
+                                        if (typeof evt.stage === "string") update.dubbing_stage = evt.stage;
+                                        if (typeof evt.stage_pct === "number") update.dubbing_stage_pct = Math.round(evt.stage_pct * 10) / 10;
+                                        if (typeof evt.eta_seconds === "number") update.dubbing_eta_seconds = Number(evt.eta_seconds);
+                                        if (typeof evt.message === "string") update.dubbing_message = evt.message;
+                                        const jid = String(evt.job_id || "");
+                                        if (jid) {
+                                            connectDubbingStream(jid);
+                                        }
+                                    }
+                                    pendingRef.current.taskUpdates.push(update);
+                                    scheduleFlush();
+                                }
+                            } else if (data.type === "progress") {
+                                const update = {
+                                    id: data.task_id || data.id
+                                };
+                                if (typeof data.overall_pct === "number") update.progress = Math.round(data.overall_pct * 10) / 10;
+                                if (typeof data.stage === "string") update.pipeline_step = data.stage;
+                                if (typeof data.stage_pct === "number") update.pipeline_percent = Math.round(data.stage_pct * 10) / 10;
+                                if (typeof data.speed_bps === "number") {
+                                    const mb = data.speed_bps / (1024 * 1024);
+                                    update.speed_value = mb;
+                                    update.speed = `${mb.toFixed(2)} MB/s`;
+                                }
+                                if (typeof data.eta_sec === "number") update.eta = `${Math.max(0, Math.round(data.eta_sec))}s`;
+                                if (typeof data.downloaded_bytes === "number") update.downloaded_bytes = data.downloaded_bytes;
+                                if (typeof data.total_bytes === "number") update.total_bytes = data.total_bytes;
+                                if (update.id) {
+                                    pendingRef.current.taskUpdates.push(update);
+                                    scheduleFlush();
+                                }
+                            } else if (data.type === "playlist_progress") {
+                                const update = {
+                                    id: data.task_id || data.id
+                                };
+                                update.playlist_overall_pct = typeof data.overall_pct === "number" ? data.overall_pct : undefined;
+                                update.playlist_video_index = data.video_index;
+                                update.playlist_total_videos = data.total_videos;
+                                update.playlist_completed_videos = data.completed_videos;
+                                update.playlist_current_video_pct = data.current_video_pct;
+                                if (typeof data.overall_pct === "number") {
+                                    update.progress = Math.round(data.overall_pct * 10) / 10;
+                                }
+                                if (update.id) {
+                                    pendingRef.current.taskUpdates.push(update);
+                                    scheduleFlush();
+                                }
+                            } else if (data.type === "LOG_HISTORY") {
+                                const history = Array.isArray(data.data) ? data.data.slice(0, 200) : [];
+                                setLogs(history);
+                            } else if (data.type === "SYSTEM_METRICS") {
+                                pendingRef.current.systemMetrics = data;
+                                scheduleFlush();
+                            } else if (data.id) {
+                                pendingRef.current.taskUpdates.push(data);
+                                scheduleFlush();
+                            }
+                        }
+                    })["useNexus.useEffect.connectWs"];
+                }
+            }["useNexus.useEffect.connectWs"];
+            connectWs();
+            return ({
+                "useNexus.useEffect": ()=>{
+                    closedRef.current = true;
+                    intentionalClose = true;
+                    clearInterval(statsInterval);
+                    if (reconnectTimer) {
+                        clearTimeout(reconnectTimer);
+                        reconnectTimer = null;
+                    }
+                    if (rafRef.current) {
+                        cancelAnimationFrame(rafRef.current);
+                        rafRef.current = null;
+                    }
+                    socket?.close();
+                    for (const ws of Object.values(dubbingSocketsRef.current)){
+                        try {
+                            ws.close();
+                        } catch  {}
+                    }
+                    dubbingSocketsRef.current = {};
+                }
+            })["useNexus.useEffect"];
+        }
+    }["useNexus.useEffect"], [
+        refreshState,
+        applyDerivedTaskMetrics
+    ]);
+    const addDownload = async (url, options)=>{
+        const res = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].startDownload({
+            url,
+            ...options
+        });
+        return res;
+    };
+    const pauseTask = async (id)=>{
+        try {
+            await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].pauseTask(id);
+        } catch (err) {
+            console.warn("Pause failed:", err);
+        }
+    };
+    const resumeTask = async (id)=>{
+        try {
+            await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].resumeTask(id);
+        } catch (err) {
+            console.warn("Resume failed:", err);
+        }
+    };
+    const cancelTask = async (id)=>{
+        try {
+            await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].cancelTask(id);
+            setTasks((prev)=>prev.filter((t)=>t.id !== id));
+        } catch (err) {
+            console.warn("Cancel failed:", err);
+        }
+    };
+    const openFolder = async (path)=>{
+        try {
+            await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].openFolder(path);
+        } catch (err) {
+            console.warn("Open folder failed:", err);
+        }
+    };
+    const selectFolder = async (startDir)=>{
+        try {
+            return await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].selectFolder(startDir || "");
+        } catch (err) {
+            console.warn("Select folder failed:", err);
+            return {
+                status: "error",
+                message: "Select folder failed"
+            };
+        }
+    };
+    const selectFile = async (startDir)=>{
+        try {
+            return await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].selectFile(startDir || "");
+        } catch (err) {
+            console.warn("Select file failed:", err);
+            return {
+                status: "error",
+                message: "Select file failed"
+            };
+        }
+    };
+    const openFile = async (filePath)=>{
+        try {
+            await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].openFile(filePath);
+        } catch (err) {
+            console.warn("Open file failed:", err);
+        }
+    };
+    const removeTask = (id)=>{
+        setTasks((prev)=>prev.filter((t)=>t.id !== id));
+    };
+    const clearLogs = ()=>{
+        setLogs([]);
+    };
+    return {
+        tasks,
+        stats,
+        logs,
+        logsPaused,
+        isConnected,
+        addDownload,
+        pauseTask,
+        resumeTask,
+        cancelTask,
+        removeTask,
+        openFolder,
+        selectFolder,
+        selectFile,
+        openFile,
+        clearLogs,
+        setLogsPaused,
+        refreshState
+    };
+}
+_s(useNexus, "Hu6z2giK+oQ+ApJfB40aD4WiD38=");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),
+"[project]/components/ai-tools-page.tsx [app-client] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "AIToolsPage",
+    ()=>AIToolsPage
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-down.js [app-client] (ecmascript) <export default as ChevronDown>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$upload$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Upload$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/upload.js [app-client] (ecmascript) <export default as Upload>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$play$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Play$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/play.js [app-client] (ecmascript) <export default as Play>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$server$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Server$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/server.js [app-client] (ecmascript) <export default as Server>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$loader$2d$circle$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Loader2$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/loader-circle.js [app-client] (ecmascript) <export default as Loader2>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$refresh$2d$cw$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__RefreshCw$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/refresh-cw.js [app-client] (ecmascript) <export default as RefreshCw>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$volume$2d$2$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Volume2$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/volume-2.js [app-client] (ecmascript) <export default as Volume2>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$cpu$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Cpu$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/cpu.js [app-client] (ecmascript) <export default as Cpu>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$hard$2d$drive$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__HardDrive$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/hard-drive.js [app-client] (ecmascript) <export default as HardDrive>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$memory$2d$stick$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__MemoryStick$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/memory-stick.js [app-client] (ecmascript) <export default as MemoryStick>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$wifi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Wifi$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/wifi.js [app-client] (ecmascript) <export default as Wifi>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$wifi$2d$off$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__WifiOff$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/wifi-off.js [app-client] (ecmascript) <export default as WifiOff>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$settings$2d$2$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Settings2$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/settings-2.js [app-client] (ecmascript) <export default as Settings2>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$mic$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Mic$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/mic.js [app-client] (ecmascript) <export default as Mic>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$external$2d$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ExternalLink$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/external-link.js [app-client] (ecmascript) <export default as ExternalLink>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$activity$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Activity$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/activity.js [app-client] (ecmascript) <export default as Activity>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$right$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronRight$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-right.js [app-client] (ecmascript) <export default as ChevronRight>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Shield$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/shield.js [app-client] (ecmascript) <export default as Shield>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/ui/button.tsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$slider$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/ui/slider.tsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/ui/input.tsx [app-client] (ecmascript)"); // Added from new list
+var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$page$2d$header$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/page-header.tsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/utils.ts [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/api.ts [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$hooks$2f$use$2d$debounced$2d$config$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/hooks/use-debounced-config.ts [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$hooks$2f$use$2d$nexus$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/hooks/use-nexus.ts [app-client] (ecmascript)");
+;
+var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.signature();
+"use client";
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+/* â”€â”€â”€â”€â”€ Reusable Select â”€â”€â”€â”€â”€ */ function Select({ value, onChange, options, className }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("relative", className),
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
+                value: value,
+                onChange: (e)=>onChange(e.target.value),
+                className: "w-full appearance-none h-11 rounded-xl bg-black/40 border border-white/10 text-sm text-foreground pl-4 pr-10 focus:outline-none focus:border-primary/50 transition-all font-medium",
+                children: options.map((opt, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
+                        value: opt.value,
+                        className: "bg-neutral-900",
+                        children: opt.label
+                    }, `${opt.value}-${idx}`, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 73,
+                        columnNumber: 11
+                    }, this))
+            }, void 0, false, {
+                fileName: "[project]/components/ai-tools-page.tsx",
+                lineNumber: 67,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__["ChevronDown"], {
+                className: "absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"
+            }, void 0, false, {
+                fileName: "[project]/components/ai-tools-page.tsx",
+                lineNumber: 78,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/components/ai-tools-page.tsx",
+        lineNumber: 66,
+        columnNumber: 5
+    }, this);
+}
+_c = Select;
+/* â”€â”€â”€â”€â”€ Toggle Switch â”€â”€â”€â”€â”€ */ function Toggle({ enabled, onChange, size = "default" }) {
+    const h = size === "sm" ? "h-4 w-7" : "h-6 w-11";
+    const dot = size === "sm" ? "h-3 w-3" : "h-5 w-5";
+    const translate = size === "sm" ? "translate-x-3" : "translate-x-5";
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+        type: "button",
+        role: "switch",
+        "aria-checked": enabled,
+        onClick: ()=>onChange(!enabled),
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("relative inline-flex shrink-0 items-center rounded-full transition-all duration-300 focus-visible:outline-none", h, enabled ? "bg-primary shadow-[0_0_12px_oklch(0.80_0.16_85_/_0.3)]" : "bg-white/10"),
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+            className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("inline-block rounded-full bg-white shadow-sm transition-all duration-300", dot, enabled ? translate : "translate-x-0.5")
+        }, void 0, false, {
+            fileName: "[project]/components/ai-tools-page.tsx",
+            lineNumber: 108,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/components/ai-tools-page.tsx",
+        lineNumber: 97,
+        columnNumber: 5
+    }, this);
+}
+_c1 = Toggle;
+/* â”€â”€â”€â”€â”€ Section Card â”€â”€â”€â”€â”€ */ function SectionCard({ title, icon, children, action, statusDot, collapsible = false, defaultOpen = true }) {
+    _s();
+    const [open, setOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(defaultOpen);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "rounded-2xl border border-white/5 bg-white/[0.03] backdrop-blur-xl overflow-hidden transition-all duration-500 hover:bg-white/[0.04] hover:border-white/10",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                role: collapsible ? "button" : undefined,
+                tabIndex: collapsible ? 0 : undefined,
+                onClick: collapsible ? ()=>setOpen(!open) : undefined,
+                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("flex w-full items-center justify-between px-6 py-5 border-b border-white/5", collapsible && "cursor-pointer select-none", !open && "border-b-0"),
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "flex items-center gap-4",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 border border-primary/20",
+                                children: icon
+                            }, void 0, false, {
+                                fileName: "[project]/components/ai-tools-page.tsx",
+                                lineNumber: 151,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                        className: "text-sm font-semibold tracking-wide text-foreground",
+                                        children: title
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/ai-tools-page.tsx",
+                                        lineNumber: 155,
+                                        columnNumber: 13
+                                    }, this),
+                                    statusDot
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/components/ai-tools-page.tsx",
+                                lineNumber: 154,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 150,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "flex items-center gap-4",
+                        onClick: (e)=>e.stopPropagation(),
+                        children: [
+                            action,
+                            collapsible && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$right$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronRight$3e$__["ChevronRight"], {
+                                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("h-5 w-5 text-muted-foreground transition-all duration-300", open && "rotate-90 text-primary")
+                            }, void 0, false, {
+                                fileName: "[project]/components/ai-tools-page.tsx",
+                                lineNumber: 162,
+                                columnNumber: 13
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 159,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/ai-tools-page.tsx",
+                lineNumber: 140,
+                columnNumber: 7
+            }, this),
+            open && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "p-8 space-y-8 animate-in slide-in-from-top-2 duration-500",
+                children: children
+            }, void 0, false, {
+                fileName: "[project]/components/ai-tools-page.tsx",
+                lineNumber: 171,
+                columnNumber: 16
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/components/ai-tools-page.tsx",
+        lineNumber: 139,
+        columnNumber: 5
+    }, this);
+}
+_s(SectionCard, "pG0khZI24VrkSmCZcWM9qqrVMh4=");
+_c2 = SectionCard;
+/* â”€â”€â”€â”€â”€ Status Indicator â”€â”€â”€â”€â”€ */ function StatusBadge({ status, label }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "flex items-center gap-2 mt-1",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("h-1.5 w-1.5 rounded-full", status === "connected" || status === "ready" ? "bg-emerald-400 animate-pulse shadow-[0_0_8px_oklch(0.8_0.2_150)]" : status === "error" ? "bg-destructive shadow-[0_0_8px_oklch(0.6_0.2_20)]" : "bg-muted-foreground/30")
+            }, void 0, false, {
+                fileName: "[project]/components/ai-tools-page.tsx",
+                lineNumber: 186,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("text-[11px] font-semibold tracking-wide", status === "connected" || status === "ready" ? "text-emerald-400" : status === "error" ? "text-destructive" : "text-muted-foreground"),
+                children: label
+            }, void 0, false, {
+                fileName: "[project]/components/ai-tools-page.tsx",
+                lineNumber: 192,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/components/ai-tools-page.tsx",
+        lineNumber: 185,
+        columnNumber: 5
+    }, this);
+}
+_c3 = StatusBadge;
+/* â”€â”€â”€â”€â”€ Stat Card â”€â”€â”€â”€â”€ */ function StatMini({ icon, label, value, subtext }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "flex items-center gap-4 rounded-2xl bg-white/[0.03] border border-white/5 px-5 py-4 transition-all hover:bg-white/[0.05] hover:border-primary/20 group",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 border border-primary/20 group-hover:scale-110 transition-transform",
+                children: icon
+            }, void 0, false, {
+                fileName: "[project]/components/ai-tools-page.tsx",
+                lineNumber: 208,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "text-[11px] font-semibold tracking-wide text-muted-foreground",
+                        children: label
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 212,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "text-xl font-bold text-foreground font-mono tabular-nums leading-tight",
+                        children: value
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 213,
+                        columnNumber: 9
+                    }, this),
+                    subtext && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "text-[11px] text-muted-foreground/70 font-medium tracking-wide mt-0.5",
+                        children: subtext
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 214,
+                        columnNumber: 21
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/ai-tools-page.tsx",
+                lineNumber: 211,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/components/ai-tools-page.tsx",
+        lineNumber: 207,
+        columnNumber: 5
+    }, this);
+}
+_c4 = StatMini;
+function ToggleCard({ label, sub, enabled, toggle }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        onClick: toggle,
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("cursor-pointer p-4 rounded-xl border transition-all flex flex-col justify-between h-24 select-none", enabled ? "bg-primary/10 border-primary/30 shadow-[0_0_20px_oklch(0.80_0.16_85_/_0.05)]" : "bg-white/[0.02] border-white/5 hover:border-white/20"),
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "flex justify-between items-start",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("text-[11px] font-semibold tracking-wide", enabled ? "text-primary" : "text-muted-foreground"),
+                        children: label
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 230,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("h-1.5 w-1.5 rounded-full", enabled ? "bg-primary animate-pulse shadow-[0_0_8px_oklch(0.8_0.16_85)]" : "bg-white/10")
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 231,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/ai-tools-page.tsx",
+                lineNumber: 229,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "text-[10px] text-muted-foreground font-medium tracking-wide",
+                        children: sub
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 234,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("h-0.5 w-6 mt-2 transition-all duration-500", enabled ? "bg-primary w-12" : "bg-white/10")
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 235,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/ai-tools-page.tsx",
+                lineNumber: 233,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/components/ai-tools-page.tsx",
+        lineNumber: 222,
+        columnNumber: 5
+    }, this);
+}
+_c5 = ToggleCard;
+function AIToolsPage() {
+    _s1();
+    const { stats } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$hooks$2f$use$2d$nexus$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useNexus"])();
+    const sampleInputRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const [s, setS] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
+        // Ollama
+        ollamaModel: "llama3:latest",
+        ollamaStatus: "offline",
+        ollamaModelsCount: 0,
+        ollamaEndpoint: "http://localhost:11434",
+        ollamaAutoStart: true,
+        ollamaGPULayers: "auto",
+        ollamaCtxLength: "4096",
+        ollamaKeepAlive: "15m",
+        ollamaModels: [],
+        // Local TTS
+        ttsStatus: "loading",
+        ttsEngines: [
+            "Microsoft Edge TTS"
+        ],
+        ttsEngine: "kokoro-tts",
+        ttsEngineVoice: "af_sarah",
+        profileName: "",
+        profileLang: "en",
+        sampleFile: "",
+        sampleBlob: null,
+        customVoice: "",
+        ttsSpeed: [
+            1.0
+        ],
+        ttsPitch: [
+            1.0
+        ],
+        voiceProfiles: [],
+        // Whisper STT
+        whisperStatus: "offline",
+        whisperModel: "base",
+        whisperModels: [],
+        whisperDevice: "cuda",
+        whisperQuantization: "float16",
+        whisperBatchSize: "16",
+        whisperVadFilter: true,
+        whisperWordTimestamps: true,
+        whisperDiarization: false,
+        whisperMaxSegmentLen: "30",
+        // Cloud AI + Cloud TTS
+        cloudAIEnabled: false,
+        cloudTTSEnabled: false,
+        cloudAIProvider: "auto",
+        cloudTTSProvider: "auto",
+        cloudAIProviderPreference: "auto",
+        cloudTTSProviderPreference: "auto",
+        cloudAIApiKey: "",
+        cloudTTSApiKey: "",
+        cloudAIMaskedKey: "",
+        cloudTTSMaskedKey: "",
+        cloudAIKeyRef: "",
+        cloudTTSKeyRef: "",
+        cloudVoiceId: "",
+        localAIFallbackEnabled: true,
+        cloudAIStatusLabel: "Not Tested",
+        cloudTTSStatusLabel: "Not Tested",
+        cloudAIFallbackReason: "",
+        cloudTTSFallbackReason: "",
+        quotaAIRequestsRemaining: 0,
+        quotaAICharsRemaining: 0,
+        quotaTTSRequestsRemaining: 0,
+        quotaTtsSecondsRemaining: 0,
+        limitAIRequestsPerDay: 1000,
+        limitAICharsPerDay: 2000000,
+        limitTTSRequestsPerDay: 1000,
+        limitTtsSecondsPerDay: 36000,
+        analyticsProviders: [],
+        analyticsTasks: [],
+        // System Settings
+        gpuAcceleration: true,
+        vramLimit: "auto",
+        cacheModels: true,
+        autoDownloadModels: false
+    });
+    const [checking, setChecking] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({});
+    const scheduleConfigUpdate = (0, __TURBOPACK__imported__module__$5b$project$5d2f$hooks$2f$use$2d$debounced$2d$config$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useDebouncedConfigUpdate"])(250);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "AIToolsPage.useEffect": ()=>{
+            // Initial Sync
+            const syncAll = {
+                "AIToolsPage.useEffect.syncAll": async ()=>{
+                    try {
+                        const [voices, ollama, tts, whisper, whisperModels, config, providerConfig, providerStatus, providerQuota, providerAnalytics] = await Promise.allSettled([
+                            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getVoices(),
+                            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getOllamaStatus(),
+                            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getTtsStatus(),
+                            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getWhisperStatus(),
+                            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getWhisperModels(),
+                            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getConfig(),
+                            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getProvidersConfig(),
+                            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getProvidersStatus(),
+                            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getProvidersQuota(),
+                            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getProvidersAnalytics(200)
+                        ]);
+                        const providerCfg = providerConfig.status === "fulfilled" ? providerConfig.value : {};
+                        const providerStat = providerStatus.status === "fulfilled" ? providerStatus.value : {};
+                        const providerQ = providerQuota.status === "fulfilled" ? providerQuota.value : {};
+                        const providerA = providerAnalytics.status === "fulfilled" ? providerAnalytics.value : {};
+                        const aiLimits = providerCfg?.ai?.limits || providerCfg?.cloud_ai_limits || {};
+                        const ttsLimits = providerCfg?.tts?.limits || providerCfg?.cloud_tts_limits || {};
+                        const aiRemaining = providerQ?.ai?.remaining || providerStat?.ai?.quota?.remaining || {};
+                        const ttsRemaining = providerQ?.tts?.remaining || providerStat?.tts?.quota?.remaining || {};
+                        const aiMasked = providerCfg?.keys_masked?.ai_api_key || providerCfg?.keys_masked?.openai_api_key || "";
+                        const ttsMasked = providerCfg?.keys_masked?.tts_api_key || providerCfg?.keys_masked?.elevenlabs_api_key || "";
+                        setS({
+                            "AIToolsPage.useEffect.syncAll": (prev)=>({
+                                    ...prev,
+                                    voiceProfiles: voices.status === 'fulfilled' ? voices.value.profiles || [] : [],
+                                    ollamaStatus: ollama.status === 'fulfilled' ? ollama.value.status === "connected" ? "connected" : "offline" : "error",
+                                    ollamaModels: ollama.status === 'fulfilled' ? ollama.value.models || [] : [],
+                                    ollamaModelsCount: ollama.status === 'fulfilled' ? ollama.value.models?.length || 0 : 0,
+                                    ttsStatus: tts.status === 'fulfilled' ? tts.value.status === "Ready" ? "ready" : "offline" : "error",
+                                    ttsEngines: tts.status === 'fulfilled' ? tts.value.engines || [
+                                        "Microsoft Edge TTS"
+                                    ] : [
+                                        "Microsoft Edge TTS"
+                                    ],
+                                    whisperStatus: whisper.status === 'fulfilled' ? whisper.value.status === "Available" ? "ready" : "offline" : "error",
+                                    whisperModels: whisperModels.status === 'fulfilled' ? (Array.isArray(whisperModels.value?.installed_models) ? whisperModels.value.installed_models : []).map({
+                                        "AIToolsPage.useEffect.syncAll": (m)=>({
+                                                value: String(m),
+                                                label: String(m)
+                                            })
+                                    }["AIToolsPage.useEffect.syncAll"]) : prev.whisperModels,
+                                    ollamaModel: config.status === 'fulfilled' ? config.value.ollama_model || prev.ollamaModel : prev.ollamaModel,
+                                    ollamaEndpoint: config.status === 'fulfilled' ? config.value.ollama_endpoint || prev.ollamaEndpoint : prev.ollamaEndpoint,
+                                    whisperModel: config.status === 'fulfilled' ? config.value.whisper_model || prev.whisperModel : prev.whisperModel,
+                                    ttsEngine: config.status === 'fulfilled' ? String(config.value.tts_engine || prev.ttsEngine) : prev.ttsEngine,
+                                    ttsEngineVoice: config.status === 'fulfilled' ? String(config.value.dubbing_voice || prev.ttsEngineVoice) : prev.ttsEngineVoice,
+                                    cloudAIEnabled: providerConfig.status === "fulfilled" ? Boolean(providerCfg?.cloud_ai_enabled) : prev.cloudAIEnabled,
+                                    cloudTTSEnabled: providerConfig.status === "fulfilled" ? Boolean(providerCfg?.cloud_tts_enabled ?? providerCfg?.cloud_ai_enabled) : prev.cloudTTSEnabled,
+                                    cloudAIProvider: providerConfig.status === "fulfilled" ? String(providerCfg?.cloud_ai_provider || providerCfg?.cloud_provider || "auto") : prev.cloudAIProvider,
+                                    cloudTTSProvider: providerConfig.status === "fulfilled" ? String(providerCfg?.cloud_tts_provider || providerCfg?.cloud_provider || "auto") : prev.cloudTTSProvider,
+                                    cloudAIProviderPreference: providerConfig.status === "fulfilled" ? String(providerCfg?.ai_provider_preference || providerCfg?.ai?.provider_preference || "auto") : prev.cloudAIProviderPreference,
+                                    cloudTTSProviderPreference: providerConfig.status === "fulfilled" ? String(providerCfg?.tts_provider_preference || providerCfg?.tts?.provider_preference || "auto") : prev.cloudTTSProviderPreference,
+                                    cloudAIApiKey: aiMasked || prev.cloudAIApiKey,
+                                    cloudTTSApiKey: ttsMasked || prev.cloudTTSApiKey,
+                                    cloudAIMaskedKey: aiMasked || prev.cloudAIMaskedKey,
+                                    cloudTTSMaskedKey: ttsMasked || prev.cloudTTSMaskedKey,
+                                    cloudAIKeyRef: providerConfig.status === "fulfilled" ? String(providerCfg?.ai_key_ref || providerCfg?.cloud_key_ref || "") : prev.cloudAIKeyRef,
+                                    cloudTTSKeyRef: providerConfig.status === "fulfilled" ? String(providerCfg?.tts_key_ref || providerCfg?.cloud_key_ref || "") : prev.cloudTTSKeyRef,
+                                    cloudVoiceId: providerConfig.status === "fulfilled" ? String(providerCfg?.cloud_voice_id || "") : prev.cloudVoiceId,
+                                    localAIFallbackEnabled: providerConfig.status === "fulfilled" ? Boolean(providerCfg?.local_ai_fallback_enabled ?? true) : prev.localAIFallbackEnabled,
+                                    cloudAIStatusLabel: providerStatus.status === "fulfilled" ? `Active: ${String(providerStat?.ai?.active_provider || providerStat?.active_provider_ai || "local")}` : prev.cloudAIStatusLabel,
+                                    cloudTTSStatusLabel: providerStatus.status === "fulfilled" ? `Active: ${String(providerStat?.tts?.active_provider || providerStat?.active_provider_tts || "local")}` : prev.cloudTTSStatusLabel,
+                                    cloudAIFallbackReason: providerStatus.status === "fulfilled" ? String(providerStat?.ai?.fallback_reason || providerStat?.fallback_reason_ai || "") : prev.cloudAIFallbackReason,
+                                    cloudTTSFallbackReason: providerStatus.status === "fulfilled" ? String(providerStat?.tts?.fallback_reason || providerStat?.fallback_reason_tts || "") : prev.cloudTTSFallbackReason,
+                                    quotaAIRequestsRemaining: Number(aiRemaining?.requests ?? prev.quotaAIRequestsRemaining),
+                                    quotaAICharsRemaining: Number(aiRemaining?.chars ?? prev.quotaAICharsRemaining),
+                                    quotaTTSRequestsRemaining: Number(ttsRemaining?.requests ?? prev.quotaTTSRequestsRemaining),
+                                    quotaTtsSecondsRemaining: Number(ttsRemaining?.tts_seconds ?? prev.quotaTtsSecondsRemaining),
+                                    limitAIRequestsPerDay: Number(aiLimits?.requests_per_day ?? prev.limitAIRequestsPerDay),
+                                    limitAICharsPerDay: Number(aiLimits?.chars_per_day ?? prev.limitAICharsPerDay),
+                                    limitTTSRequestsPerDay: Number(ttsLimits?.requests_per_day ?? prev.limitTTSRequestsPerDay),
+                                    limitTtsSecondsPerDay: Number(ttsLimits?.tts_seconds_per_day ?? prev.limitTtsSecondsPerDay),
+                                    analyticsProviders: Array.isArray(providerA?.providers) ? providerA.providers : prev.analyticsProviders,
+                                    analyticsTasks: Array.isArray(providerA?.tasks) ? providerA.tasks : prev.analyticsTasks
+                                })
+                        }["AIToolsPage.useEffect.syncAll"]);
+                    } catch (err) {
+                        console.warn("AI Sync failed", err);
+                    }
+                }
+            }["AIToolsPage.useEffect.syncAll"];
+            syncAll();
+        }
+    }["AIToolsPage.useEffect"], []);
+    const CONFIG_MAP = {
+        ollamaModel: "ollama_model",
+        ollamaEndpoint: "ollama_endpoint",
+        ttsEngine: "tts_engine",
+        ttsEngineVoice: "dubbing_voice",
+        ttsSpeed: "tts_speed",
+        ttsPitch: "tts_pitch",
+        whisperModel: "whisper_model",
+        whisperDevice: "whisper_device",
+        whisperQuantization: "whisper_quantization",
+        whisperBatchSize: "whisper_batch_size",
+        whisperVadFilter: "whisper_vad_filter",
+        whisperWordTimestamps: "whisper_word_timestamps",
+        whisperDiarization: "whisper_diarization",
+        whisperMaxSegmentLen: "whisper_max_segment_len",
+        gpuAcceleration: "gpu_acceleration"
+    };
+    const u = (key, value)=>{
+        setS((p)=>({
+                ...p,
+                [key]: value
+            }));
+        const mapped = CONFIG_MAP[key];
+        if (mapped) {
+            if (key === "ttsSpeed" || key === "ttsPitch") {
+                scheduleConfigUpdate({
+                    [mapped]: value
+                });
+            } else {
+                __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].updateConfig({
+                    [mapped]: value
+                }).catch(()=>{});
+            }
+        }
+    };
+    const performCheck = async (type)=>{
+        setChecking((prev)=>({
+                ...prev,
+                [type]: true
+            }));
+        try {
+            if (type === "ollama") {
+                const data = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getOllamaStatus();
+                u("ollamaStatus", data.status === "connected" ? "connected" : "offline");
+                u("ollamaModels", data.models || []);
+                u("ollamaModelsCount", data.models?.length || 0);
+            } else if (type === "tts") {
+                const data = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getTtsStatus();
+                u("ttsStatus", data.status === "Ready" ? "ready" : "offline");
+                u("ttsEngines", data.engines || [
+                    "Microsoft Edge TTS"
+                ]);
+            } else if (type === "whisper") {
+                const data = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getWhisperStatus();
+                u("whisperStatus", data.status === "Available" ? "ready" : "offline");
+                const models = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getWhisperModels();
+                const installed = Array.isArray(models?.installed_models) ? models.installed_models : [];
+                u("whisperModels", installed.map((m)=>({
+                        value: String(m),
+                        label: String(m)
+                    })));
+            }
+        } catch (e) {
+            u(`${type}Status`, "error");
+        }
+        setChecking((prev)=>({
+                ...prev,
+                [type]: false
+            }));
+    };
+    const handleInitiateCloning = async ()=>{
+        try {
+            if (!s.sampleBlob) {
+                throw new Error("Please upload a voice sample first.");
+            }
+            const upload = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].uploadVoiceProfile({
+                engine: s.ttsEngine,
+                profile_name: s.profileName || "custom_voice",
+                language: s.profileLang,
+                file: s.sampleBlob
+            });
+            if (Array.isArray(upload?.profiles) && upload.profiles.length > 0) {
+                u("voiceProfiles", upload.profiles);
+            }
+            if (upload?.voice_id) {
+                u("ttsEngineVoice", String(upload.voice_id));
+            }
+            await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].updateConfig({
+                profile_name: s.profileName,
+                profile_lang: s.profileLang,
+                tts_engine: s.ttsEngine,
+                dubbing_voice: s.ttsEngineVoice
+            });
+            await performCheck("tts");
+        } catch (err) {
+            console.warn("Voice cloning init failed:", err);
+        }
+    };
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "AIToolsPage.useEffect": ()=>{
+            const engine = String(s.ttsEngine || "");
+            if (!engine) return;
+            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getVoices(engine).then({
+                "AIToolsPage.useEffect": (res)=>{
+                    const rows = Array.isArray(res?.profiles) ? res.profiles : Array.isArray(res?.voices) ? res.voices : [];
+                    const mapped = rows.map({
+                        "AIToolsPage.useEffect.mapped": (v)=>({
+                                id: String(v?.id || ""),
+                                name: String(v?.name || v?.id || "voice")
+                            })
+                    }["AIToolsPage.useEffect.mapped"]).filter({
+                        "AIToolsPage.useEffect.mapped": (v)=>v.id
+                    }["AIToolsPage.useEffect.mapped"]);
+                    if (mapped.length > 0) {
+                        u("voiceProfiles", mapped);
+                        if (!mapped.some({
+                            "AIToolsPage.useEffect": (m)=>m.id === s.ttsEngineVoice
+                        }["AIToolsPage.useEffect"])) {
+                            u("ttsEngineVoice", mapped[0].id);
+                        }
+                    }
+                }
+            }["AIToolsPage.useEffect"]).catch({
+                "AIToolsPage.useEffect": ()=>{}
+            }["AIToolsPage.useEffect"]);
+        }
+    }["AIToolsPage.useEffect"], [
+        s.ttsEngine
+    ]);
+    const handlePreviewVoice = async ()=>{
+        try {
+            const res = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].ttsPreview(String(s.ttsEngine || ""), String(s.ttsEngineVoice || ""), "This is CYGNOVA neural preview.");
+            if (res?.status === "ok" && res.audio_base64) {
+                const audio = new Audio(`data:${res.mime || "audio/wav"};base64,${res.audio_base64}`);
+                await audio.play();
+            }
+        } catch (err) {
+            console.warn("TTS preview failed", err);
+        }
+    };
+    const refreshProviderTelemetry = async ()=>{
+        const [cfg, stat, quota, analytics] = await Promise.allSettled([
+            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getProvidersConfig(),
+            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getProvidersStatus(),
+            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getProvidersQuota(),
+            __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].getProvidersAnalytics(200)
+        ]);
+        const cfgValue = cfg.status === "fulfilled" ? cfg.value : {};
+        const statValue = stat.status === "fulfilled" ? stat.value : {};
+        const quotaValue = quota.status === "fulfilled" ? quota.value : {};
+        const analyticsValue = analytics.status === "fulfilled" ? analytics.value : {};
+        const aiLimits = cfgValue?.ai?.limits || cfgValue?.cloud_ai_limits || {};
+        const ttsLimits = cfgValue?.tts?.limits || cfgValue?.cloud_tts_limits || {};
+        const aiRemaining = quotaValue?.ai?.remaining || statValue?.ai?.quota?.remaining || {};
+        const ttsRemaining = quotaValue?.tts?.remaining || statValue?.tts?.quota?.remaining || {};
+        const aiMasked = cfgValue?.keys_masked?.ai_api_key || cfgValue?.keys_masked?.openai_api_key || "";
+        const ttsMasked = cfgValue?.keys_masked?.tts_api_key || cfgValue?.keys_masked?.elevenlabs_api_key || "";
+        setS((prev)=>({
+                ...prev,
+                cloudAIEnabled: cfg.status === "fulfilled" ? Boolean(cfgValue?.cloud_ai_enabled) : prev.cloudAIEnabled,
+                cloudTTSEnabled: cfg.status === "fulfilled" ? Boolean(cfgValue?.cloud_tts_enabled ?? cfgValue?.cloud_ai_enabled) : prev.cloudTTSEnabled,
+                cloudAIProvider: cfg.status === "fulfilled" ? String(cfgValue?.cloud_ai_provider || cfgValue?.cloud_provider || prev.cloudAIProvider) : prev.cloudAIProvider,
+                cloudTTSProvider: cfg.status === "fulfilled" ? String(cfgValue?.cloud_tts_provider || cfgValue?.cloud_provider || prev.cloudTTSProvider) : prev.cloudTTSProvider,
+                cloudAIProviderPreference: cfg.status === "fulfilled" ? String(cfgValue?.ai_provider_preference || cfgValue?.ai?.provider_preference || prev.cloudAIProviderPreference) : prev.cloudAIProviderPreference,
+                cloudTTSProviderPreference: cfg.status === "fulfilled" ? String(cfgValue?.tts_provider_preference || cfgValue?.tts?.provider_preference || prev.cloudTTSProviderPreference) : prev.cloudTTSProviderPreference,
+                cloudAIApiKey: aiMasked || prev.cloudAIApiKey,
+                cloudTTSApiKey: ttsMasked || prev.cloudTTSApiKey,
+                cloudAIMaskedKey: aiMasked || prev.cloudAIMaskedKey,
+                cloudTTSMaskedKey: ttsMasked || prev.cloudTTSMaskedKey,
+                cloudAIKeyRef: cfg.status === "fulfilled" ? String(cfgValue?.ai_key_ref || cfgValue?.cloud_key_ref || "") : prev.cloudAIKeyRef,
+                cloudTTSKeyRef: cfg.status === "fulfilled" ? String(cfgValue?.tts_key_ref || cfgValue?.cloud_key_ref || "") : prev.cloudTTSKeyRef,
+                cloudVoiceId: cfg.status === "fulfilled" ? String(cfgValue?.cloud_voice_id || prev.cloudVoiceId) : prev.cloudVoiceId,
+                localAIFallbackEnabled: cfg.status === "fulfilled" ? Boolean(cfgValue?.local_ai_fallback_enabled ?? prev.localAIFallbackEnabled) : prev.localAIFallbackEnabled,
+                cloudAIStatusLabel: stat.status === "fulfilled" ? `Active: ${String(statValue?.ai?.active_provider || statValue?.active_provider_ai || "local")}` : prev.cloudAIStatusLabel,
+                cloudTTSStatusLabel: stat.status === "fulfilled" ? `Active: ${String(statValue?.tts?.active_provider || statValue?.active_provider_tts || "local")}` : prev.cloudTTSStatusLabel,
+                cloudAIFallbackReason: stat.status === "fulfilled" ? String(statValue?.ai?.fallback_reason || statValue?.fallback_reason_ai || "") : prev.cloudAIFallbackReason,
+                cloudTTSFallbackReason: stat.status === "fulfilled" ? String(statValue?.tts?.fallback_reason || statValue?.fallback_reason_tts || "") : prev.cloudTTSFallbackReason,
+                quotaAIRequestsRemaining: Number(aiRemaining?.requests ?? prev.quotaAIRequestsRemaining),
+                quotaAICharsRemaining: Number(aiRemaining?.chars ?? prev.quotaAICharsRemaining),
+                quotaTTSRequestsRemaining: Number(ttsRemaining?.requests ?? prev.quotaTTSRequestsRemaining),
+                quotaTtsSecondsRemaining: Number(ttsRemaining?.tts_seconds ?? prev.quotaTtsSecondsRemaining),
+                limitAIRequestsPerDay: Number(aiLimits?.requests_per_day ?? prev.limitAIRequestsPerDay),
+                limitAICharsPerDay: Number(aiLimits?.chars_per_day ?? prev.limitAICharsPerDay),
+                limitTTSRequestsPerDay: Number(ttsLimits?.requests_per_day ?? prev.limitTTSRequestsPerDay),
+                limitTtsSecondsPerDay: Number(ttsLimits?.tts_seconds_per_day ?? prev.limitTtsSecondsPerDay),
+                analyticsProviders: Array.isArray(analyticsValue?.providers) ? analyticsValue.providers : prev.analyticsProviders,
+                analyticsTasks: Array.isArray(analyticsValue?.tasks) ? analyticsValue.tasks : prev.analyticsTasks
+            }));
+    };
+    const handleValidateCloudLink = async ()=>{
+        try {
+            const payload = {
+                cloud_ai_enabled: s.cloudAIEnabled,
+                cloud_tts_enabled: s.cloudTTSEnabled,
+                cloud_ai_provider: s.cloudAIProvider,
+                cloud_tts_provider: s.cloudTTSProvider,
+                cloud_voice_id: s.cloudVoiceId,
+                local_ai_fallback_enabled: s.localAIFallbackEnabled,
+                ai_provider_preference: s.cloudAIProviderPreference,
+                tts_provider_preference: s.cloudTTSProviderPreference,
+                cloud_ai_limits: {
+                    requests_per_day: Number(s.limitAIRequestsPerDay || 1000),
+                    chars_per_day: Number(s.limitAICharsPerDay || 2000000)
+                },
+                cloud_tts_limits: {
+                    requests_per_day: Number(s.limitTTSRequestsPerDay || 1000),
+                    tts_seconds_per_day: Number(s.limitTtsSecondsPerDay || 36000)
+                }
+            };
+            const aiKey = String(s.cloudAIApiKey || "").trim();
+            const ttsKey = String(s.cloudTTSApiKey || "").trim();
+            if (aiKey && !aiKey.includes("*")) {
+                payload.ai_api_key = aiKey;
+            }
+            if (ttsKey && !ttsKey.includes("*")) {
+                payload.tts_api_key = ttsKey;
+            }
+            await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].updateProvidersConfig(payload);
+            const aiProviderToTest = s.cloudAIProviderPreference === "auto" ? s.cloudAIProvider : s.cloudAIProviderPreference;
+            const ttsProviderToTest = s.cloudTTSProviderPreference === "auto" ? s.cloudTTSProvider : s.cloudTTSProviderPreference;
+            const [aiTestResp, ttsTestResp] = await Promise.all([
+                __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].testProviderByOperation(aiProviderToTest, "ai"),
+                __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$api$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["nexusApi"].testProviderByOperation(ttsProviderToTest, "tts")
+            ]);
+            await refreshProviderTelemetry();
+            setS((prev)=>({
+                    ...prev,
+                    cloudAIStatusLabel: aiTestResp?.ok ? `Provider ${String(aiTestResp?.provider || aiProviderToTest)} reachable` : `Provider ${String(aiTestResp?.provider || aiProviderToTest)} test failed`,
+                    cloudTTSStatusLabel: ttsTestResp?.ok ? `Provider ${String(ttsTestResp?.provider || ttsProviderToTest)} reachable` : `Provider ${String(ttsTestResp?.provider || ttsProviderToTest)} test failed`,
+                    cloudAIFallbackReason: String(aiTestResp?.health?.detail || prev.cloudAIFallbackReason || ""),
+                    cloudTTSFallbackReason: String(ttsTestResp?.health?.detail || prev.cloudTTSFallbackReason || "")
+                }));
+        } catch (err) {
+            console.warn("Cloud auth validation failed:", err);
+            setS((prev)=>({
+                    ...prev,
+                    cloudAIStatusLabel: "Provider test failed",
+                    cloudTTSStatusLabel: "Provider test failed"
+                }));
+        }
+    };
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "p-8 lg:p-12 max-w-[1500px] animate-in fade-in duration-700",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$page$2d$header$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["PageHeader"], {
+                title: "Neural Foundry",
+                description: "Architect the cognitive core of your studio environment."
+            }, void 0, false, {
+                fileName: "[project]/components/ai-tools-page.tsx",
+                lineNumber: 655,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "grid grid-cols-2 md:grid-cols-4 gap-5 mb-12",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StatMini, {
+                        icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$cpu$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Cpu$3e$__["Cpu"], {
+                            className: "h-5 w-5 text-primary"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 663,
+                            columnNumber: 17
+                        }, void 0),
+                        label: "Neural Core",
+                        value: (stats?.cpu || 0) + "%",
+                        subtext: "Vector Optimization"
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 662,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StatMini, {
+                        icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$memory$2d$stick$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__MemoryStick$3e$__["MemoryStick"], {
+                            className: "h-5 w-5 text-primary"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 669,
+                            columnNumber: 17
+                        }, void 0),
+                        label: "Memory Fabric",
+                        value: (stats?.ram || 0) + "%",
+                        subtext: "Active Model Pools"
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 668,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StatMini, {
+                        icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$hard$2d$drive$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__HardDrive$3e$__["HardDrive"], {
+                            className: "h-5 w-5 text-primary"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 675,
+                            columnNumber: 17
+                        }, void 0),
+                        label: "VRAM Matrix",
+                        value: (stats?.gpu?.load ? stats.gpu.load.toFixed(0) : 0) + "%",
+                        subtext: stats?.gpu?.name || "CUDA Context Missing"
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 674,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StatMini, {
+                        icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$activity$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Activity$3e$__["Activity"], {
+                            className: "h-5 w-5 text-primary"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 681,
+                            columnNumber: 17
+                        }, void 0),
+                        label: "Sync Cycles",
+                        value: String(stats?.tasks_active || 0),
+                        subtext: "System Heartbeat"
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 680,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/ai-tools-page.tsx",
+                lineNumber: 661,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "space-y-8",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SectionCard, {
+                        title: "Cognitive Matrix (Ollama)",
+                        icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$server$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Server$3e$__["Server"], {
+                            className: "h-5 w-5 text-primary"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 692,
+                            columnNumber: 17
+                        }, void 0),
+                        statusDot: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StatusBadge, {
+                            status: s.ollamaStatus,
+                            label: s.ollamaStatus === "connected" ? `Linked: ${s.ollamaModel}` : "Connection Cut"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 693,
+                            columnNumber: 22
+                        }, void 0),
+                        action: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                            size: "sm",
+                            variant: "outline",
+                            onClick: ()=>performCheck("ollama"),
+                            disabled: checking.ollama,
+                            className: "border-primary/20 hover:bg-primary/10 h-10 px-5 rounded-xl font-semibold tracking-wide text-[11px]",
+                            children: [
+                                checking.ollama ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$loader$2d$circle$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Loader2$3e$__["Loader2"], {
+                                    className: "h-3.5 w-3.5 animate-spin"
+                                }, void 0, false, {
+                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                    lineNumber: 702,
+                                    columnNumber: 34
+                                }, void 0) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$refresh$2d$cw$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__RefreshCw$3e$__["RefreshCw"], {
+                                    className: "h-3.5 w-3.5 mr-2"
+                                }, void 0, false, {
+                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                    lineNumber: 702,
+                                    columnNumber: 85
+                                }, void 0),
+                                "Refresh Nexus"
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 695,
+                            columnNumber: 13
+                        }, void 0),
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "grid grid-cols-1 xl:grid-cols-2 gap-12",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "space-y-8",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "space-y-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                    children: "Identity Vector (Model)"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 710,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                    value: s.ollamaModel,
+                                                    onChange: (v)=>u("ollamaModel", v),
+                                                    options: s.ollamaModels.length > 0 ? s.ollamaModels.map((m)=>({
+                                                            value: m.name,
+                                                            label: m.name
+                                                        })) : [
+                                                        {
+                                                            value: "llama3:latest",
+                                                            label: "llama3:latest (Default)"
+                                                        }
+                                                    ]
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 711,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 709,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "space-y-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                    children: "Synaptic Node (API Endpoint)"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 721,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "relative group",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                            type: "text",
+                                                            value: s.ollamaEndpoint,
+                                                            onChange: (e)=>u("ollamaEndpoint", e.target.value),
+                                                            className: "w-full h-11 bg-black/40 border border-white/5 rounded-xl px-4 text-sm font-mono focus:border-primary/50 outline-none transition-all group-hover:border-white/10"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 723,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$wifi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Wifi$3e$__["Wifi"], {
+                                                            className: "absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-primary opacity-40 group-hover:opacity-100 transition-opacity"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 729,
+                                                            columnNumber: 19
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 722,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 720,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                    lineNumber: 708,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "grid grid-cols-2 gap-5",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "space-y-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                    children: "GPU Layering"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 736,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                    value: s.ollamaGPULayers,
+                                                    onChange: (v)=>u("ollamaGPULayers", v),
+                                                    options: [
+                                                        {
+                                                            value: "auto",
+                                                            label: "Auto-Balance"
+                                                        },
+                                                        {
+                                                            value: "0",
+                                                            label: "CPU Only"
+                                                        },
+                                                        {
+                                                            value: "32",
+                                                            label: "32 Layers"
+                                                        },
+                                                        {
+                                                            value: "99",
+                                                            label: "Pure GPU"
+                                                        }
+                                                    ]
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 737,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 735,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "space-y-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                    children: "Context Matrix"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 745,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                    value: s.ollamaCtxLength,
+                                                    onChange: (v)=>u("ollamaCtxLength", v),
+                                                    options: [
+                                                        {
+                                                            value: "4096",
+                                                            label: "4096 (Standard)"
+                                                        },
+                                                        {
+                                                            value: "8192",
+                                                            label: "8192 (Deep)"
+                                                        },
+                                                        {
+                                                            value: "16384",
+                                                            label: "16k (Pro)"
+                                                        }
+                                                    ]
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 746,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 744,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "col-span-2 mt-2 flex items-center justify-between p-5 bg-primary/5 border border-primary/10 rounded-2xl",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex items-center gap-4",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "h-1.5 w-1.5 rounded-full bg-primary animate-pulse shadow-[0_0_8px_primary]"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 754,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "text-[11px] font-semibold tracking-wide",
+                                                            children: "Automated Neural Startup"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 755,
+                                                            columnNumber: 19
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 753,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Toggle, {
+                                                    enabled: s.ollamaAutoStart,
+                                                    onChange: (v)=>u("ollamaAutoStart", v)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 757,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 752,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                    lineNumber: 734,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 707,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 690,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SectionCard, {
+                        title: "Vocal Synthesis (Neural TTS)",
+                        icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$volume$2d$2$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Volume2$3e$__["Volume2"], {
+                            className: "h-5 w-5 text-primary"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 766,
+                            columnNumber: 17
+                        }, void 0),
+                        statusDot: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StatusBadge, {
+                            status: s.ttsStatus,
+                            label: s.ttsStatus === "ready" ? "Voice Matrix Online" : "Disconnected"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 767,
+                            columnNumber: 22
+                        }, void 0),
+                        action: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                            size: "sm",
+                            variant: "outline",
+                            onClick: ()=>performCheck("tts"),
+                            className: "border-primary/20 hover:bg-primary/10 h-10 px-5 rounded-xl font-semibold tracking-wide text-[11px]",
+                            children: "Scan Engines"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 769,
+                            columnNumber: 13
+                        }, void 0),
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "grid grid-cols-1 xl:grid-cols-2 gap-12",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "space-y-8",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "grid grid-cols-2 gap-6",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "space-y-3",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                            className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                            children: "Synthesis Engine"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 783,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                            value: s.ttsEngine,
+                                                            onChange: (v)=>u("ttsEngine", v),
+                                                            options: s.ttsEngines.map((e)=>({
+                                                                    value: e,
+                                                                    label: e
+                                                                }))
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 784,
+                                                            columnNumber: 19
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 782,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "space-y-3",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                            className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                            children: "Voice Profile"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 789,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                            value: s.ttsEngineVoice,
+                                                            onChange: (v)=>u("ttsEngineVoice", v),
+                                                            options: s.voiceProfiles.length > 0 ? s.voiceProfiles.map((vp)=>({
+                                                                    value: vp.id,
+                                                                    label: vp.name
+                                                                })) : [
+                                                                {
+                                                                    value: "af_sarah",
+                                                                    label: "Sarah (US)"
+                                                                },
+                                                                {
+                                                                    value: "bn-BD-Priya",
+                                                                    label: "Priya (BD)"
+                                                                }
+                                                            ]
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 790,
+                                                            columnNumber: 19
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 788,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 781,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "space-y-8 p-6 bg-white/[0.02] border border-white/5 rounded-2xl",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "space-y-4",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "flex justify-between items-center mb-1",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground",
+                                                                    children: "Speech Velocity"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 801,
+                                                                    columnNumber: 21
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "text-xs font-mono text-primary font-bold",
+                                                                    children: [
+                                                                        s.ttsSpeed[0],
+                                                                        "x"
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 802,
+                                                                    columnNumber: 21
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 800,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$slider$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Slider"], {
+                                                            value: s.ttsSpeed,
+                                                            onValueChange: (v)=>u("ttsSpeed", v),
+                                                            min: 0.5,
+                                                            max: 2.0,
+                                                            step: 0.1
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 804,
+                                                            columnNumber: 19
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 799,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "space-y-4",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "flex justify-between items-center mb-1",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground",
+                                                                    children: "Pitch resonance"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 808,
+                                                                    columnNumber: 21
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "text-xs font-mono text-primary font-bold",
+                                                                    children: [
+                                                                        Math.round(s.ttsPitch[0] * 100),
+                                                                        "%"
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 809,
+                                                                    columnNumber: 21
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 807,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$slider$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Slider"], {
+                                                            value: s.ttsPitch,
+                                                            onValueChange: (v)=>u("ttsPitch", v),
+                                                            min: 0.5,
+                                                            max: 1.5,
+                                                            step: 0.05
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 811,
+                                                            columnNumber: 19
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 806,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 798,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex items-center justify-end",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                size: "sm",
+                                                variant: "outline",
+                                                onClick: handlePreviewVoice,
+                                                className: "border-primary/20 hover:bg-primary/10 h-10 px-5 rounded-xl font-semibold tracking-wide text-[11px]",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$play$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Play$3e$__["Play"], {
+                                                        className: "h-3.5 w-3.5 mr-2"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/components/ai-tools-page.tsx",
+                                                        lineNumber: 821,
+                                                        columnNumber: 19
+                                                    }, this),
+                                                    "Preview Voice"
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                lineNumber: 815,
+                                                columnNumber: 17
+                                            }, this)
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 814,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                    lineNumber: 780,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "glass-morphism rounded-3xl border border-white/5 bg-white/[0.02] p-8 space-y-6 relative overflow-hidden group",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$mic$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Mic$3e$__["Mic"], {
+                                                className: "h-24 w-24 text-primary"
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                lineNumber: 829,
+                                                columnNumber: 17
+                                            }, this)
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 828,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
+                                            className: "text-xs font-semibold tracking-wide flex items-center gap-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$mic$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Mic$3e$__["Mic"], {
+                                                    className: "h-4 w-4 text-primary"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 832,
+                                                    columnNumber: 17
+                                                }, this),
+                                                " Vocal Cloning Lab"
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 831,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "grid grid-cols-2 gap-4",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                    placeholder: "Identity Name",
+                                                    className: "h-11 bg-black/40 border border-white/5 rounded-xl px-4 text-xs font-bold outline-none focus:border-primary/50",
+                                                    value: s.profileName,
+                                                    onChange: (e)=>u("profileName", e.target.value)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 835,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                    value: s.profileLang,
+                                                    onChange: (v)=>u("profileLang", v),
+                                                    options: [
+                                                        {
+                                                            value: "en",
+                                                            label: "English"
+                                                        },
+                                                        {
+                                                            value: "bn",
+                                                            label: "Bengali"
+                                                        },
+                                                        {
+                                                            value: "hi",
+                                                            label: "Hindi"
+                                                        }
+                                                    ]
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 841,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 834,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "h-32 border-2 border-dashed border-white/5 rounded-2xl flex flex-col items-center justify-center group/drop hover:border-primary/40 hover:bg-primary/[0.02] transition-all cursor-pointer",
+                                            onClick: ()=>sampleInputRef.current?.click(),
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$upload$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Upload$3e$__["Upload"], {
+                                                    className: "h-7 w-7 text-muted-foreground group-hover/drop:text-primary mb-3 group-hover/drop:scale-110 transition-all"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 849,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "text-[11px] text-muted-foreground font-semibold tracking-wide",
+                                                    children: s.sampleFile ? `Sample: ${s.sampleFile}` : "Inject Neural Sample (HQ Audio)"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 850,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 845,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                            ref: sampleInputRef,
+                                            type: "file",
+                                            accept: ".wav,.mp3,.flac,.m4a,.ogg,.safetensors",
+                                            className: "hidden",
+                                            onChange: (e)=>{
+                                                const file = e.target.files?.[0] || null;
+                                                u("sampleBlob", file);
+                                                u("sampleFile", file ? file.name : "");
+                                            }
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 854,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                            className: "w-full bg-primary hover:bg-primary/90 text-white font-black tracking-[0.2em] h-12 rounded-xl shadow-[0_0_20px_oklch(0.8_0.16_85_/_0.2)]",
+                                            onClick: handleInitiateCloning,
+                                            children: "INITIATE CLONING"
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 865,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                    lineNumber: 827,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 779,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 764,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SectionCard, {
+                        title: "Cognitive Perception (Whisper)",
+                        icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$mic$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Mic$3e$__["Mic"], {
+                            className: "h-5 w-5 text-primary"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 878,
+                            columnNumber: 17
+                        }, void 0),
+                        statusDot: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StatusBadge, {
+                            status: s.whisperStatus,
+                            label: s.whisperStatus === "ready" ? "Neural Sensors Active" : "Inert"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 879,
+                            columnNumber: 22
+                        }, void 0),
+                        action: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                            size: "sm",
+                            variant: "outline",
+                            onClick: ()=>performCheck("whisper"),
+                            className: "border-primary/20 hover:bg-primary/10 h-10 px-5 rounded-xl font-semibold tracking-wide text-[11px]",
+                            children: "Probe Sensors"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 881,
+                            columnNumber: 13
+                        }, void 0),
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "grid grid-cols-1 xl:grid-cols-3 gap-12",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "space-y-8",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "space-y-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                    children: "Model Complexity"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 894,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                    value: s.whisperModel,
+                                                    onChange: (v)=>u("whisperModel", v),
+                                                    options: s.whisperModels.length > 0 ? s.whisperModels : [
+                                                        {
+                                                            value: "turbo",
+                                                            label: "Turbo"
+                                                        },
+                                                        {
+                                                            value: "large-v3",
+                                                            label: "Large-v3 (Studio)"
+                                                        },
+                                                        {
+                                                            value: "base",
+                                                            label: "Base (Balanced)"
+                                                        }
+                                                    ]
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 895,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 893,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "space-y-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                    children: "Neural Hardware"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 906,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                    value: s.whisperDevice,
+                                                    onChange: (v)=>u("whisperDevice", v),
+                                                    options: [
+                                                        {
+                                                            value: "cuda",
+                                                            label: "NVIDIA CUDA Matrix"
+                                                        },
+                                                        {
+                                                            value: "cpu",
+                                                            label: "System Processor"
+                                                        }
+                                                    ]
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 907,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 905,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                    lineNumber: 892,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "xl:col-span-2 space-y-8",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "grid grid-cols-2 md:grid-cols-3 gap-5",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ToggleCard, {
+                                                    label: "VAD Filter",
+                                                    sub: "Silence Purge",
+                                                    enabled: s.whisperVadFilter,
+                                                    toggle: ()=>u("whisperVadFilter", !s.whisperVadFilter)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 916,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ToggleCard, {
+                                                    label: "Word Clock",
+                                                    sub: "Precision Marks",
+                                                    enabled: s.whisperWordTimestamps,
+                                                    toggle: ()=>u("whisperWordTimestamps", !s.whisperWordTimestamps)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 917,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ToggleCard, {
+                                                    label: "Diarization",
+                                                    sub: "Speaker ID",
+                                                    enabled: s.whisperDiarization,
+                                                    toggle: ()=>u("whisperDiarization", !s.whisperDiarization)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 918,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 915,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "grid grid-cols-2 md:grid-cols-3 gap-6 pt-4 border-t border-white/5",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "space-y-3",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                            className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                            children: "Quantization"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 923,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                            value: s.whisperQuantization,
+                                                            onChange: (v)=>u("whisperQuantization", v),
+                                                            options: [
+                                                                {
+                                                                    value: "float16",
+                                                                    label: "float16"
+                                                                },
+                                                                {
+                                                                    value: "int8",
+                                                                    label: "int8"
+                                                                }
+                                                            ]
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 924,
+                                                            columnNumber: 19
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 922,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "space-y-3",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                            className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                            children: "Flux Rate"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 929,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                            value: s.whisperBatchSize,
+                                                            onChange: (v)=>u("whisperBatchSize", v),
+                                                            options: [
+                                                                {
+                                                                    value: "16",
+                                                                    label: "16 (Mid)"
+                                                                },
+                                                                {
+                                                                    value: "32",
+                                                                    label: "32 (High)"
+                                                                }
+                                                            ]
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 930,
+                                                            columnNumber: 19
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 928,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "space-y-3",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                            className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                            children: "Segment Limit"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 935,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                            value: s.whisperMaxSegmentLen,
+                                                            onChange: (v)=>u("whisperMaxSegmentLen", v),
+                                                            options: [
+                                                                {
+                                                                    value: "30",
+                                                                    label: "30s"
+                                                                },
+                                                                {
+                                                                    value: "60",
+                                                                    label: "60s"
+                                                                }
+                                                            ]
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 936,
+                                                            columnNumber: 19
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 934,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 921,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                    lineNumber: 914,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 891,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 876,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SectionCard, {
+                        title: "Cloud Bridge (AI + TTS Split)",
+                        icon: s.cloudAIEnabled || s.cloudTTSEnabled ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$wifi$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Wifi$3e$__["Wifi"], {
+                            className: "h-5 w-5 text-primary"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 948,
+                            columnNumber: 57
+                        }, void 0) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$wifi$2d$off$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__WifiOff$3e$__["WifiOff"], {
+                            className: "h-5 w-5 text-muted-foreground"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 948,
+                            columnNumber: 101
+                        }, void 0),
+                        collapsible: true,
+                        defaultOpen: false,
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "space-y-8",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "grid grid-cols-1 md:grid-cols-2 gap-4",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex items-center justify-between p-5 bg-white/[0.02] border border-white/5 rounded-2xl",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex items-center gap-4",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Toggle, {
+                                                            enabled: s.cloudAIEnabled,
+                                                            onChange: (v)=>u("cloudAIEnabled", v)
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 956,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
+                                                                    className: "text-xs font-semibold tracking-wide",
+                                                                    children: "Cloud AI Path"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 958,
+                                                                    columnNumber: 21
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "text-[11px] text-muted-foreground mt-0.5 tracking-wide",
+                                                                    children: "Translation / reasoning operations"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 959,
+                                                                    columnNumber: 21
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 957,
+                                                            columnNumber: 19
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 955,
+                                                    columnNumber: 17
+                                                }, this),
+                                                s.cloudAIEnabled ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StatusBadge, {
+                                                    status: "connected",
+                                                    label: "Enabled"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 962,
+                                                    columnNumber: 37
+                                                }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StatusBadge, {
+                                                    status: "offline",
+                                                    label: "Disabled"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 962,
+                                                    columnNumber: 90
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 954,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex items-center justify-between p-5 bg-white/[0.02] border border-white/5 rounded-2xl",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex items-center gap-4",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Toggle, {
+                                                            enabled: s.cloudTTSEnabled,
+                                                            onChange: (v)=>u("cloudTTSEnabled", v)
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 966,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
+                                                                    className: "text-xs font-semibold tracking-wide",
+                                                                    children: "Cloud TTS Path"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 968,
+                                                                    columnNumber: 21
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "text-[11px] text-muted-foreground mt-0.5 tracking-wide",
+                                                                    children: "Speech synthesis operations"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 969,
+                                                                    columnNumber: 21
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 967,
+                                                            columnNumber: 19
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 965,
+                                                    columnNumber: 17
+                                                }, this),
+                                                s.cloudTTSEnabled ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StatusBadge, {
+                                                    status: "connected",
+                                                    label: "Enabled"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 972,
+                                                    columnNumber: 38
+                                                }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StatusBadge, {
+                                                    status: "offline",
+                                                    label: "Disabled"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 972,
+                                                    columnNumber: 91
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 964,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                    lineNumber: 953,
+                                    columnNumber: 13
+                                }, this),
+                                (s.cloudAIEnabled || s.cloudTTSEnabled) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "grid grid-cols-2 md:grid-cols-6 gap-4",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "rounded-xl border border-white/5 bg-white/[0.02] p-4",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "text-[10px] font-semibold tracking-wide text-muted-foreground",
+                                                            children: "AI ACTIVE"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 980,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "mt-1 text-xs font-bold text-primary",
+                                                            children: s.cloudAIStatusLabel
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 981,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 979,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "rounded-xl border border-white/5 bg-white/[0.02] p-4",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "text-[10px] font-semibold tracking-wide text-muted-foreground",
+                                                            children: "TTS ACTIVE"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 984,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "mt-1 text-xs font-bold text-primary",
+                                                            children: s.cloudTTSStatusLabel
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 985,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 983,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "rounded-xl border border-white/5 bg-white/[0.02] p-4",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "text-[10px] font-semibold tracking-wide text-muted-foreground",
+                                                            children: "AI REQ"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 988,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "mt-1 text-sm font-mono font-bold",
+                                                            children: s.quotaAIRequestsRemaining
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 989,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 987,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "rounded-xl border border-white/5 bg-white/[0.02] p-4",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "text-[10px] font-semibold tracking-wide text-muted-foreground",
+                                                            children: "AI CHAR"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 992,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "mt-1 text-sm font-mono font-bold",
+                                                            children: s.quotaAICharsRemaining
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 993,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 991,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "rounded-xl border border-white/5 bg-white/[0.02] p-4",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "text-[10px] font-semibold tracking-wide text-muted-foreground",
+                                                            children: "TTS REQ"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 996,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "mt-1 text-sm font-mono font-bold",
+                                                            children: s.quotaTTSRequestsRemaining
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 997,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 995,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "rounded-xl border border-white/5 bg-white/[0.02] p-4",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "text-[10px] font-semibold tracking-wide text-muted-foreground",
+                                                            children: "TTS SEC"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1000,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "mt-1 text-sm font-mono font-bold",
+                                                            children: s.quotaTtsSecondsRemaining
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1001,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 999,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 978,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "grid grid-cols-1 xl:grid-cols-2 gap-8",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "space-y-5 rounded-2xl border border-white/5 bg-white/[0.02] p-5",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h5", {
+                                                            className: "text-[11px] font-semibold tracking-wide text-primary",
+                                                            children: "Cloud AI Control"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1007,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "space-y-3",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                                    children: "AI Provider"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1009,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                                    value: s.cloudAIProvider,
+                                                                    onChange: (v)=>u("cloudAIProvider", v),
+                                                                    options: [
+                                                                        {
+                                                                            value: "auto",
+                                                                            label: "Auto (OpenAI > Generic > Local)"
+                                                                        },
+                                                                        {
+                                                                            value: "openai",
+                                                                            label: "OpenAI"
+                                                                        },
+                                                                        {
+                                                                            value: "generic",
+                                                                            label: "Generic REST"
+                                                                        },
+                                                                        {
+                                                                            value: "local",
+                                                                            label: "Force Local"
+                                                                        }
+                                                                    ]
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1010,
+                                                                    columnNumber: 23
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1008,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "space-y-3",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                                    children: "AI Preference"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1018,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                                    value: s.cloudAIProviderPreference,
+                                                                    onChange: (v)=>u("cloudAIProviderPreference", v),
+                                                                    options: [
+                                                                        {
+                                                                            value: "auto",
+                                                                            label: "Auto-Router"
+                                                                        },
+                                                                        {
+                                                                            value: "openai",
+                                                                            label: "Prefer OpenAI"
+                                                                        },
+                                                                        {
+                                                                            value: "generic",
+                                                                            label: "Prefer Generic REST"
+                                                                        },
+                                                                        {
+                                                                            value: "local",
+                                                                            label: "Force Local"
+                                                                        }
+                                                                    ]
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1019,
+                                                                    columnNumber: 23
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1017,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "space-y-3",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                                    children: "AI API Key"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1027,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "relative",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                                            type: "password",
+                                                                            placeholder: s.cloudAIMaskedKey || "sk-****************",
+                                                                            className: "w-full h-11 bg-black/40 border border-white/5 rounded-xl px-4 text-sm font-mono focus:border-primary/50 outline-none",
+                                                                            value: s.cloudAIApiKey,
+                                                                            onChange: (e)=>u("cloudAIApiKey", e.target.value)
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1029,
+                                                                            columnNumber: 25
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Shield$3e$__["Shield"], {
+                                                                            className: "absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-primary opacity-40"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1036,
+                                                                            columnNumber: 25
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1028,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                s.cloudAIKeyRef ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "text-[10px] text-muted-foreground",
+                                                                    children: [
+                                                                        "Key Ref: ",
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "font-mono",
+                                                                            children: s.cloudAIKeyRef
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1038,
+                                                                            columnNumber: 100
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1038,
+                                                                    columnNumber: 42
+                                                                }, this) : null
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1026,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "grid grid-cols-2 gap-3",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "space-y-2",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                            className: "text-[10px] font-semibold tracking-wide text-muted-foreground",
+                                                                            children: "AI Requests/Day"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1042,
+                                                                            columnNumber: 25
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
+                                                                            type: "number",
+                                                                            min: 1,
+                                                                            value: s.limitAIRequestsPerDay,
+                                                                            onChange: (e)=>u("limitAIRequestsPerDay", Number(e.target.value || 0)),
+                                                                            className: "h-10 bg-black/40 border-white/10 font-mono text-xs"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1043,
+                                                                            columnNumber: 25
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1041,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "space-y-2",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                            className: "text-[10px] font-semibold tracking-wide text-muted-foreground",
+                                                                            children: "AI Chars/Day"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1052,
+                                                                            columnNumber: 25
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
+                                                                            type: "number",
+                                                                            min: 1000,
+                                                                            value: s.limitAICharsPerDay,
+                                                                            onChange: (e)=>u("limitAICharsPerDay", Number(e.target.value || 0)),
+                                                                            className: "h-10 bg-black/40 border-white/10 font-mono text-xs"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1053,
+                                                                            columnNumber: 25
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1051,
+                                                                    columnNumber: 23
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1040,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        !!s.cloudAIFallbackReason && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "text-[10px] text-amber-400/90 tracking-wide",
+                                                            children: [
+                                                                "AI fallback: ",
+                                                                s.cloudAIFallbackReason
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1063,
+                                                            columnNumber: 23
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 1006,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "space-y-5 rounded-2xl border border-white/5 bg-white/[0.02] p-5",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h5", {
+                                                            className: "text-[11px] font-semibold tracking-wide text-primary",
+                                                            children: "Cloud TTS Control"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1068,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "space-y-3",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                                    children: "TTS Provider"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1070,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                                    value: s.cloudTTSProvider,
+                                                                    onChange: (v)=>u("cloudTTSProvider", v),
+                                                                    options: [
+                                                                        {
+                                                                            value: "auto",
+                                                                            label: "Auto (ElevenLabs > OpenAI > Local)"
+                                                                        },
+                                                                        {
+                                                                            value: "elevenlabs",
+                                                                            label: "ElevenLabs"
+                                                                        },
+                                                                        {
+                                                                            value: "openai",
+                                                                            label: "OpenAI TTS"
+                                                                        },
+                                                                        {
+                                                                            value: "generic",
+                                                                            label: "Generic REST"
+                                                                        },
+                                                                        {
+                                                                            value: "local",
+                                                                            label: "Force Local"
+                                                                        }
+                                                                    ]
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1071,
+                                                                    columnNumber: 23
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1069,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "space-y-3",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                                    children: "TTS Preference"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1080,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                                    value: s.cloudTTSProviderPreference,
+                                                                    onChange: (v)=>u("cloudTTSProviderPreference", v),
+                                                                    options: [
+                                                                        {
+                                                                            value: "auto",
+                                                                            label: "Auto-Router"
+                                                                        },
+                                                                        {
+                                                                            value: "elevenlabs",
+                                                                            label: "Prefer ElevenLabs"
+                                                                        },
+                                                                        {
+                                                                            value: "openai",
+                                                                            label: "Prefer OpenAI"
+                                                                        },
+                                                                        {
+                                                                            value: "generic",
+                                                                            label: "Prefer Generic REST"
+                                                                        },
+                                                                        {
+                                                                            value: "local",
+                                                                            label: "Force Local"
+                                                                        }
+                                                                    ]
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1081,
+                                                                    columnNumber: 23
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1079,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "space-y-3",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                                    children: "TTS API Key"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1090,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "relative",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                                            type: "password",
+                                                                            placeholder: s.cloudTTSMaskedKey || "elv-****************",
+                                                                            className: "w-full h-11 bg-black/40 border border-white/5 rounded-xl px-4 text-sm font-mono focus:border-primary/50 outline-none",
+                                                                            value: s.cloudTTSApiKey,
+                                                                            onChange: (e)=>u("cloudTTSApiKey", e.target.value)
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1092,
+                                                                            columnNumber: 25
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Shield$3e$__["Shield"], {
+                                                                            className: "absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-primary opacity-40"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1099,
+                                                                            columnNumber: 25
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1091,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                s.cloudTTSKeyRef ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "text-[10px] text-muted-foreground",
+                                                                    children: [
+                                                                        "Key Ref: ",
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                            className: "font-mono",
+                                                                            children: s.cloudTTSKeyRef
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1101,
+                                                                            columnNumber: 101
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1101,
+                                                                    columnNumber: 43
+                                                                }, this) : null
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1089,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "space-y-3",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                                    children: "Vocal ID Identity"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1104,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "relative group",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                                            placeholder: "Voice UUID / Tag",
+                                                                            className: "w-full h-11 bg-black/40 border border-white/5 rounded-xl px-4 text-sm font-mono focus:border-primary/50 outline-none",
+                                                                            value: s.cloudVoiceId,
+                                                                            onChange: (e)=>u("cloudVoiceId", e.target.value)
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1106,
+                                                                            columnNumber: 25
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$external$2d$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ExternalLink$3e$__["ExternalLink"], {
+                                                                            className: "absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-primary opacity-40 group-hover:opacity-100 cursor-pointer"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1112,
+                                                                            columnNumber: 25
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1105,
+                                                                    columnNumber: 23
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1103,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "grid grid-cols-2 gap-3",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "space-y-2",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                            className: "text-[10px] font-semibold tracking-wide text-muted-foreground",
+                                                                            children: "TTS Requests/Day"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1117,
+                                                                            columnNumber: 25
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
+                                                                            type: "number",
+                                                                            min: 1,
+                                                                            value: s.limitTTSRequestsPerDay,
+                                                                            onChange: (e)=>u("limitTTSRequestsPerDay", Number(e.target.value || 0)),
+                                                                            className: "h-10 bg-black/40 border-white/10 font-mono text-xs"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1118,
+                                                                            columnNumber: 25
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1116,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                    className: "space-y-2",
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                                            className: "text-[10px] font-semibold tracking-wide text-muted-foreground",
+                                                                            children: "TTS Sec/Day"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1127,
+                                                                            columnNumber: 25
+                                                                        }, this),
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
+                                                                            type: "number",
+                                                                            min: 60,
+                                                                            value: s.limitTtsSecondsPerDay,
+                                                                            onChange: (e)=>u("limitTtsSecondsPerDay", Number(e.target.value || 0)),
+                                                                            className: "h-10 bg-black/40 border-white/10 font-mono text-xs"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                                            lineNumber: 1128,
+                                                                            columnNumber: 25
+                                                                        }, this)
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1126,
+                                                                    columnNumber: 23
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1115,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        !!s.cloudTTSFallbackReason && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "text-[10px] text-amber-400/90 tracking-wide",
+                                                            children: [
+                                                                "TTS fallback: ",
+                                                                s.cloudTTSFallbackReason
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1138,
+                                                            columnNumber: 23
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 1067,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 1005,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "text-[11px] font-semibold tracking-wide text-muted-foreground",
+                                                            children: "Local Fallback"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1145,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "text-[10px] text-muted-foreground/70 mt-1",
+                                                            children: "Cloud fail hole local AI/TTS path use hobe"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1146,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 1144,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Toggle, {
+                                                    enabled: s.localAIFallbackEnabled,
+                                                    onChange: (v)=>u("localAIFallbackEnabled", v)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 1148,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 1143,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex gap-3",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                    className: "flex-1 border-white/10 hover:bg-white/5 text-[11px] font-semibold tracking-wide",
+                                                    variant: "outline",
+                                                    onClick: handleValidateCloudLink,
+                                                    children: "Validate + Save"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 1152,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
+                                                    className: "border-white/10 hover:bg-white/5 text-[11px] font-semibold tracking-wide",
+                                                    variant: "outline",
+                                                    onClick: refreshProviderTelemetry,
+                                                    children: "Refresh"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 1159,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 1151,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "grid grid-cols-1 xl:grid-cols-2 gap-6",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "rounded-2xl border border-white/5 bg-white/[0.02] p-5",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "flex items-center justify-between mb-3",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h5", {
+                                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground",
+                                                                    children: "Provider Analytics"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1171,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "text-[10px] font-mono text-muted-foreground/70",
+                                                                    children: [
+                                                                        s.analyticsProviders.length,
+                                                                        " providers"
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1172,
+                                                                    columnNumber: 23
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1170,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "space-y-2 max-h-48 overflow-auto pr-1",
+                                                            children: [
+                                                                s.analyticsProviders.slice(0, 8).map((row, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                        className: "grid grid-cols-6 gap-2 text-[10px] font-mono border border-white/5 rounded-lg px-2 py-1.5",
+                                                                        children: [
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                className: "text-primary",
+                                                                                children: row.provider
+                                                                            }, void 0, false, {
+                                                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                                                lineNumber: 1177,
+                                                                                columnNumber: 27
+                                                                            }, this),
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                children: [
+                                                                                    "E:",
+                                                                                    row.events
+                                                                                ]
+                                                                            }, void 0, true, {
+                                                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                                                lineNumber: 1178,
+                                                                                columnNumber: 27
+                                                                            }, this),
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                children: [
+                                                                                    "S:",
+                                                                                    row.success_rate,
+                                                                                    "%"
+                                                                                ]
+                                                                            }, void 0, true, {
+                                                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                                                lineNumber: 1179,
+                                                                                columnNumber: 27
+                                                                            }, this),
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                children: [
+                                                                                    "L:",
+                                                                                    row.avg_latency_ms,
+                                                                                    "ms"
+                                                                                ]
+                                                                            }, void 0, true, {
+                                                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                                                lineNumber: 1180,
+                                                                                columnNumber: 27
+                                                                            }, this),
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                children: [
+                                                                                    "F:",
+                                                                                    row.fallbacks
+                                                                                ]
+                                                                            }, void 0, true, {
+                                                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                                                lineNumber: 1181,
+                                                                                columnNumber: 27
+                                                                            }, this),
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                children: [
+                                                                                    "C:$",
+                                                                                    Number(row.estimated_cost_usd || 0).toFixed(4)
+                                                                                ]
+                                                                            }, void 0, true, {
+                                                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                                                lineNumber: 1182,
+                                                                                columnNumber: 27
+                                                                            }, this)
+                                                                        ]
+                                                                    }, `${row.provider}-${idx}`, true, {
+                                                                        fileName: "[project]/components/ai-tools-page.tsx",
+                                                                        lineNumber: 1176,
+                                                                        columnNumber: 25
+                                                                    }, this)),
+                                                                s.analyticsProviders.length === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "text-[10px] text-muted-foreground",
+                                                                    children: "No telemetry yet"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1186,
+                                                                    columnNumber: 25
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1174,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 1169,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "rounded-2xl border border-white/5 bg-white/[0.02] p-5",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "flex items-center justify-between mb-3",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h5", {
+                                                                    className: "text-[11px] font-semibold tracking-wide text-muted-foreground",
+                                                                    children: "Per-Task Telemetry"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1193,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "text-[10px] font-mono text-muted-foreground/70",
+                                                                    children: [
+                                                                        s.analyticsTasks.length,
+                                                                        " tasks"
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1194,
+                                                                    columnNumber: 23
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1192,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "space-y-2 max-h-48 overflow-auto pr-1",
+                                                            children: [
+                                                                s.analyticsTasks.slice(0, 8).map((row, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                        className: "grid grid-cols-5 gap-2 text-[10px] font-mono border border-white/5 rounded-lg px-2 py-1.5",
+                                                                        children: [
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                className: "truncate text-primary",
+                                                                                children: row.task_id || "-"
+                                                                            }, void 0, false, {
+                                                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                                                lineNumber: 1199,
+                                                                                columnNumber: 27
+                                                                            }, this),
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                children: [
+                                                                                    "E:",
+                                                                                    row.events
+                                                                                ]
+                                                                            }, void 0, true, {
+                                                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                                                lineNumber: 1200,
+                                                                                columnNumber: 27
+                                                                            }, this),
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                children: [
+                                                                                    "S:",
+                                                                                    row.success_rate,
+                                                                                    "%"
+                                                                                ]
+                                                                            }, void 0, true, {
+                                                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                                                lineNumber: 1201,
+                                                                                columnNumber: 27
+                                                                            }, this),
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                children: [
+                                                                                    "L:",
+                                                                                    row.avg_latency_ms,
+                                                                                    "ms"
+                                                                                ]
+                                                                            }, void 0, true, {
+                                                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                                                lineNumber: 1202,
+                                                                                columnNumber: 27
+                                                                            }, this),
+                                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                                className: "truncate",
+                                                                                children: [
+                                                                                    "P:",
+                                                                                    row.last_provider
+                                                                                ]
+                                                                            }, void 0, true, {
+                                                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                                                lineNumber: 1203,
+                                                                                columnNumber: 27
+                                                                            }, this)
+                                                                        ]
+                                                                    }, `${row.task_id}-${idx}`, true, {
+                                                                        fileName: "[project]/components/ai-tools-page.tsx",
+                                                                        lineNumber: 1198,
+                                                                        columnNumber: 25
+                                                                    }, this)),
+                                                                s.analyticsTasks.length === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "text-[10px] text-muted-foreground",
+                                                                    children: "No per-task events yet"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                                    lineNumber: 1207,
+                                                                    columnNumber: 25
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                                            lineNumber: 1196,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                                    lineNumber: 1191,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/ai-tools-page.tsx",
+                                            lineNumber: 1168,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/ai-tools-page.tsx",
+                                    lineNumber: 977,
+                                    columnNumber: 15
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 952,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 946,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SectionCard, {
+                        title: "Neural Engine Optimization",
+                        icon: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$settings$2d$2$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Settings2$3e$__["Settings2"], {
+                            className: "h-5 w-5 text-primary"
+                        }, void 0, false, {
+                            fileName: "[project]/components/ai-tools-page.tsx",
+                            lineNumber: 1220,
+                            columnNumber: 17
+                        }, void 0),
+                        collapsible: true,
+                        defaultOpen: false,
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ToggleCard, {
+                                        label: "GPU Core",
+                                        sub: "Hardware Acceleration",
+                                        enabled: s.gpuAcceleration,
+                                        toggle: ()=>u("gpuAcceleration", !s.gpuAcceleration)
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/ai-tools-page.tsx",
+                                        lineNumber: 1225,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ToggleCard, {
+                                        label: "Ram Persistence",
+                                        sub: "Hot-Cache Models",
+                                        enabled: s.cacheModels,
+                                        toggle: ()=>u("cacheModels", !s.cacheModels)
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/ai-tools-page.tsx",
+                                        lineNumber: 1226,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ToggleCard, {
+                                        label: "Auto-Acquire",
+                                        sub: "Model Fetcher",
+                                        enabled: s.autoDownloadModels,
+                                        toggle: ()=>u("autoDownloadModels", !s.autoDownloadModels)
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/ai-tools-page.tsx",
+                                        lineNumber: 1227,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "space-y-3",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                className: "text-[11px] font-semibold tracking-wide text-muted-foreground ml-1",
+                                                children: "VRAM Ceiling"
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                lineNumber: 1229,
+                                                columnNumber: 15
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Select, {
+                                                value: s.vramLimit,
+                                                onChange: (v)=>u("vramLimit", v),
+                                                options: [
+                                                    {
+                                                        value: "auto",
+                                                        label: "Auto-Alloc"
+                                                    },
+                                                    {
+                                                        value: "8",
+                                                        label: "8GB Cap"
+                                                    },
+                                                    {
+                                                        value: "16",
+                                                        label: "16GB Cap"
+                                                    }
+                                                ]
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                lineNumber: 1230,
+                                                columnNumber: 15
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/components/ai-tools-page.tsx",
+                                        lineNumber: 1228,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/components/ai-tools-page.tsx",
+                                lineNumber: 1224,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "mt-8 p-6 bg-emerald-500/[0.03] border border-emerald-500/10 rounded-2xl flex items-center justify-between",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "flex items-center gap-4",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "h-2 w-2 rounded-full bg-emerald-400 animate-pulse"
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                lineNumber: 1240,
+                                                columnNumber: 15
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                className: "text-[11px] font-semibold tracking-wide text-emerald-400",
+                                                children: "Optimization Engine Engaged"
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/ai-tools-page.tsx",
+                                                lineNumber: 1241,
+                                                columnNumber: 15
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/components/ai-tools-page.tsx",
+                                        lineNumber: 1239,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "text-[11px] font-mono text-muted-foreground/60",
+                                        children: "Runtime: 62.4ms | Efficiency: 98.2%"
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/ai-tools-page.tsx",
+                                        lineNumber: 1243,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/components/ai-tools-page.tsx",
+                                lineNumber: 1238,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 1218,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/ai-tools-page.tsx",
+                lineNumber: 688,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "mt-16 flex items-center justify-between opacity-30 px-2",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "text-[11px] font-semibold tracking-wide text-muted-foreground",
+                        children: "Cygnova Nexus Neural Operations"
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 1249,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "text-[10px] font-mono font-bold",
+                        children: "STATION v3.2_ALPHA"
+                    }, void 0, false, {
+                        fileName: "[project]/components/ai-tools-page.tsx",
+                        lineNumber: 1250,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/ai-tools-page.tsx",
+                lineNumber: 1248,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/components/ai-tools-page.tsx",
+        lineNumber: 654,
+        columnNumber: 5
+    }, this);
+}
+_s1(AIToolsPage, "pImfJMDFdK+nMoLhT8lhZu2UGjQ=", false, function() {
+    return [
+        __TURBOPACK__imported__module__$5b$project$5d2f$hooks$2f$use$2d$nexus$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useNexus"],
+        __TURBOPACK__imported__module__$5b$project$5d2f$hooks$2f$use$2d$debounced$2d$config$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useDebouncedConfigUpdate"]
+    ];
+});
+_c6 = AIToolsPage;
+var _c, _c1, _c2, _c3, _c4, _c5, _c6;
+__turbopack_context__.k.register(_c, "Select");
+__turbopack_context__.k.register(_c1, "Toggle");
+__turbopack_context__.k.register(_c2, "SectionCard");
+__turbopack_context__.k.register(_c3, "StatusBadge");
+__turbopack_context__.k.register(_c4, "StatMini");
+__turbopack_context__.k.register(_c5, "ToggleCard");
+__turbopack_context__.k.register(_c6, "AIToolsPage");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),
+"[project]/app/ai-tools/page.tsx [app-client] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "default",
+    ()=>AITools
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$app$2d$shell$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/app-shell.tsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ai$2d$tools$2d$page$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/ai-tools-page.tsx [app-client] (ecmascript)");
+"use client";
+;
+;
+;
+function AITools() {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$app$2d$shell$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AppShell"], {
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "theme-ai-tools",
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ai$2d$tools$2d$page$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AIToolsPage"], {}, void 0, false, {
+                fileName: "[project]/app/ai-tools/page.tsx",
+                lineNumber: 10,
+                columnNumber: 9
+            }, this)
+        }, void 0, false, {
+            fileName: "[project]/app/ai-tools/page.tsx",
+            lineNumber: 9,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/app/ai-tools/page.tsx",
+        lineNumber: 8,
+        columnNumber: 5
+    }, this);
+}
+_c = AITools;
+var _c;
+__turbopack_context__.k.register(_c, "AITools");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
+}
+}),
+]);
+
+//# sourceMappingURL=_8e064545._.js.map

@@ -1,0 +1,21 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/_global-error/page": "app/_global-error/page.js",
+  "/conversions/page": "app/conversions/page.js",
+  "/ai-tools/page": "app/ai-tools/page.js",
+  "/energy-dashboard/page": "app/energy-dashboard/page.js",
+  "/about/page": "app/about/page.js",
+  "/downloads/page": "app/downloads/page.js",
+  "/design-preview/page": "app/design-preview/page.js",
+  "/help-system/page": "app/help-system/page.js",
+  "/page": "app/page.js",
+  "/optimization/page": "app/optimization/page.js",
+  "/history/page": "app/history/page.js",
+  "/security-dashboard/page": "app/security-dashboard/page.js",
+  "/settings/page": "app/settings/page.js",
+  "/system/page": "app/system/page.js",
+  "/source-manager/page": "app/source-manager/page.js",
+  "/system/process/page": "app/system/process/page.js",
+  "/video-editor/page": "app/video-editor/page.js",
+  "/voice-control/page": "app/voice-control/page.js"
+}

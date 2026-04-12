@@ -1,0 +1,21 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/_global-error/page": "/_global-error",
+  "/conversions/page": "/conversions",
+  "/ai-tools/page": "/ai-tools",
+  "/energy-dashboard/page": "/energy-dashboard",
+  "/about/page": "/about",
+  "/downloads/page": "/downloads",
+  "/design-preview/page": "/design-preview",
+  "/help-system/page": "/help-system",
+  "/page": "/",
+  "/optimization/page": "/optimization",
+  "/history/page": "/history",
+  "/security-dashboard/page": "/security-dashboard",
+  "/settings/page": "/settings",
+  "/system/page": "/system",
+  "/source-manager/page": "/source-manager",
+  "/system/process/page": "/system/process",
+  "/video-editor/page": "/video-editor",
+  "/voice-control/page": "/voice-control"
+}

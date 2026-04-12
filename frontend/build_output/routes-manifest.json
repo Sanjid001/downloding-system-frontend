@@ -1,0 +1,164 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [
+      {
+        "source": "/api/:path*",
+        "destination": "http://localhost:8080/:path*",
+        "regex": "^/api(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+      }
+    ],
+    "fallback": []
+  },
+  "dynamicRoutes": [],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/about",
+      "regex": "^/about(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/about(?:/)?$"
+    },
+    {
+      "page": "/ai-tools",
+      "regex": "^/ai\\-tools(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ai\\-tools(?:/)?$"
+    },
+    {
+      "page": "/conversions",
+      "regex": "^/conversions(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/conversions(?:/)?$"
+    },
+    {
+      "page": "/design-preview",
+      "regex": "^/design\\-preview(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/design\\-preview(?:/)?$"
+    },
+    {
+      "page": "/downloads",
+      "regex": "^/downloads(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/downloads(?:/)?$"
+    },
+    {
+      "page": "/energy-dashboard",
+      "regex": "^/energy\\-dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/energy\\-dashboard(?:/)?$"
+    },
+    {
+      "page": "/help-system",
+      "regex": "^/help\\-system(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/help\\-system(?:/)?$"
+    },
+    {
+      "page": "/history",
+      "regex": "^/history(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/history(?:/)?$"
+    },
+    {
+      "page": "/optimization",
+      "regex": "^/optimization(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/optimization(?:/)?$"
+    },
+    {
+      "page": "/security-dashboard",
+      "regex": "^/security\\-dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/security\\-dashboard(?:/)?$"
+    },
+    {
+      "page": "/settings",
+      "regex": "^/settings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/settings(?:/)?$"
+    },
+    {
+      "page": "/source-manager",
+      "regex": "^/source\\-manager(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/source\\-manager(?:/)?$"
+    },
+    {
+      "page": "/system",
+      "regex": "^/system(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/system(?:/)?$"
+    },
+    {
+      "page": "/system/process",
+      "regex": "^/system/process(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/system/process(?:/)?$"
+    },
+    {
+      "page": "/video-editor",
+      "regex": "^/video\\-editor(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/video\\-editor(?:/)?$"
+    },
+    {
+      "page": "/voice-control",
+      "regex": "^/voice\\-control(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/voice\\-control(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

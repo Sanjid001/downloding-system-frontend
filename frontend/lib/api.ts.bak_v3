@@ -1,0 +1,675 @@
+/**
+ * Cygnova Nexus API Client
+ * Centralized logic for backend communication
+ */
+
+export const API_BASE = "/api" // Proxied by next.config.mjs
+
+let configBuffer: Record<string, unknown> = {}
+let configTimer: ReturnType<typeof setTimeout> | null = null
+let configWaiters: Array<{ resolve: (v: any) => void; reject: (e: any) => void }> = []
+const CONFIG_DEBOUNCE_MS = 220
+let ollamaCache: { ts: number; data: any } | null = null
+const OLLAMA_CACHE_MS = 3000
+
+export interface DownloadTask {
+    id: string
+    url: string
+    filename: string
+    size: string
+    progress: number
+    raw_progress?: number
+    stage?: string
+    stage_percent?: number
+    current_stage?: string
+    pipeline_step?: string
+    pipeline_percent?: number
+    pipeline_detail?: string
+    speed: string
+    speed_value?: number
+    eta: string
+    downloaded_bytes?: number
+    total_bytes?: number
+    status: "queued" | "downloading" | "completed" | "error" | "paused" | "cancelled"
+    type: "video" | "audio" | "file"
+    autoSubtitle: boolean
+    autoDub: boolean
+    mode?: "download" | "subtitle" | "dub" | string
+    dubbing_tier?: "balanced_pro" | "cinema_max" | "fast_light" | string
+    cleanup_policy?: "strict" | "safe_keep_logs" | string
+    bg_mode?: "demucs" | "center_cancel_bed" | "dub_only" | "unknown" | string
+    report?: {
+        summary?: Record<string, unknown>
+        segments?: Array<Record<string, unknown>>
+        report_path?: string | null
+    }
+    artifacts?: {
+        kept_files?: string[]
+        removed_temp_count?: number
+        cleanup_summary?: Record<string, unknown>
+    }
+    file?: string
+    error?: string
+}
+
+export interface SystemStats {
+    cpu: number
+    ram: number
+    memory: number
+    memory_used?: number
+    memory_total?: number
+    disk: number
+    disk_used_percent?: number
+    gpu_load?: number
+    gpu_temp?: number
+    gpu_memory_used?: number
+    gpu_memory_total?: number
+    gpu?: {
+        name: string
+        load: number
+        memory: number
+        temperature?: number
+        memory_used?: number
+        memory_total?: number
+    }
+    tasks_active: number
+    tasks_completed: number
+    gpu_available?: boolean
+    gpu_message?: string
+    cpu_temp?: number | null
+    cpu_temp_available?: boolean
+    cpu_temp_message?: string
+    power_mode?: string
+    external_pressure?: number
+    heavy_processes?: Array<{
+        pid: number
+        name: string
+        cpu_percent: number
+        memory_percent: number
+    }>
+}
+
+export interface OptimizationProfile {
+    power_mode: "auto" | "high" | "balanced" | "low"
+    auto_ai: {
+        enabled: boolean
+        thermal_guard_c: number
+        idle_boost: boolean
+        external_pressure_weight: number
+    }
+    cloud_ai?: {
+        enabled: boolean
+        endpoint: string
+        policy: "assist" | "fallback" | "hybrid"
+    }
+    global: {
+        max_threads: number
+        concurrent_tasks: number
+        rate_limit_mb: number
+        gpu_enabled: boolean
+    }
+    ollama: {
+        cpu_limit_percent: number
+        thread_limit: number
+        memory_cap_mb: number
+        use_gpu: boolean
+        dynamic: boolean
+    }
+    tts: {
+        cpu_limit_percent: number
+        thread_limit: number
+        memory_cap_mb: number
+        batch_processing: boolean
+        quality_mode: "high" | "balanced"
+        dynamic: boolean
+    }
+}
+
+export interface OptimizationStatus {
+    status: "ok"
+    data_age_ms?: number
+    cache_hit?: boolean
+    metrics_source?: "live" | "cache" | string
+    metrics: {
+        ts: number
+        cpu_percent: number
+        ram_percent: number
+        ram_used_gb: number
+        ram_total_gb: number
+        cpu_temp: {
+            available: boolean
+            celsius: number | null
+            source: string
+            message: string
+            reason_code?: string
+        }
+        gpu: {
+            available: boolean
+            name: string
+            load_percent: number
+            memory_percent: number
+            memory_used_mb: number
+            memory_total_mb: number
+            temperature_c: number | null
+            message: string
+        }
+        external_load: {
+            score: number
+            external_cpu_percent: number
+            external_memory_percent: number
+            heavy_processes: Array<{
+                pid: number
+                name: string
+                cpu_percent: number
+                memory_percent: number
+            }>
+            top_processes: Array<{
+                pid: number
+                name: string
+                cpu_percent: number
+                memory_percent: number
+            }>
+        }
+    }
+    active_profile: OptimizationProfile
+    pending_profile: OptimizationProfile
+    active_policy: any
+    pending_policy: any
+    dirty: boolean
+    defaults: OptimizationProfile
+}
+
+export const nexusApi = {
+    _getApiToken: (): string => {
+        if (typeof window === "undefined") return ""
+        return String(
+            window.localStorage.getItem("nexus_api_token")
+            || (window as any).__NEXUS_API_TOKEN__
+            || ""
+        ).trim()
+    },
+    _getUserEmail: (): string => {
+        if (typeof window === "undefined") return ""
+        return String(window.localStorage.getItem("nexus_user_email") || "").trim().toLowerCase()
+    },
+    _getAccessToken: (): string => {
+        if (typeof window === "undefined") return ""
+        return String(window.localStorage.getItem("nexus_access_token") || "").trim()
+    },
+    // Helper for safe fetching
+    _fetch: async (url: string, init?: RequestInit) => {
+        try {
+            const headers = new Headers(init?.headers || {})
+            const accessToken = nexusApi._getAccessToken()
+            if (accessToken) {
+                headers.set("Authorization", `Bearer ${accessToken}`)
+            }
+            const token = nexusApi._getApiToken()
+            if (token) {
+                headers.set("x-nexus-token", token)
+            }
+            const method = String(init?.method || "GET").toUpperCase()
+            const retries = method === "GET" ? 1 : 0
+            const timeoutMs = method === "GET" ? 12000 : 30000
+
+            const runFetch = async () => {
+                const ctrl = new AbortController()
+                const t = setTimeout(() => ctrl.abort(`Timeout ${timeoutMs}ms`), timeoutMs)
+                try {
+                    return await fetch(url, { ...init, headers, signal: ctrl.signal })
+                } finally {
+                    clearTimeout(t)
+                }
+            }
+
+            let resp: Response | null = null
+            let lastError: unknown = null
+            for (let attempt = 0; attempt <= retries; attempt += 1) {
+                try {
+                    resp = await runFetch()
+                    break
+                } catch (err) {
+                    lastError = err
+                    if (attempt >= retries) throw err
+                    await new Promise((r) => setTimeout(r, 300 * (attempt + 1)))
+                }
+            }
+            if (!resp) {
+                throw lastError || new Error(`Network error at ${url}`)
+            }
+            const text = await resp.text()
+
+            if (!resp.ok) {
+                console.warn(`API Error: ${resp.status} ${resp.statusText} at ${url}`, text)
+                throw new Error(`API Error ${resp.status}: ${text.slice(0, 100)}`)
+            }
+
+            try {
+                return JSON.parse(text)
+            } catch (e) {
+                console.warn(`Malformed JSON at ${url}:`, text)
+                throw new Error(`Malformed JSON response from ${url}`)
+            }
+        } catch (err) {
+            console.warn(`Network or API Failure at ${url}:`, err)
+            throw err
+        }
+    },
+
+    // Downloads
+    startDownload: async (data: any) => {
+        return nexusApi._fetch(`${API_BASE}/download`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+        })
+    },
+
+    checkSitePolicy: async (url: string) => {
+        const qs = new URLSearchParams({ url: String(url || "") }).toString()
+        return nexusApi._fetch(`${API_BASE}/site-policy/check?${qs}`)
+    },
+
+    getTasks: async () => {
+        return nexusApi._fetch(`${API_BASE}/tasks`)
+    },
+
+    getLipSyncStatus: async () => {
+        return nexusApi._fetch(`${API_BASE}/ai/lipsync/status`)
+    },
+
+    pauseTask: async (id: string) => {
+        return nexusApi._fetch(`${API_BASE}/tasks/${id}/pause`, { method: "POST" })
+    },
+
+    resumeTask: async (id: string) => {
+        return nexusApi._fetch(`${API_BASE}/tasks/${id}/resume`, { method: "POST" })
+    },
+
+    cancelTask: async (id: string) => {
+        return nexusApi._fetch(`${API_BASE}/tasks/${id}`, { method: "DELETE" })
+    },
+
+    openFolder: async (path: string = "") => {
+        return nexusApi._fetch(`${API_BASE}/open-folder`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ path }),
+        })
+    },
+
+    selectFolder: async (start_dir: string = "") => {
+        return nexusApi._fetch(`${API_BASE}/select-folder`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ start_dir }),
+        })
+    },
+
+    selectFile: async (start_dir: string = "") => {
+        return nexusApi._fetch(`${API_BASE}/select-file`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ start_dir }),
+        })
+    },
+
+    openFile: async (file_path: string) => {
+        return nexusApi._fetch(`${API_BASE}/open-file`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ file_path }),
+        })
+    },
+
+    // History
+    getHistory: async () => {
+        return nexusApi._fetch(`${API_BASE}/history`)
+    },
+
+    deleteHistoryItem: async (id: number) => {
+        return nexusApi._fetch(`${API_BASE}/history/${id}`, { method: "DELETE" })
+    },
+
+    clearHistory: async () => {
+        return nexusApi._fetch(`${API_BASE}/history`, { method: "DELETE" })
+    },
+
+    // AI Processing
+    localProcess: async (data: any) => {
+        return nexusApi._fetch(`${API_BASE}/ai/local/process`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+        })
+    },
+
+    getVoices: async (engine?: string) => {
+        const query = engine ? `?engine=${encodeURIComponent(engine)}` : ""
+        return nexusApi._fetch(`${API_BASE}/ai/voices${query}`)
+    },
+
+    // CYGNOVA V3: get voices as flat array for settings-friendly selectors
+    getVoicesList: async (engine?: string): Promise<Array<{ id: string, name: string }>> => {
+        try {
+            const query = engine ? `?engine=${encodeURIComponent(engine)}` : ""
+            const res = await nexusApi._fetch(`${API_BASE}/ai/voices${query}`)
+            if (Array.isArray(res?.voices)) return res.voices
+            if (Array.isArray(res?.profiles)) {
+                return res.profiles.map((p: any) => ({ id: String(p?.id || ""), name: String(p?.name || p?.id || "voice") }))
+            }
+            return []
+        } catch {
+            return []
+        }
+    },
+
+    getOllamaStatus: async () => {
+        const now = Date.now()
+        if (ollamaCache && (now - ollamaCache.ts) <= OLLAMA_CACHE_MS) {
+            return ollamaCache.data
+        }
+        const data = await nexusApi._fetch(`${API_BASE}/ai/ollama/status`)
+        ollamaCache = { ts: now, data }
+        return data
+    },
+
+    getWhisperStatus: async () => {
+        return nexusApi._fetch(`${API_BASE}/ai/whisper/status`)
+    },
+
+    getWhisperModels: async () => {
+        return nexusApi._fetch(`${API_BASE}/ai/whisper/models`)
+    },
+
+    getWhisperLanguages: async () => {
+        return nexusApi._fetch(`${API_BASE}/ai/whisper/languages`)
+    },
+
+    getTtsStatus: async () => {
+        return nexusApi._fetch(`${API_BASE}/ai/tts/status`)
+    },
+
+    getProvidersStatus: async () => {
+        return nexusApi._fetch(`${API_BASE}/ai/providers/status`)
+    },
+
+    getProvidersConfig: async () => {
+        return nexusApi._fetch(`${API_BASE}/ai/providers/config`)
+    },
+
+    updateProvidersConfig: async (payload: Record<string, unknown>) => {
+        return nexusApi._fetch(`${API_BASE}/ai/providers/config`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+        })
+    },
+
+    testProvider: async (provider: string = "auto") => {
+        return nexusApi._fetch(`${API_BASE}/ai/providers/test`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ provider, operation: "ai" }),
+        })
+    },
+
+    testProviderByOperation: async (provider: string = "auto", operation: "ai" | "tts" = "ai") => {
+        return nexusApi._fetch(`${API_BASE}/ai/providers/test`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ provider, operation }),
+        })
+    },
+
+    getProvidersQuota: async () => {
+        return nexusApi._fetch(`${API_BASE}/ai/providers/quota`)
+    },
+
+    getProvidersAnalytics: async (limit: number = 200) => {
+        return nexusApi._fetch(`${API_BASE}/ai/providers/analytics?limit=${encodeURIComponent(String(limit))}`)
+    },
+
+    previewTts: async (payload: {
+        text: string
+        tts_engine?: string
+        voice?: string
+        target_lang?: string
+        speed?: number
+        pitch?: number
+        emotion_detection?: boolean
+        emotion_sensitivity?: number
+    }) => {
+        const resp = await fetch(`${API_BASE}/ai/tts/preview`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+        })
+        if (!resp.ok) {
+            const message = await resp.text()
+            throw new Error(message || `TTS preview failed (${resp.status})`)
+        }
+        return resp.blob()
+    },
+
+    // CYGNOVA V3: TTS preview via JSON(base64) API mode
+    ttsPreview: async (engine: string, voice: string, text?: string): Promise<{ status: string, audio_base64?: string, mime?: string, message?: string }> => {
+        try {
+            const res = await nexusApi._fetch(`${API_BASE}/ai/tts/preview?format=json`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    tts_engine: engine,
+                    voice,
+                    text: text || "Ami CYGNOVA AI. Eti ekti voice preview.",
+                }),
+            })
+            return res
+        } catch (e) {
+            return { status: "error", message: String(e) }
+        }
+    },
+
+    // CYGNOVA V3: Universal download entry
+    universalDownload: async (url: string, taskId?: string): Promise<{ status: string, task_id: string, url_type?: string }> => {
+        return nexusApi._fetch(`${API_BASE}/download/universal`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url, task_id: taskId }),
+        })
+    },
+
+    // Config/Settings
+    getConfig: async () => {
+        return nexusApi._fetch(`${API_BASE}/config`)
+    },
+
+    updateConfig: async (config: any) => {
+        configBuffer = { ...configBuffer, ...(config || {}) }
+        if (configTimer) {
+            clearTimeout(configTimer)
+        }
+        return new Promise((resolve, reject) => {
+            configWaiters.push({ resolve, reject })
+            configTimer = setTimeout(async () => {
+                const payload = { ...configBuffer }
+                configBuffer = {}
+                configTimer = null
+                const waiters = [...configWaiters]
+                configWaiters = []
+                try {
+                    const res = await nexusApi._fetch(`${API_BASE}/config`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload),
+                    })
+                    waiters.forEach((w) => w.resolve(res))
+                } catch (err) {
+                    waiters.forEach((w) => w.reject(err))
+                }
+            }, CONFIG_DEBOUNCE_MS)
+        })
+    },
+
+    login: async (email: string) => {
+        return nexusApi._fetch(`${API_BASE}/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email }),
+        })
+    },
+
+    loginWithGoogle: async (idToken: string) => {
+        return nexusApi._fetch(`${API_BASE}/auth/google/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id_token: idToken }),
+        })
+    },
+
+    getGoogleAuthConfig: async () => {
+        return nexusApi._fetch(`${API_BASE}/auth/google/config`)
+    },
+
+    refreshSession: async (refreshToken: string) => {
+        return nexusApi._fetch(`${API_BASE}/auth/refresh`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ refresh_token: refreshToken }),
+        })
+    },
+
+    logout: async (refreshToken?: string) => {
+        return nexusApi._fetch(`${API_BASE}/auth/logout`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ refresh_token: refreshToken || "" }),
+        })
+    },
+
+    listSessions: async () => {
+        return nexusApi._fetch(`${API_BASE}/auth/sessions`)
+    },
+
+    revokeSession: async (sid: string) => {
+        return nexusApi._fetch(`${API_BASE}/auth/sessions/${encodeURIComponent(sid)}/revoke`, {
+            method: "POST",
+        })
+    },
+
+    getPlans: async () => {
+        return nexusApi._fetch(`${API_BASE}/auth/plans`)
+    },
+
+    getProfile: async (email: string) => {
+        return nexusApi._fetch(`${API_BASE}/auth/profile?email=${encodeURIComponent(email)}`)
+    },
+
+    updateProfile: async (email: string, profileName: string) => {
+        return nexusApi._fetch(`${API_BASE}/auth/profile`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, profile_name: profileName }),
+        })
+    },
+
+    confirmPayment: async (payload: {
+        email: string
+        payment_ref: string
+        provider?: string
+        payer_email?: string
+        amount?: number
+        currency?: string
+        plan?: string
+    }) => {
+        return nexusApi._fetch(`${API_BASE}/auth/payment/confirm`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+        })
+    },
+
+    loadCookies: async (browser: string = "chrome") => {
+        return nexusApi._fetch(`${API_BASE}/cookies/load`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ browser }),
+        })
+    },
+
+    resetConfig: async () => {
+        return nexusApi._fetch(`${API_BASE}/config/reset`, { method: "POST" })
+    },
+
+    getStorageStats: async () => {
+        return nexusApi._fetch(`${API_BASE}/storage/stats`)
+    },
+
+    cleanupStorage: async (payload: { remove_logs_older_than_days?: number } = {}) => {
+        return nexusApi._fetch(`${API_BASE}/storage/cleanup`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+        })
+    },
+
+    cleanupStoragePreview: async (payload: { remove_logs_older_than_days?: number } = {}) => {
+        return nexusApi._fetch(`${API_BASE}/storage/cleanup/preview`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+        })
+    },
+
+    getTaskReport: async (taskId: string) => {
+        return nexusApi._fetch(`${API_BASE}/tasks/${taskId}/report`)
+    },
+
+    getTaskArtifacts: async (taskId: string) => {
+        return nexusApi._fetch(`${API_BASE}/tasks/${taskId}/artifacts`)
+    },
+
+    getOptimizationStatus: async (): Promise<OptimizationStatus> => {
+        return nexusApi._fetch(`${API_BASE}/optimization/status`)
+    },
+
+    updateOptimizationPending: async (payload: {
+        power_mode?: "auto" | "high" | "balanced" | "low"
+        auto_ai?: Record<string, unknown>
+        cloud_ai?: Record<string, unknown>
+        global_config?: Record<string, unknown>
+        ollama?: Record<string, unknown>
+        tts?: Record<string, unknown>
+    }) => {
+        return nexusApi._fetch(`${API_BASE}/optimization/pending`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+        })
+    },
+
+    applyOptimization: async () => {
+        return nexusApi._fetch(`${API_BASE}/optimization/apply`, { method: "POST" })
+    },
+
+    resetOptimizationPending: async () => {
+        return nexusApi._fetch(`${API_BASE}/optimization/reset`, { method: "POST" })
+    },
+
+    // Stats
+    getStats: async (): Promise<SystemStats> => {
+        return nexusApi._fetch(`${API_BASE}/stats`)
+    },
+
+    // WebSocket URL helper
+    getWsUrl: () => {
+        const protocol = window.location.protocol === "https:" ? "wss:" : "ws:"
+        const params = new URLSearchParams()
+        const token = nexusApi._getApiToken()
+        const userEmail = nexusApi._getUserEmail()
+        if (token) params.set("token", token)
+        if (userEmail) params.set("user_email", userEmail)
+        const qs = params.toString()
+        return `${protocol}//${window.location.hostname}:8080/ws/progress${qs ? `?${qs}` : ""}`
+    },
+}
