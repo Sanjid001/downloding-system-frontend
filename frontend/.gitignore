@@ -8,3 +8,6 @@ node_modules/
 .next/
 .env*.local
 .DS_Store
+
+# Next.js dist dir configured as build_output in next.config.mjs
+build_output/

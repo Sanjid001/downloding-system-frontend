@@ -51,6 +51,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const pageLabel = useMemo(() => pageTitles[pathname] ?? "CYGNOVA Nexus", [pathname])
 
+  // The studio workspace at "/" owns the whole viewport (desktop-app chrome).
+  if (pathname === "/") return <>{children}</>
+
   const submitSearch = () => {
     const q = searchText.trim()
     router.push(q ? `/history?q=${encodeURIComponent(q)}` : "/history")
