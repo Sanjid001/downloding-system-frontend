@@ -1,6 +1,6 @@
 "use client"
 
-import type { ToolId } from "./types"
+import type { ToolId, ViewTransform } from "./types"
 
 const TOOL_LABEL: Record<ToolId, string> = {
   select: "Select",
@@ -16,12 +16,20 @@ export function StatusBar({
   samples,
   target,
   message,
+  viewTransform,
+  showStats,
+  snap,
+  autosaveMinutes,
 }: {
   tool: ToolId
   liveRender: boolean
   samples: number
   target: number
   message: string
+  viewTransform: ViewTransform
+  showStats: boolean
+  snap: boolean
+  autosaveMinutes: number
 }) {
   const rendering = liveRender && samples < target
   const status = rendering ? `Rendering ${samples}/${target}` : liveRender ? "Live" : "Paused"
@@ -32,6 +40,9 @@ export function StatusBar({
           G move · S scale · R rotate · F place on product · Shift precision · Del delete
         </span>
         <span className="whitespace-nowrap text-[var(--st-faint)] md:hidden">{TOOL_LABEL[tool]} tool</span>
+        <span className="hidden whitespace-nowrap text-[var(--st-faint)] xl:inline">
+          {snap ? "Snap 15°" : "Free move"} · Autosave {autosaveMinutes}m
+        </span>
         {message ? (
           <span className="hidden truncate text-[var(--st-text-2)] lg:inline" role="status" aria-live="polite">
             {message}
@@ -47,7 +58,11 @@ export function StatusBar({
           />
           {status}
         </span>
-        <span>Memory 2.4 GB · Ready</span>
+        <span className="flex items-center gap-[5px]" title="Display view transform">
+          <span aria-hidden className="h-[8px] w-[8px] border border-[#0c0c0d] bg-[linear-gradient(90deg,#000,#666,#fff)]" />
+          {viewTransform}
+        </span>
+        {showStats ? <span>Memory 2.4 GB · Ready</span> : null}
       </span>
     </footer>
   )

@@ -1,12 +1,18 @@
 import type {
+  AccentId,
+  EditorSettings,
+  GradientType,
+  LeftTab,
   Light,
   LightKind,
   LightShape,
+  MotionPath,
   NumKey,
   Preset,
   RangeDef,
   RenderSettings,
   ToneMap,
+  ViewTransform,
 } from "./types"
 
 /* ── color helpers ────────────────────────────────────────── */
@@ -84,6 +90,8 @@ export const RANGES: Record<NumKey, RangeDef> = {
   featherY: { label: "Feather Y", min: 0, max: 1, step: 0.01, decimals: 2, defaultValue: 0.2 },
   radial: { label: "Radial falloff", min: 0, max: 1, step: 0.01, decimals: 2, defaultValue: 0.35 },
   gradient: { label: "Gradient", min: 0, max: 1, step: 0.01, decimals: 2, defaultValue: 0 },
+  gradientAngle: { label: "Angle", min: -180, max: 180, step: 1, decimals: 0, unit: "°", defaultValue: 0 },
+  gradientOpacity: { label: "Opacity", min: 0, max: 1, step: 0.01, decimals: 2, defaultValue: 0.85 },
   offsetX: { label: "Offset X", min: -1, max: 1, step: 0.01, decimals: 2, defaultValue: 0 },
   offsetY: { label: "Offset Y", min: -1, max: 1, step: 0.01, decimals: 2, defaultValue: 0 },
   scaleX: { label: "Scale X", min: 0.1, max: 3.1, step: 0.01, decimals: 2, defaultValue: 1 },
@@ -92,17 +100,64 @@ export const RANGES: Record<NumKey, RangeDef> = {
   black: { label: "Black level", min: 0, max: 0.5, step: 0.01, decimals: 2, defaultValue: 0 },
   edge: { label: "Edge tint", min: 0, max: 1, step: 0.01, decimals: 2, defaultValue: 0.1 },
   hotspot: { label: "Hotspot", min: 0, max: 1, step: 0.01, decimals: 2, defaultValue: 0.25 },
+  hueShift: { label: "Hue shift", min: -180, max: 180, step: 1, decimals: 0, unit: "°", defaultValue: 0 },
+  saturation: { label: "Saturation", min: 0, max: 2, step: 0.01, decimals: 2, defaultValue: 1 },
 }
 
-export const PROP_SECTIONS: { id: "light" | "shaping" | "levels"; title: string; keys: NumKey[] }[] = [
+export const PROP_SECTIONS: { id: "light" | "shaping" | "colour" | "levels"; title: string; keys: NumKey[] }[] = [
   { id: "light", title: "Light", keys: ["power", "kelvin", "size", "distance"] },
   {
     id: "shaping",
     title: "Shaping",
     keys: ["featherX", "featherY", "radial", "gradient", "offsetX", "offsetY", "scaleX", "scaleY"],
   },
-  { id: "levels", title: "Levels", keys: ["white", "black", "edge", "hotspot"] },
+  { id: "colour", title: "Colour", keys: ["hueShift", "saturation", "edge", "hotspot"] },
+  { id: "levels", title: "Levels", keys: ["white", "black"] },
 ]
+
+export const GRADIENT_TYPES: GradientType[] = ["Linear", "Radial", "Angular"]
+export const MOTION_PATHS: { value: MotionPath; label: string }[] = [
+  { value: "orbit", label: "Orbit" },
+  { value: "sway", label: "Sway" },
+  { value: "pulse", label: "Pulse" },
+]
+export const GRADIENT_DEFAULTS = {
+  gradTop: "#ffffff",
+  gradBottom: "#2e2e2e",
+  gradType: "Linear" as GradientType,
+}
+export const MOTION_DEFAULTS = {
+  motion: "none" as MotionPath,
+  motionAmount: 0.3,
+  motionSpeed: 4,
+}
+
+export const MOTION_RANGES: Record<"motionAmount" | "motionSpeed", RangeDef> = {
+  motionAmount: { label: "Amount", min: 0, max: 1, step: 0.01, decimals: 2, defaultValue: 0.3 },
+  motionSpeed: { label: "Duration", min: 0.5, max: 10, step: 0.1, decimals: 1, unit: " s", defaultValue: 4 },
+}
+
+/** Evaluates a light's motion path at a normalized time (0..1). */
+export function applyLightMotion(light: Light, t: number): Light {
+  if (light.motion === "none" || light.motionAmount <= 0) return light
+  const a = light.motionAmount
+  const wave = Math.sin(t * Math.PI * 2)
+  const lift = Math.cos(t * Math.PI * 2)
+  switch (light.motion) {
+    case "orbit":
+      return {
+        ...light,
+        mapX: clamp(light.mapX + lift * 0.2 * a, 0.04, 0.96),
+        mapY: clamp(light.mapY + wave * 0.16 * a, 0.06, 0.94),
+      }
+    case "sway":
+      return { ...light, mapX: clamp(light.mapX + wave * 0.26 * a, 0.04, 0.96) }
+    case "pulse":
+      return { ...light, power: clamp(light.power * (1 + wave * 0.55 * a), 0, 500) }
+    default:
+      return light
+  }
+}
 
 export const formatValue = (value: number, def: RangeDef) =>
   `${value.toFixed(def.decimals)}${def.unit ?? ""}`
@@ -141,6 +196,8 @@ const baseNums: Record<NumKey, number> = {
   featherY: 0.2,
   radial: 0.35,
   gradient: 0,
+  gradientAngle: 0,
+  gradientOpacity: 0.85,
   offsetX: 0,
   offsetY: 0,
   scaleX: 1,
@@ -149,6 +206,8 @@ const baseNums: Record<NumKey, number> = {
   black: 0,
   edge: 0.1,
   hotspot: 0.25,
+  hueShift: 0,
+  saturation: 1,
 }
 
 export const KIND_DEFAULTS: Record<LightKind, KindDefaults> = {
@@ -246,6 +305,8 @@ function assembleLight(id: string, kind: LightKind, name: string, overrides?: Pa
     mapY: d.map[1],
     mapW: d.map[2],
     mapH: d.map[3],
+    ...GRADIENT_DEFAULTS,
+    ...MOTION_DEFAULTS,
     ...d.nums,
     ...overrides,
   }
@@ -284,6 +345,8 @@ export function resetLightToKind(light: Light): Light {
     cameraVisible: light.kind === "Card",
     mapW: d.map[2],
     mapH: d.map[3],
+    ...GRADIENT_DEFAULTS,
+    ...MOTION_DEFAULTS,
     ...d.nums,
   }
 }
@@ -292,7 +355,400 @@ export function resetLightToKind(light: Light): Light {
 
 const baseSwatch = { swatchSize: [46, 42] as [number, number] }
 
+function gelPreset(name: string, color: string, kelvin: number, ext = "EXR"): Preset {
+  return {
+    id: `gel-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+    name,
+    group: "colours",
+    ext,
+    swatch: `radial-gradient(circle at 50% 42%, #ffffff 0 12%, ${color} 58%, #050505 118%)`,
+    swatchSize: [44, 44],
+    radius: "50%",
+    shape: "Disc",
+    patch: { color, kelvin, white: 1.05, hotspot: 0.2, saturation: 1.1 },
+    tags: ["Gel"],
+  }
+}
+
+const EXTRA_PRESETS: Preset[] = [
+  /* Patterns — gobos & cutters */
+  {
+    id: "pat-window",
+    name: "Window grid",
+    group: "patterns",
+    ext: "EXR",
+    swatch:
+      "repeating-linear-gradient(90deg, #f5f5f5 0 5px, transparent 5px 15px), repeating-linear-gradient(0deg, #f5f5f5 0 5px, transparent 5px 15px), #050505",
+    swatchSize: [46, 46],
+    shape: "Rect",
+    patch: { featherX: 0.08, featherY: 0.08, radial: 0.1, gradient: 0.15, hotspot: 0.35, edge: 0.3 },
+    tags: ["Window", "Gobo"],
+  },
+  {
+    id: "pat-venetian",
+    name: "Venetian",
+    group: "patterns",
+    ext: "EXR",
+    swatch: "repeating-linear-gradient(0deg, #ededed 0 3px, #0a0a0a 3px 8px)",
+    swatchSize: [46, 46],
+    shape: "Rect",
+    patch: { featherX: 0.08, featherY: 0.08, radial: 0.1, gradient: 0.2, hotspot: 0.35, edge: 0.3 },
+    tags: ["Window", "Gobo"],
+  },
+  {
+    id: "pat-dapple",
+    name: "Dapple",
+    group: "patterns",
+    ext: "EXR",
+    swatch:
+      "radial-gradient(circle at 28% 32%, #ffffff 0 12%, transparent 15%), radial-gradient(circle at 68% 64%, #eaeaea 0 10%, transparent 13%), radial-gradient(circle at 48% 20%, #cfcfcf 0 6%, transparent 9%), #060606",
+    swatchSize: [46, 46],
+    shape: "Rect",
+    patch: { featherX: 0.14, featherY: 0.14, radial: 0.15, gradient: 0.1, hotspot: 0.3, edge: 0.25 },
+    tags: ["Foliage", "Gobo"],
+  },
+  {
+    id: "pat-mesh",
+    name: "Mesh",
+    group: "patterns",
+    ext: "EXR",
+    swatch:
+      "repeating-linear-gradient(45deg, #e8e8e8 0 1.5px, transparent 1.5px 6px), repeating-linear-gradient(-45deg, #e8e8e8 0 1.5px, transparent 1.5px 6px), #050505",
+    swatchSize: [46, 46],
+    shape: "Rect",
+    patch: { featherX: 0.05, featherY: 0.05, radial: 0.08, gradient: 0.15, hotspot: 0.4, edge: 0.2 },
+    tags: ["Grid", "Gobo"],
+  },
+  {
+    id: "pat-checker",
+    name: "Checker",
+    group: "patterns",
+    ext: "EXR",
+    swatch: "repeating-conic-gradient(#f0f0f0 0 25%, #0b0b0b 0 50%) 0 0 / 17px 17px",
+    swatchSize: [46, 46],
+    shape: "Rect",
+    patch: { featherX: 0.06, featherY: 0.06, radial: 0.08, gradient: 0.15, hotspot: 0.4, edge: 0.25 },
+    tags: ["Graphic", "Gobo"],
+  },
+  {
+    id: "pat-diagonal",
+    name: "Diagonal slats",
+    group: "patterns",
+    ext: "EXR",
+    swatch: "repeating-linear-gradient(125deg, #efefef 0 5px, #070707 5px 14px)",
+    swatchSize: [46, 46],
+    shape: "Rect",
+    patch: { featherX: 0.08, featherY: 0.08, radial: 0.1, gradient: 0.2, hotspot: 0.35, edge: 0.3 },
+    tags: ["Window", "Gobo"],
+  },
+  {
+    id: "pat-reticle",
+    name: "Reticle",
+    group: "patterns",
+    ext: "EXR",
+    swatch:
+      "linear-gradient(90deg, transparent 46%, #fff 46% 54%, transparent 54%), linear-gradient(0deg, transparent 46%, #fff 46% 54%, transparent 54%), radial-gradient(circle, transparent 0 34%, #e6e6e6 35% 38%, transparent 40%), #050505",
+    swatchSize: [46, 46],
+    radius: "50%",
+    shape: "Disc",
+    patch: { featherX: 0.08, featherY: 0.08, radial: 0.2, gradient: 0.1, hotspot: 0.4, edge: 0.3 },
+    tags: ["Graphic", "Gobo"],
+  },
+  {
+    id: "pat-bars",
+    name: "Bars",
+    group: "patterns",
+    ext: "EXR",
+    swatch:
+      "linear-gradient(90deg, #f4f4f4 0 12%, #000 12% 22%, #f4f4f4 22% 34%, #000 34% 44%, #f4f4f4 44% 56%, #000 56% 66%, #f4f4f4 66% 78%, #000 78% 88%, #f4f4f4 88%)",
+    swatchSize: [46, 46],
+    shape: "Strip",
+    patch: { featherX: 0.06, featherY: 0.1, radial: 0.06, gradient: 0.1, hotspot: 0.4, edge: 0.3 },
+    tags: ["Graphic", "Gobo"],
+  },
+  {
+    id: "pat-foliage",
+    name: "Foliage",
+    group: "patterns",
+    ext: "EXR",
+    swatch:
+      "radial-gradient(ellipse 30% 16% at 30% 30%, #fff 0 60%, transparent 70%), radial-gradient(ellipse 26% 12% at 68% 40%, #e2e2e2 0 60%, transparent 72%), radial-gradient(ellipse 34% 18% at 50% 72%, #cfcfcf 0 55%, transparent 70%), #040404",
+    swatchSize: [46, 46],
+    shape: "Rect",
+    patch: { featherX: 0.16, featherY: 0.16, radial: 0.15, gradient: 0.1, hotspot: 0.25, edge: 0.2 },
+    tags: ["Foliage", "Gobo"],
+  },
+  {
+    id: "pat-trellis",
+    name: "Trellis",
+    group: "patterns",
+    ext: "EXR",
+    swatch:
+      "repeating-linear-gradient(60deg, #e5e5e5 0 3px, transparent 3px 14px), repeating-linear-gradient(-60deg, #e5e5e5 0 3px, transparent 3px 14px), #060606",
+    swatchSize: [46, 46],
+    shape: "Rect",
+    patch: { featherX: 0.06, featherY: 0.06, radial: 0.1, gradient: 0.15, hotspot: 0.4, edge: 0.25 },
+    tags: ["Grid", "Gobo"],
+  },
+  {
+    id: "pat-slats",
+    name: "Deep slats",
+    group: "patterns",
+    ext: "EXR",
+    swatch: "repeating-linear-gradient(100deg, #f0f0f0 0 8px, #090909 8px 20px)",
+    swatchSize: [46, 46],
+    shape: "Rect",
+    patch: { featherX: 0.1, featherY: 0.1, radial: 0.1, gradient: 0.25, hotspot: 0.35, edge: 0.35 },
+    tags: ["Window", "Gobo"],
+  },
+  {
+    id: "pat-rings",
+    name: "Gobo rings",
+    group: "patterns",
+    ext: "EXR",
+    swatch:
+      "radial-gradient(circle, transparent 0 30%, #f4f4f4 31% 36%, transparent 37%), radial-gradient(circle, transparent 0 50%, #cfcfcf 51% 53%, transparent 54%), #050505",
+    swatchSize: [46, 46],
+    radius: "50%",
+    shape: "Disc",
+    patch: { featherX: 0.08, featherY: 0.08, radial: 0.25, gradient: 0.1, hotspot: 0.3, edge: 0.35 },
+    tags: ["Graphic", "Gobo"],
+  },
+
+  /* Colour — gels */
+  gelPreset("Tungsten 3200K", "#ffb267", 3200),
+  gelPreset("Daylight 5600K", "#fff3e4", 5600),
+  gelPreset("Ice 8000K", "#aec4ff", 8000),
+  gelPreset("Moonlight", "#cfdcff", 9000),
+  gelPreset("Golden hour", "#ffc27a", 3400),
+  gelPreset("Cobalt gel", "#5a78ff", 6500),
+  gelPreset("Cyan gel", "#46d5e6", 6500),
+  gelPreset("Crimson gel", "#ff4a5e", 5000),
+  gelPreset("Rose gel", "#ff7fae", 5000),
+  gelPreset("Amber gel", "#ff9e2c", 4000),
+  gelPreset("Emerald gel", "#35d68a", 6000),
+  gelPreset("Magenta gel", "#ff3fd0", 6000),
+
+  /* Backdrops — environments */
+  {
+    id: "bg-sweep",
+    name: "Studio sweep",
+    group: "backdrops",
+    ext: "HDR",
+    swatch: "linear-gradient(180deg, #fbfbfb 0%, #d7d7d7 42%, #4a4a4a 72%, #0a0a0a 100%)",
+    swatchSize: [46, 42],
+    shape: "Dome",
+    patch: {
+      gradient: 0.7,
+      radial: 0.25,
+      featherX: 0.5,
+      featherY: 0.5,
+      gradTop: "#ffffff",
+      gradBottom: "#202020",
+      gradientOpacity: 0.9,
+    },
+    tags: ["Studio"],
+  },
+  {
+    id: "bg-cyclorama",
+    name: "Cyclorama",
+    group: "backdrops",
+    ext: "HDR",
+    swatch: "radial-gradient(ellipse at 50% 105%, #f5f5f5 0%, #9c9c9c 44%, #111 88%)",
+    swatchSize: [46, 42],
+    shape: "Dome",
+    patch: { gradient: 0.45, radial: 0.45, featherX: 0.5, featherY: 0.5, hotspot: 0.1 },
+    tags: ["Studio"],
+  },
+  {
+    id: "bg-sunset",
+    name: "Sunset",
+    group: "backdrops",
+    ext: "HDR",
+    swatch: "linear-gradient(180deg, #ffd6a3 0%, #ff9a63 32%, #b04a7c 66%, #1a0f3a 100%)",
+    swatchSize: [46, 42],
+    shape: "Dome",
+    patch: {
+      gradient: 0.8,
+      radial: 0.2,
+      featherX: 0.5,
+      featherY: 0.5,
+      gradTop: "#ffd6a3",
+      gradBottom: "#1a0f3a",
+      gradientOpacity: 0.95,
+      color: "#ffc79a",
+      saturation: 1.15,
+    },
+    tags: ["Outdoor"],
+  },
+  {
+    id: "bg-horizon",
+    name: "Horizon",
+    group: "backdrops",
+    ext: "HDR",
+    swatch: "linear-gradient(180deg, #7b93b8 0%, #dfc6a0 48%, #2a2118 52%, #050505 100%)",
+    swatchSize: [46, 42],
+    shape: "Dome",
+    patch: { gradient: 0.6, radial: 0.2, featherX: 0.45, featherY: 0.45, gradTop: "#7b93b8", gradBottom: "#050505", gradientOpacity: 0.9 },
+    tags: ["Outdoor"],
+  },
+  {
+    id: "bg-concrete",
+    name: "Concrete wall",
+    group: "backdrops",
+    ext: "HDR",
+    swatch: "repeating-linear-gradient(0deg, #9a9a9a 0 15px, #858585 15px 17px), linear-gradient(180deg, #b5b5b5, #1c1c1c)",
+    swatchSize: [46, 42],
+    shape: "Rect",
+    patch: { gradient: 0.35, radial: 0.15, featherX: 0.3, featherY: 0.3, hotspot: 0.15 },
+    tags: ["Architecture"],
+  },
+  {
+    id: "bg-night",
+    name: "Night sky",
+    group: "backdrops",
+    ext: "HDR",
+    swatch: "radial-gradient(ellipse at 50% 110%, #33477a 0%, #121a33 45%, #03040a 100%)",
+    swatchSize: [46, 42],
+    shape: "Dome",
+    patch: { gradient: 0.55, radial: 0.3, featherX: 0.5, featherY: 0.5, color: "#cfdcff", kelvin: 8000 },
+    tags: ["Outdoor"],
+  },
+  {
+    id: "bg-warehouse",
+    name: "Warehouse",
+    group: "backdrops",
+    ext: "HDR",
+    swatch: "radial-gradient(ellipse at 50% 64%, #6d6d6d 0%, #1e1e1e 42%, #050505 80%), linear-gradient(180deg, #2b2b2b, #070707)",
+    swatchSize: [46, 42],
+    shape: "Dome",
+    patch: { gradient: 0.4, radial: 0.3, featherX: 0.45, featherY: 0.45, edge: 0.35 },
+    tags: ["Architecture"],
+  },
+  {
+    id: "bg-portrait",
+    name: "Portrait vignette",
+    group: "backdrops",
+    ext: "HDR",
+    swatch: "radial-gradient(ellipse at 50% 46%, #6b5a4a 0%, #2a211a 46%, #070505 82%)",
+    swatchSize: [46, 42],
+    shape: "Dome",
+    patch: { gradient: 0.5, radial: 0.55, featherX: 0.5, featherY: 0.5, color: "#ffd9b8", kelvin: 4200 },
+    tags: ["Studio"],
+  },
+
+  /* Effects */
+  {
+    id: "fx-streak",
+    name: "Anamorphic streak",
+    group: "effects",
+    ext: "HDR",
+    swatch:
+      "linear-gradient(90deg, transparent 0 32%, #fff 47% 53%, transparent 68%), radial-gradient(circle at 50% 50%, #fff 0 7%, #ffd9a0 15%, transparent 36%)",
+    swatchSize: [48, 30],
+    shape: "Strip",
+    patch: { featherX: 0.05, featherY: 0.05, radial: 0.05, gradient: 0.05, hotspot: 0.75, edge: 0.4, scaleX: 1.4, scaleY: 0.35 },
+    tags: ["Flare"],
+  },
+  {
+    id: "fx-prism",
+    name: "Prism",
+    group: "effects",
+    ext: "HDR",
+    swatch: "conic-gradient(from 210deg, #ff4d6d, #ffbd4a, #7cf07c, #4ad4ff, #6a5bff, #ff4dd8, #ff4d6d)",
+    swatchSize: [44, 44],
+    radius: "50%",
+    shape: "Disc",
+    patch: { featherX: 0.2, featherY: 0.2, radial: 0.4, gradient: 0.1, hotspot: 0.25, edge: 0.4, saturation: 1.4 },
+    tags: ["Flare"],
+  },
+  {
+    id: "fx-bokeh",
+    name: "Bokeh",
+    group: "effects",
+    ext: "HDR",
+    swatch:
+      "radial-gradient(circle at 24% 30%, #fff 0 9%, transparent 12%), radial-gradient(circle at 62% 24%, #ffd9a0 0 7%, transparent 10%), radial-gradient(circle at 78% 68%, #bfe0ff 0 10%, transparent 13%), radial-gradient(circle at 38% 74%, #fff 0 6%, transparent 9%), #040404",
+    swatchSize: [46, 46],
+    shape: "Rect",
+    patch: { featherX: 0.18, featherY: 0.18, radial: 0.2, gradient: 0.1, hotspot: 0.3, edge: 0.25 },
+    tags: ["Particles"],
+  },
+  {
+    id: "fx-sparks",
+    name: "Sparks",
+    group: "effects",
+    ext: "EXR",
+    swatch: "radial-gradient(circle, #fff 0 1.6px, transparent 2.4px) 0 0 / 9px 9px, #030303",
+    swatchSize: [46, 46],
+    shape: "Rect",
+    patch: { featherX: 0.04, featherY: 0.04, radial: 0.05, gradient: 0.1, hotspot: 0.6, edge: 0.2 },
+    tags: ["Particles"],
+  },
+  {
+    id: "fx-ripple",
+    name: "Ripple",
+    group: "effects",
+    ext: "EXR",
+    swatch: "repeating-radial-gradient(circle at 50% 50%, #fff 0 2px, #050505 2px 9px)",
+    swatchSize: [46, 46],
+    radius: "50%",
+    shape: "Disc",
+    patch: { featherX: 0.1, featherY: 0.1, radial: 0.5, gradient: 0.1, hotspot: 0.2, edge: 0.4 },
+    tags: ["Graphic"],
+  },
+  {
+    id: "fx-neon",
+    name: "Neon ring",
+    group: "effects",
+    ext: "HDR",
+    swatch:
+      "radial-gradient(circle, transparent 0 46%, #ff4fd8 47% 56%, transparent 58%), radial-gradient(circle, #5ce1ff 0 18%, transparent 22%), #06060a",
+    swatchSize: [46, 46],
+    radius: "50%",
+    shape: "Disc",
+    patch: { featherX: 0.08, featherY: 0.08, radial: 0.45, gradient: 0.15, hotspot: 0.2, edge: 0.55, saturation: 1.3 },
+    tags: ["Neon"],
+  },
+  {
+    id: "fx-fire",
+    name: "Fire glow",
+    group: "effects",
+    ext: "HDR",
+    swatch: "radial-gradient(ellipse at 50% 78%, #fff7c2 0 8%, #ffb23e 26%, #e33d1c 52%, #240606 82%)",
+    swatchSize: [44, 46],
+    shape: "Dome",
+    patch: { featherX: 0.35, featherY: 0.35, radial: 0.55, gradient: 0.45, hotspot: 0.15, edge: 0.3, color: "#ffb15e", kelvin: 2600 },
+    tags: ["Atmosphere"],
+  },
+  {
+    id: "fx-halftone",
+    name: "Halftone",
+    group: "effects",
+    ext: "LDR",
+    hdr: false,
+    swatch: "radial-gradient(circle, #fff 0 2.6px, #000 3.4px) 0 0 / 12px 12px",
+    swatchSize: [46, 46],
+    shape: "Rect",
+    patch: { featherX: 0.05, featherY: 0.05, radial: 0.05, gradient: 0.1, hotspot: 0.5, edge: 0.2 },
+    tags: ["Graphic"],
+  },
+  {
+    id: "fx-posterize",
+    name: "Posterize",
+    group: "effects",
+    ext: "LDR",
+    hdr: false,
+    swatch: "linear-gradient(90deg, #000 0 20%, #444 20% 40%, #999 40% 60%, #ddd 60% 80%, #fff 80%)",
+    swatchSize: [46, 46],
+    shape: "Plane",
+    patch: { featherX: 0.1, featherY: 0.1, radial: 0.1, gradient: 0.8, hotspot: 0.2, edge: 0.15 },
+    tags: ["Graphic"],
+  },
+]
+
 export const PRESETS: Preset[] = [
+  ...EXTRA_PRESETS,
   {
     id: "soft-window",
     name: "Soft window",
@@ -512,7 +968,7 @@ export const PRESETS: Preset[] = [
   {
     id: "shape-octa",
     name: "Octa 120",
-    group: "shapes",
+    group: "lights",
     ext: "SHAPE",
     swatch: "radial-gradient(circle, #fff 0 20%, #aaa 60%, #222 100%)",
     swatchSize: [46, 46],
@@ -523,7 +979,7 @@ export const PRESETS: Preset[] = [
   {
     id: "shape-ring",
     name: "Ring 14\"",
-    group: "shapes",
+    group: "lights",
     ext: "SHAPE",
     swatch: "radial-gradient(circle, #000 0 42%, #fff 50% 62%, #000 72%)",
     swatchSize: [44, 44],
@@ -534,7 +990,7 @@ export const PRESETS: Preset[] = [
   {
     id: "shape-strip",
     name: "Strip 30×120",
-    group: "shapes",
+    group: "lights",
     ext: "SHAPE",
     swatch: "linear-gradient(90deg, #666, #fff 35% 65%, #666)",
     swatchSize: [12, 50],
@@ -545,7 +1001,7 @@ export const PRESETS: Preset[] = [
   {
     id: "shape-tube",
     name: "Tube 60",
-    group: "shapes",
+    group: "lights",
     ext: "SHAPE",
     swatch: "linear-gradient(#777, #fff 40% 60%, #777)",
     swatchSize: [50, 9],
@@ -556,7 +1012,7 @@ export const PRESETS: Preset[] = [
   {
     id: "shape-deep-box",
     name: "Deep box 90",
-    group: "shapes",
+    group: "lights",
     ext: "SHAPE",
     swatch: "radial-gradient(circle, #fff 0 18%, #bdbdbd 45%, #3a3a3a 80%, #222)",
     swatchSize: [44, 44],
@@ -566,7 +1022,7 @@ export const PRESETS: Preset[] = [
   {
     id: "shape-star",
     name: "Star 12-point",
-    group: "shapes",
+    group: "lights",
     ext: "SHAPE",
     swatch: "radial-gradient(circle, #fff 0 25%, #ccc 60%, #333)",
     swatchSize: [48, 48],
@@ -577,7 +1033,7 @@ export const PRESETS: Preset[] = [
   {
     id: "shape-dome",
     name: "Dome 360",
-    group: "shapes",
+    group: "lights",
     ext: "SHAPE",
     swatch: "radial-gradient(ellipse at 50% 30%, #fff 0 22%, #9a9a9a 55%, #1b1b1b 100%)",
     swatchSize: [46, 36],
@@ -646,12 +1102,59 @@ export const PRESETS: Preset[] = [
   },
 ]
 
-export const LEFT_TABS: { id: "lights" | "shapes" | "gradients" | "files"; label: string }[] = [
+export const LEFT_TABS: { id: LeftTab; label: string }[] = [
   { id: "lights", label: "Lights" },
-  { id: "shapes", label: "Shapes" },
+  { id: "patterns", label: "Pattern" },
   { id: "gradients", label: "Gradients" },
+  { id: "colours", label: "Colour" },
+  { id: "backdrops", label: "Backdrop" },
+  { id: "effects", label: "Effect" },
   { id: "files", label: "My files" },
 ]
+
+export const presetTags = (preset: Preset): string[] =>
+  preset.tags ?? [preset.shape ? `${preset.shape} shape` : preset.ext]
+
+/** DataTransfer type used when dragging a preset swatch onto the environment. */
+export const PRESET_MIME = "application/x-lumix-preset"
+
+/* ── editor preferences ───────────────────────────────────── */
+
+export const ACCENTS: {
+  id: AccentId
+  label: string
+  color: string
+  deep: string
+  ink: string
+  row: string
+  soft: string
+}[] = [
+  { id: "amber", label: "Amber", color: "#e19a3c", deep: "#b87320", ink: "#17130c", row: "#8a5a1e", soft: "rgb(225 154 60 / 0.16)" },
+  { id: "cyan", label: "Ice", color: "#4fb8dd", deep: "#2f86a8", ink: "#07161c", row: "#1f4f63", soft: "rgb(79 184 221 / 0.16)" },
+  { id: "lime", label: "Lime", color: "#a3cf54", deep: "#759c2f", ink: "#111607", row: "#4a641c", soft: "rgb(163 207 84 / 0.16)" },
+  { id: "rose", label: "Rose", color: "#e2708f", deep: "#b24463", ink: "#1b090f", row: "#73273e", soft: "rgb(226 112 143 / 0.16)" },
+]
+
+export const VIEW_TRANSFORMS: ViewTransform[] = ["sRGB", "Rec.709", "DCI-P3", "Linear"]
+export const CACHE_LIMITS = ["8 GB", "16 GB", "32 GB", "64 GB"]
+export const AUTOSAVE_MINUTES = [1, 2, 5, 10, 15, 30]
+
+export const DEFAULT_EDITOR_SETTINGS: EditorSettings = {
+  accent: "amber",
+  density: "compact",
+  showHints: true,
+  showStats: true,
+  snapToGrid: false,
+  gridOverlay: true,
+  precisionDrag: true,
+  autosave: true,
+  autosaveMinutes: 5,
+  confirmDelete: false,
+  viewTransform: "sRGB",
+  startupWorkspace: "lighting",
+  projectFolder: "~/LUMIX/Product scene",
+  cacheLimit: "16 GB",
+}
 
 /* ── render settings ──────────────────────────────────────── */
 
@@ -737,6 +1240,10 @@ export const SHORTCUTS: { group: string; items: { keys: string; label: string }[
       { keys: "A", label: "A/B compare" },
       { keys: "C", label: "False color" },
       { keys: "Z", label: "Zone system" },
+      { keys: "E", label: "Toggle environment panel" },
+      { keys: "L", label: "Toggle light preview" },
+      { keys: "Space", label: "Play / pause motion" },
+      { keys: "Ctrl / ⌘ ,", label: "Preferences" },
       { keys: "?", label: "Keyboard shortcuts" },
     ],
   },

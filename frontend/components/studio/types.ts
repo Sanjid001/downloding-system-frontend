@@ -7,6 +7,8 @@ export const NUM_KEYS = [
   "featherY",
   "radial",
   "gradient",
+  "gradientAngle",
+  "gradientOpacity",
   "offsetX",
   "offsetY",
   "scaleX",
@@ -15,12 +17,16 @@ export const NUM_KEYS = [
   "black",
   "edge",
   "hotspot",
+  "hueShift",
+  "saturation",
 ] as const
 
 export type NumKey = (typeof NUM_KEYS)[number]
 
 export type LightKind = "Card" | "Form" | "Core" | "360 Dome"
 export type LightShape = "Plane" | "Strip" | "Rect" | "Disc" | "Dome"
+export type GradientType = "Linear" | "Radial" | "Angular"
+export type MotionPath = "none" | "orbit" | "sway" | "pulse"
 
 export type Light = {
   id: string
@@ -38,6 +44,12 @@ export type Light = {
   /** Normalized footprint inside the map (0..1). */
   mapW: number
   mapH: number
+  gradTop: string
+  gradBottom: string
+  gradType: GradientType
+  motion: MotionPath
+  motionAmount: number
+  motionSpeed: number
 } & Record<NumKey, number>
 
 export type RangeDef = {
@@ -54,12 +66,15 @@ export type RangeDef = {
 export type ToolId = "select" | "move" | "scale" | "rotate" | "place"
 export type PaintMode = "reflect" | "light" | "shadow"
 export type WorkspaceMode = "lighting" | "ai3d" | "aivideo" | "composite"
-export type LeftTab = "lights" | "shapes" | "gradients" | "files"
+export type LeftTab = "lights" | "patterns" | "gradients" | "colours" | "backdrops" | "effects" | "files"
 export type ViewTab = "render" | "camera" | "dome"
-export type RightTab = "props" | "render"
-export type PanelId = "lights" | "presets" | "map"
+export type RightTab = "main" | "gradient" | "animation" | "render"
+export type PanelId = "lights" | "presets" | "preview" | "map" | "env"
 
 export type ToneMap = "Filmic" | "AgX" | "ACES" | "Linear"
+export type ViewTransform = "sRGB" | "Rec.709" | "DCI-P3" | "Linear"
+export type AccentId = "amber" | "cyan" | "lime" | "rose"
+export type Density = "compact" | "comfortable"
 
 export type RenderSettings = {
   samples: number
@@ -70,6 +85,23 @@ export type RenderSettings = {
   resolution: string
   denoise: boolean
   caustics: boolean
+}
+
+export type EditorSettings = {
+  accent: AccentId
+  density: Density
+  showHints: boolean
+  showStats: boolean
+  snapToGrid: boolean
+  gridOverlay: boolean
+  precisionDrag: boolean
+  autosave: boolean
+  autosaveMinutes: number
+  confirmDelete: boolean
+  viewTransform: ViewTransform
+  startupWorkspace: WorkspaceMode
+  projectFolder: string
+  cacheLimit: string
 }
 
 export type Preset = {
@@ -84,6 +116,9 @@ export type Preset = {
   clipPath?: string
   shape?: LightShape
   patch?: Partial<Light>
+  tags?: string[]
+  /** High dynamic range preset — filters under the HDR toggle. Default true. */
+  hdr?: boolean
 }
 
 export type PaintMark = {

@@ -1,18 +1,26 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { MenuBar, TitleBar, Toolbar, WORKSPACES } from "./top-chrome"
 import { IconRail } from "./rail"
 import { LightListPanel, PresetLibraryPanel } from "./left-panels"
 import { Viewport } from "./viewport"
 import { LightMapPanel, PropertiesPanel } from "./right-panels"
+import { LightPreviewPanel } from "./light-preview"
+import { EnvironmentCanvas } from "./env-canvas"
+import { SettingsDialog } from "./settings-dialog"
 import { StatusBar } from "./status-bar"
 import { Kbd, TextButton } from "./primitives"
 import { SvgIcon } from "./icons"
 import {
+  ACCENTS,
+  DEFAULT_EDITOR_SETTINGS,
   DEFAULT_LIGHTS,
   DEFAULT_RENDER_SETTINGS,
+  MOTION_DEFAULTS,
+  PRESETS,
   SHORTCUTS,
+  applyLightMotion,
   clamp,
   createLight,
   resetLightToKind,
@@ -21,6 +29,7 @@ import type { StageLook } from "./stage"
 import type {
   CollapsedSections,
   CompositeLayers,
+  EditorSettings,
   LeftTab,
   Light,
   LightKind,
@@ -44,6 +53,14 @@ const MOBILE_PANELS: { id: "lights" | "presets" | "map" | "props"; label: string
 ]
 
 const ZOOM_STEPS = [50, 75, 100, 150]
+
+const DEFAULT_PANELS: Record<PanelId, boolean> = {
+  lights: true,
+  presets: true,
+  preview: true,
+  map: true,
+  env: true,
+}
 
 function uniqueCopyName(name: string, existing: Light[]) {
   const names = new Set(existing.map((l) => l.name))
@@ -72,9 +89,9 @@ export function StudioApp() {
   const [query, setQuery] = useState("")
   const [activePresetId, setActivePresetId] = useState<string | null>("soft-window")
 
-  const [workspace, setWorkspace] = useState<WorkspaceMode>("lighting")
+  const [workspace, setWorkspace] = useState<WorkspaceMode>(DEFAULT_EDITOR_SETTINGS.startupWorkspace)
   const [viewTab, setViewTab] = useState<ViewTab>("render")
-  const [rightTab, setRightTab] = useState<RightTab>("props")
+  const [rightTab, setRightTab] = useState<RightTab>("main")
 
   const [liveRender, setLiveRender] = useState(true)
   const [samples, setSamples] = useState(128)
@@ -84,16 +101,21 @@ export function StudioApp() {
   const [zoneSystem, setZoneSystem] = useState(false)
   const [zoom, setZoom] = useState(50)
 
-  const [panels, setPanels] = useState<Record<PanelId, boolean>>({ lights: true, presets: true, map: true })
+  const [panels, setPanels] = useState<Record<PanelId, boolean>>(DEFAULT_PANELS)
   const [focusMode, setFocusMode] = useState(false)
   const [sections, setSections] = useState<CollapsedSections>({})
   const [settings, setSettings] = useState<RenderSettings>(DEFAULT_RENDER_SETTINGS)
+  const [editor, setEditor] = useState<EditorSettings>(DEFAULT_EDITOR_SETTINGS)
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const [layers, setLayers] = useState<CompositeLayers>({
     backdrop: true,
     reflections: true,
     label: true,
     grain: true,
   })
+
+  const [animPlaying, setAnimPlaying] = useState(false)
+  const [animTime, setAnimTime] = useState(0)
 
   const [mobilePanel, setMobilePanel] = useState<"lights" | "presets" | "map" | "props">("lights")
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null)
@@ -163,12 +185,19 @@ export function StudioApp() {
   )
 
   const sampleProgress = Math.min(1, samples / Math.max(1, settings.samples))
+  const motionLights = useMemo(() => lights.map((l) => applyLightMotion(l, animTime)), [lights, animTime])
   const look: StageLook = useMemo(() => {
     const sceneLights = selected.isolate
-      ? lights.map((l) => ({ ...l, visible: l.id === selected.id }))
-      : lights
+      ? motionLights.map((l) => ({ ...l, visible: l.id === selected.id }))
+      : motionLights
     return { lights: sceneLights, settings, sampleProgress, falseColor, zoneSystem, layers }
-  }, [lights, selected.id, selected.isolate, settings, sampleProgress, falseColor, zoneSystem, layers])
+  }, [motionLights, selected.id, selected.isolate, settings, sampleProgress, falseColor, zoneSystem, layers])
+
+  const hasMotion = lights.some((l) => l.motion !== "none")
+  const motionSpeed = useMemo(() => {
+    const focused = lights.find((l) => l.id === selectedId && l.motion !== "none") ?? lights.find((l) => l.motion !== "none")
+    return focused?.motionSpeed ?? 4
+  }, [lights, selectedId])
 
   /* ── live render convergence ───────────────────────────── */
   const sceneKey = useMemo(() => JSON.stringify([lights, settings]), [lights, settings])
@@ -188,6 +217,27 @@ export function StudioApp() {
     }, 100)
     return () => window.clearInterval(timer)
   }, [liveRender, settings.samples])
+
+  /* ── motion playback ───────────────────────────────────── */
+  useEffect(() => {
+    if (!animPlaying) return
+    if (!hasMotion) {
+      setAnimPlaying(false)
+      return
+    }
+    const tick = 50
+    const timer = window.setInterval(() => {
+      setAnimTime((t) => (t + tick / (motionSpeed * 1000)) % 1)
+    }, tick)
+    return () => window.clearInterval(timer)
+  }, [animPlaying, hasMotion, motionSpeed])
+
+  /* ── autosave ──────────────────────────────────────────── */
+  useEffect(() => {
+    if (!editor.autosave) return
+    const timer = window.setInterval(() => flash("Autosaved · Product scene.blend"), editor.autosaveMinutes * 60_000)
+    return () => window.clearInterval(timer)
+  }, [editor.autosave, editor.autosaveMinutes, flash])
 
   /* ── light mutations ───────────────────────────────────── */
   const patchLight = useCallback(
@@ -210,7 +260,7 @@ export function StudioApp() {
       const light = createLight(kind, lightsRef.current)
       applyLights((prev) => [...prev, light])
       setSelectedId(light.id)
-      setRightTab("props")
+      setRightTab("main")
       flash(`Added ${light.name}`)
     },
     [beginChange, applyLights, flash],
@@ -243,6 +293,7 @@ export function StudioApp() {
       flash("A scene needs at least one light")
       return
     }
+    if (editor.confirmDelete && !window.confirm(`Delete ${target.name} from the scene?`)) return
     beginChange()
     const index = lightsRef.current.findIndex((l) => l.id === target.id)
     const remaining = lightsRef.current.filter((l) => l.id !== target.id)
@@ -250,7 +301,7 @@ export function StudioApp() {
     const next = remaining[Math.min(Math.max(index, 0), remaining.length - 1)]
     setSelectedId(next.id)
     flash(`Deleted ${target.name}`)
-  }, [applyLights, beginChange, flash, selected])
+  }, [applyLights, beginChange, editor.confirmDelete, flash, selected])
 
   const toggleVisible = useCallback(
     (id: string) => {
@@ -287,10 +338,12 @@ export function StudioApp() {
     setAbCompare(false)
     setFalseColor(false)
     setZoneSystem(false)
+    setAnimPlaying(false)
+    setAnimTime(0)
     setActivePresetId("soft-window")
     setLeftTab("lights")
     setQuery("")
-    setRightTab("props")
+    setRightTab("main")
     flash("Scene reset · Product scene.blend")
   }, [applyLights, beginChange, flash])
 
@@ -304,10 +357,60 @@ export function StudioApp() {
     [beginChange, flash, patchSelected, selected.name],
   )
 
+  const handleDropPreset = useCallback(
+    (presetId: string, lightId: string | null, x: number, y: number) => {
+      const preset = PRESETS.find((p) => p.id === presetId)
+      if (!preset) return
+      const targetId = lightId ?? selectedIdSafe
+      const targetBefore = lightsRef.current.find((l) => l.id === targetId)
+      if (targetBefore?.locked) {
+        flash(`${targetBefore.name} is locked — unlock it to change its texture`)
+        return
+      }
+      beginChange()
+      applyLights((prev) =>
+        prev.map((l) =>
+          l.id === targetId
+            ? {
+                ...l,
+                ...(preset.patch ?? {}),
+                ...(preset.shape ? { shape: preset.shape } : {}),
+                ...(lightId ? {} : { mapX: clamp(x, 0.04, 0.96), mapY: clamp(y, 0.06, 0.94) }),
+              }
+            : l,
+        ),
+      )
+      if (!lightId) setSelectedId(targetId)
+      setActivePresetId(preset.id)
+      flash(`Applied ${preset.name} to ${targetBefore?.name ?? "light"}`)
+    },
+    [applyLights, beginChange, flash, selectedIdSafe],
+  )
+
   const toggleIsolate = useCallback(() => {
     beginChange()
     patchSelected({ isolate: !selected.isolate })
   }, [beginChange, patchSelected, selected.isolate])
+
+  /* ── motion controls ───────────────────────────────────── */
+  const toggleAnimPlayback = useCallback(() => {
+    if (!lightsRef.current.some((l) => l.motion !== "none")) {
+      flash("Turn on Animate light in the Animation tab first")
+      return
+    }
+    setAnimPlaying((v) => !v)
+  }, [flash])
+
+  const resetMotion = useCallback(() => {
+    beginChange()
+    patchSelected({ ...MOTION_DEFAULTS })
+    flash("Motion reset")
+  }, [beginChange, flash, patchSelected])
+
+  const bakeMotion = useCallback(() => {
+    const loop = selected.motion === "none" ? "static" : selected.motion
+    flash(`Baked ${selected.motionSpeed.toFixed(1)} s ${loop} loop · Product scene_0142.mp4`)
+  }, [flash, selected.motion, selected.motionSpeed])
 
   /* ── tools & paint ─────────────────────────────────────── */
   const selectTool = useCallback((next: ToolId) => {
@@ -361,7 +464,7 @@ export function StudioApp() {
   }, [])
 
   const restoreLayout = useCallback(() => {
-    setPanels({ lights: true, presets: true, map: true })
+    setPanels(DEFAULT_PANELS)
     setFocusMode(false)
     flash("Layout restored")
   }, [flash])
@@ -399,6 +502,15 @@ export function StudioApp() {
     setSettings((prev) => ({ ...prev, ...patch }))
   }, [])
 
+  const patchEditor = useCallback((patch: Partial<EditorSettings>) => {
+    setEditor((prev) => ({ ...prev, ...patch }))
+  }, [])
+
+  const resetEditor = useCallback(() => {
+    setEditor(DEFAULT_EDITOR_SETTINGS)
+    flash("Preferences restored to defaults")
+  }, [flash])
+
   const toggleLayer = useCallback((key: keyof CompositeLayers, value: boolean) => {
     setLayers((prev) => ({ ...prev, [key]: value }))
   }, [])
@@ -410,12 +522,18 @@ export function StudioApp() {
         if (event.key === "Escape") setShortcutsOpen(false)
         return
       }
+      if (settingsOpen) return
       const target = event.target as HTMLElement | null
       const typing =
         !!target &&
         (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)
       const mod = event.metaKey || event.ctrlKey
 
+      if (mod && event.key === ",") {
+        event.preventDefault()
+        setSettingsOpen(true)
+        return
+      }
       if (mod && event.key.toLowerCase() === "z") {
         if (typing) return
         event.preventDefault()
@@ -443,6 +561,12 @@ export function StudioApp() {
       if (event.key === "?" || (event.shiftKey && event.key === "/")) {
         event.preventDefault()
         setShortcutsOpen(true)
+        return
+      }
+      if (event.key === " ") {
+        if (target?.closest("button, [role='button'], [role='slider'], a, select, input, textarea")) return
+        event.preventDefault()
+        toggleAnimPlayback()
         return
       }
       switch (event.key.toLowerCase()) {
@@ -476,6 +600,12 @@ export function StudioApp() {
         case "z":
           toggleZone()
           break
+        case "e":
+          togglePanel("env")
+          break
+        case "l":
+          togglePanel("preview")
+          break
         default:
           break
       }
@@ -484,6 +614,7 @@ export function StudioApp() {
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [
     shortcutsOpen,
+    settingsOpen,
     undo,
     redo,
     duplicateLight,
@@ -494,6 +625,8 @@ export function StudioApp() {
     toggleAb,
     toggleFalseColor,
     toggleZone,
+    toggleAnimPlayback,
+    togglePanel,
   ])
 
   /* ── menus ─────────────────────────────────────────────── */
@@ -506,9 +639,13 @@ export function StudioApp() {
       items: [
         { label: "New scene", action: resetScene },
         { label: "Save setup", shortcut: "⌘S", action: doSave },
+        { label: "Save light as preset…", action: doSave },
         { divider: true },
         { label: "Snapshot", action: doSnapshot },
         { label: "Bake EXR", action: doBake },
+        { label: "Bake animation", action: bakeMotion },
+        { divider: true },
+        { label: "Preferences…", shortcut: "⌘,", action: () => setSettingsOpen(true) },
       ],
     },
     {
@@ -521,6 +658,7 @@ export function StudioApp() {
         { label: "Delete light", shortcut: "Del", action: deleteLight },
         { divider: true },
         { label: "Reset all lights", action: resetScene },
+        { label: "Preferences…", shortcut: "⌘,", action: () => setSettingsOpen(true) },
       ],
     },
     {
@@ -533,16 +671,20 @@ export function StudioApp() {
         { divider: true },
         { label: "Isolate selected", checked: selected.isolate, action: toggleIsolate },
         { label: "Place on product", action: () => selectTool("place") },
+        { label: "Reset selected light", action: resetSelected },
       ],
     },
     {
       label: "Render",
       items: [
         { label: "Live render", checked: liveRender, action: toggleLive },
+        { label: "Play / pause motion", shortcut: "Space", action: toggleAnimPlayback, disabled: !hasMotion },
         { label: "Snapshot", action: doSnapshot },
         { label: "Bake EXR", action: doBake },
         { divider: true },
-        { label: "Light properties", action: () => setRightTab("props") },
+        { label: "Light properties", action: () => setRightTab("main") },
+        { label: "Gradient", action: () => setRightTab("gradient") },
+        { label: "Animation", action: () => setRightTab("animation") },
         { label: "Render settings", action: () => setRightTab("render") },
       ],
     },
@@ -552,6 +694,10 @@ export function StudioApp() {
         { label: "Render view", checked: viewTab === "render", action: () => setViewTab("render") },
         { label: "Camera", checked: viewTab === "camera", action: () => setViewTab("camera") },
         { label: "LUMIX dome", checked: viewTab === "dome", action: () => setViewTab("dome") },
+        { divider: true },
+        { label: "A/B compare", checked: abCompare, action: toggleAb },
+        { label: "False color", checked: falseColor, action: toggleFalseColor },
+        { label: "Zone system", checked: zoneSystem, action: toggleZone },
       ],
     },
     {
@@ -559,12 +705,13 @@ export function StudioApp() {
       items: [
         { label: "Light list", checked: panels.lights, action: () => togglePanel("lights") },
         { label: "Preset library", checked: panels.presets, action: () => togglePanel("presets") },
+        { label: "Light preview", checked: panels.preview, action: () => togglePanel("preview") },
         { label: "Light map", checked: panels.map, action: () => togglePanel("map") },
-        { label: "Restore layout", action: restoreLayout },
+        { label: "Environment 360", checked: panels.env, action: () => togglePanel("env") },
         { divider: true },
-        { label: "A/B compare", checked: abCompare, action: toggleAb },
-        { label: "False color", checked: falseColor, action: toggleFalseColor },
-        { label: "Zone system", checked: zoneSystem, action: toggleZone },
+        { label: "Restore layout", action: restoreLayout },
+        { label: "Grid overlay", checked: editor.gridOverlay, action: () => patchEditor({ gridOverlay: !editor.gridOverlay }) },
+        { label: "Snap to grid", checked: editor.snapToGrid, action: () => patchEditor({ snapToGrid: !editor.snapToGrid }) },
       ],
     },
     {
@@ -573,6 +720,8 @@ export function StudioApp() {
         { label: "Focus mode", checked: focusMode, action: () => setFocusMode((v) => !v) },
         { label: "Toggle fullscreen", action: () => void toggleFullscreen() },
         { label: "Restore layout", action: restoreLayout },
+        { divider: true },
+        { label: "Preferences…", shortcut: "⌘,", action: () => setSettingsOpen(true) },
       ],
     },
     {
@@ -600,8 +749,40 @@ export function StudioApp() {
   const showLeftColumn = !focusMode && (panels.lights || panels.presets)
   const showRightColumn = !focusMode
 
+  const accent = ACCENTS.find((a) => a.id === editor.accent) ?? ACCENTS[0]
+  const shellStyle = {
+    "--st-accent": accent.color,
+    "--st-accent-deep": accent.deep,
+    "--st-accent-ink": accent.ink,
+    "--st-accent-row": accent.row,
+    "--st-accent-soft": accent.soft,
+  } as CSSProperties
+
+  const commonPropsPanel = {
+    selected,
+    tab: rightTab,
+    onTab: setRightTab,
+    onPatch: patchSelected,
+    onEditStart: beginChange,
+    onResetLight: resetSelected,
+    settings,
+    onSettings: patchSettings,
+    onBake: doBake,
+    sections,
+    onToggleSection: toggleSection,
+    animPlaying,
+    animTime,
+    onToggleAnim: toggleAnimPlayback,
+    onResetMotion: resetMotion,
+    onBakeMotion: bakeMotion,
+  }
+
   return (
-    <div className="studio-shell relative isolate flex h-dvh min-h-[540px] w-full select-none flex-col overflow-hidden bg-[var(--st-base)] text-[11px] text-[var(--st-text)] antialiased">
+    <div
+      className="studio-shell relative isolate flex h-dvh min-h-[540px] w-full select-none flex-col overflow-hidden bg-[var(--st-base)] text-[11px] text-[var(--st-text)] antialiased"
+      data-density={editor.density}
+      style={shellStyle}
+    >
       <TitleBar
         fileName="Product scene.blend"
         edited={edited}
@@ -612,6 +793,7 @@ export function StudioApp() {
         }}
         onFullscreen={() => void toggleFullscreen()}
         onResetScene={resetScene}
+        onSettings={() => setSettingsOpen(true)}
       />
       <MenuBar menus={menus} workspace={workspace} onWorkspace={changeWorkspace} />
       <Toolbar
@@ -620,6 +802,10 @@ export function StudioApp() {
         onSnapshot={doSnapshot}
         onBake={doBake}
         onSave={doSave}
+        onUndo={undo}
+        onRedo={redo}
+        canUndo={canUndo}
+        canRedo={canRedo}
         abCompare={abCompare}
         onToggleAb={toggleAb}
         falseColor={falseColor}
@@ -630,6 +816,9 @@ export function StudioApp() {
         onPaint={togglePaint}
         onDuplicate={duplicateLight}
         onDelete={deleteLight}
+        envOpen={panels.env}
+        onToggleEnv={() => togglePanel("env")}
+        onSettings={() => setSettingsOpen(true)}
         renderLabel={renderLabel}
       />
 
@@ -659,7 +848,7 @@ export function StudioApp() {
                 onClose={() => togglePanel("lights")}
                 onToggleVisible={toggleVisible}
                 onToggleLock={toggleLock}
-                onAdd={() => addLight("Card")}
+                onAdd={addLight}
                 onDuplicate={duplicateLight}
                 onDelete={deleteLight}
               />
@@ -703,6 +892,26 @@ export function StudioApp() {
             className="min-h-[190px]"
           />
 
+          {panels.env ? (
+            <EnvironmentCanvas
+              className="hidden lg:flex"
+              lights={lights}
+              selectedId={selectedIdSafe}
+              collapsed={!!sections["panel-env"]}
+              onCollapse={() => toggleSection("panel-env")}
+              onClose={() => togglePanel("env")}
+              onSelect={setSelectedId}
+              onEditStart={beginChange}
+              onPatch={patchLight}
+              onBlocked={flash}
+              onDropPreset={handleDropPreset}
+              snap={editor.snapToGrid}
+              showGrid={editor.gridOverlay}
+              precisionDrag={editor.precisionDrag}
+              showHints={editor.showHints}
+            />
+          ) : null}
+
           <div className="flex h-[40%] max-h-[340px] min-h-[224px] flex-none flex-col gap-1 lg:hidden">
             <div role="group" aria-label="Studio panels" className="flex flex-none gap-[3px]">
               {MOBILE_PANELS.map((item) => (
@@ -727,7 +936,7 @@ export function StudioApp() {
                   onClose={() => setMobilePanel("props")}
                   onToggleVisible={toggleVisible}
                   onToggleLock={toggleLock}
-                  onAdd={() => addLight("Card")}
+                  onAdd={addLight}
                   onDuplicate={duplicateLight}
                   onDelete={deleteLight}
                   className="flex-1"
@@ -759,30 +968,26 @@ export function StudioApp() {
                   collapsed={!!sections["panel-map"]}
                   onCollapse={() => toggleSection("panel-map")}
                   onClose={() => setMobilePanel("props")}
+                  snap={editor.snapToGrid}
+                  showGrid={editor.gridOverlay}
                   className="flex-1"
                 />
               ) : null}
-              {mobilePanel === "props" ? (
-                <PropertiesPanel
-                  selected={selected}
-                  tab={rightTab}
-                  onTab={setRightTab}
-                  onPatch={patchSelected}
-                  onEditStart={beginChange}
-                  onResetLight={resetSelected}
-                  settings={settings}
-                  onSettings={patchSettings}
-                  onBake={doBake}
-                  sections={sections}
-                  onToggleSection={toggleSection}
-                />
-              ) : null}
+              {mobilePanel === "props" ? <PropertiesPanel {...commonPropsPanel} /> : null}
             </div>
           </div>
         </main>
 
         {showRightColumn ? (
           <div className="hidden w-[336px] flex-none flex-col gap-1 lg:flex">
+            {panels.preview ? (
+              <LightPreviewPanel
+                selected={selected}
+                collapsed={!!sections["panel-preview"]}
+                onCollapse={() => toggleSection("panel-preview")}
+                onClose={() => togglePanel("preview")}
+              />
+            ) : null}
             {panels.map ? (
               <LightMapPanel
                 lights={lights}
@@ -795,26 +1000,26 @@ export function StudioApp() {
                 collapsed={!!sections["panel-map"]}
                 onCollapse={() => toggleSection("panel-map")}
                 onClose={() => togglePanel("map")}
+                snap={editor.snapToGrid}
+                showGrid={editor.gridOverlay}
               />
             ) : null}
-            <PropertiesPanel
-              selected={selected}
-              tab={rightTab}
-              onTab={setRightTab}
-              onPatch={patchSelected}
-              onEditStart={beginChange}
-              onResetLight={resetSelected}
-              settings={settings}
-              onSettings={patchSettings}
-              onBake={doBake}
-              sections={sections}
-              onToggleSection={toggleSection}
-            />
+            <PropertiesPanel {...commonPropsPanel} />
           </div>
         ) : null}
       </div>
 
-      <StatusBar tool={tool} liveRender={liveRender} samples={samples} target={settings.samples} message={message} />
+      <StatusBar
+        tool={tool}
+        liveRender={liveRender}
+        samples={samples}
+        target={settings.samples}
+        message={message}
+        viewTransform={editor.viewTransform}
+        showStats={editor.showStats}
+        snap={editor.snapToGrid}
+        autosaveMinutes={editor.autosaveMinutes}
+      />
 
       {toast ? (
         <div className="pointer-events-none fixed bottom-[62px] left-1/2 z-[70] -translate-x-1/2">
@@ -828,6 +1033,17 @@ export function StudioApp() {
           </div>
         </div>
       ) : null}
+
+      <SettingsDialog
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        settings={editor}
+        onChange={patchEditor}
+        onReset={resetEditor}
+        renderSettings={settings}
+        onRenderChange={patchSettings}
+        onNotify={flash}
+      />
 
       {shortcutsOpen ? (
         <div

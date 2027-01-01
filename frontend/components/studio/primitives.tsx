@@ -86,12 +86,14 @@ export function TextButton({
 export function PanelHeader({
   title,
   meta,
+  actions,
   collapsed,
   onCollapse,
   onClose,
 }: {
   title: string
   meta?: ReactNode
+  actions?: ReactNode
   collapsed?: boolean
   onCollapse?: () => void
   onClose?: () => void
@@ -101,6 +103,7 @@ export function PanelHeader({
       <span className="truncate">{title}</span>
       <span className="st-panelhead-meta">
         {meta}
+        {actions}
         {onCollapse ? (
           <button
             type="button"

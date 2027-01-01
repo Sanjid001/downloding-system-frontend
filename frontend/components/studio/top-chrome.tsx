@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 import { IconButton, TextButton } from "./primitives"
+import { SvgIcon } from "./icons"
 import type { MenuDef, PaintMode, WorkspaceMode } from "./types"
 
 export const WORKSPACES: { id: WorkspaceMode; label: string }[] = [
@@ -19,6 +20,7 @@ export function TitleBar({
   onToggleFocus,
   onFullscreen,
   onResetScene,
+  onSettings,
 }: {
   fileName: string
   edited: boolean
@@ -26,6 +28,7 @@ export function TitleBar({
   onToggleFocus: () => void
   onFullscreen: () => void
   onResetScene: () => void
+  onSettings: () => void
 }) {
   return (
     <header className="flex h-[28px] flex-none items-center justify-between bg-[var(--st-chrome)] px-[10px]">
@@ -47,6 +50,15 @@ export function TitleBar({
         </span>
       </span>
       <span className="flex flex-none items-center gap-[2px]">
+        <button
+          type="button"
+          aria-label="Open preferences"
+          title="Preferences (⌘,)"
+          onClick={onSettings}
+          className="st-headbtn h-[20px] w-[22px]"
+        >
+          <SvgIcon name="settings" size={12} />
+        </button>
         <button
           type="button"
           aria-label="Toggle focus mode"
@@ -221,6 +233,10 @@ export function Toolbar({
   onSnapshot,
   onBake,
   onSave,
+  onUndo,
+  onRedo,
+  canUndo,
+  canRedo,
   abCompare,
   onToggleAb,
   falseColor,
@@ -231,6 +247,9 @@ export function Toolbar({
   onPaint,
   onDuplicate,
   onDelete,
+  envOpen,
+  onToggleEnv,
+  onSettings,
   renderLabel,
 }: {
   liveRender: boolean
@@ -238,6 +257,10 @@ export function Toolbar({
   onSnapshot: () => void
   onBake: () => void
   onSave: () => void
+  onUndo: () => void
+  onRedo: () => void
+  canUndo: boolean
+  canRedo: boolean
   abCompare: boolean
   onToggleAb: () => void
   falseColor: boolean
@@ -248,6 +271,9 @@ export function Toolbar({
   onPaint: (mode: PaintMode) => void
   onDuplicate: () => void
   onDelete: () => void
+  envOpen: boolean
+  onToggleEnv: () => void
+  onSettings: () => void
   renderLabel: string
 }) {
   return (
@@ -259,6 +285,9 @@ export function Toolbar({
       <IconButton icon="save" label="Save setup" title="Save setup (⌘S)" onClick={onSave} />
       <IconButton icon="duplicate" label="Duplicate light" title="Duplicate light (⌘D)" onClick={onDuplicate} />
       <IconButton icon="trash" label="Delete light" title="Delete light (Del)" onClick={onDelete} />
+      <ToolbarDivider />
+      <IconButton icon="undo" label="Undo" title="Undo (⌘Z)" onClick={onUndo} disabled={!canUndo} />
+      <IconButton icon="redo" label="Redo" title="Redo (⇧⌘Z)" onClick={onRedo} disabled={!canRedo} />
       <ToolbarDivider />
       <TextButton icon="play" active={liveRender} onClick={onToggleLive} title={liveRender ? "Pause live render" : "Resume live render"}>
         Live render
@@ -285,6 +314,10 @@ export function Toolbar({
       <TextButton icon="paintshadow" active={paintMode === "shadow"} onClick={() => onPaint("shadow")} title="Paint shadow">
         Paint shadow
       </TextButton>
+      <ToolbarDivider />
+      <TextButton icon="env" active={envOpen} onClick={onToggleEnv} title="Toggle environment panel (E)">
+        Env
+      </TextButton>
       <span className="flex-1" />
       <span className="hidden flex-none items-center gap-[6px] whitespace-nowrap px-[4px] text-[11px] text-[var(--st-muted)] lg:flex">
         <span
@@ -300,6 +333,7 @@ export function Toolbar({
       <TextButton icon="save" onClick={onBake} title="Bake EXR">
         Bake EXR
       </TextButton>
+      <IconButton icon="settings" label="Preferences" title="Preferences (⌘,)" onClick={onSettings} />
     </div>
   )
 }
