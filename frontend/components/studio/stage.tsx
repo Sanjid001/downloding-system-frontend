@@ -1,14 +1,16 @@
 "use client"
 
 import {
+  DEFAULT_CAMERA_FRAMING,
   TONE_FILTER,
   clamp,
   clamp01,
+  framingScale,
   mixHex,
   roleLight,
   rgba,
 } from "./data"
-import type { CompositeLayers, Light, RenderSettings } from "./types"
+import type { CameraFraming, CompositeLayers, Light, RenderSettings } from "./types"
 
 export type StageLook = {
   lights: Light[]
@@ -415,6 +417,7 @@ export function RenderScene({
   abCompare = false,
   abPos = 50,
   stage = "render",
+  framing,
 }: {
   look: StageLook
   prefix: string
@@ -422,13 +425,23 @@ export function RenderScene({
   abCompare?: boolean
   abPos?: number
   stage?: "render" | "composite"
+  framing?: CameraFraming
 }) {
   const p = prefix
   const camera = view === "camera"
   const { settings, sampleProgress, falseColor, zoneSystem, layers } = look
   const brightness = Math.pow(2, settings.exposure).toFixed(3)
   const filterAfter = `${TONE_FILTER[settings.tone]} brightness(${brightness})`
-  const transform = camera ? "translate(-51 -12) scale(1.34)" : undefined
+  const frame = framing ?? DEFAULT_CAMERA_FRAMING
+  const frameScale = framingScale(frame)
+  // The camera view starts on its own 85 mm crop around the bottle; the render view starts at 1:1.
+  const baseScale = camera ? 1.34 : 1
+  const centerY = camera ? 203 : 260
+  const shiftX = -frame.panX * 1.4
+  const shiftY = -frame.panY * 4.6
+  const transform = `translate(${150 + shiftX} ${260 + shiftY}) rotate(${frame.roll}) scale(${(
+    baseScale * frameScale
+  ).toFixed(4)}) translate(-150 -${centerY})`
   const splitX = clamp(abPos, 0, 100) * 3
   const grain = layers.grain
     ? clamp01(settings.grain * (0.35 + (1 - sampleProgress) * 0.65) * 0.95 + (1 - sampleProgress) * 0.05)
@@ -487,8 +500,42 @@ export function RenderScene({
 
       {zoneSystem ? <ZoneWedge prefix={p} /> : null}
       {falseColor ? <FalseColorOverlay prefix={p} /> : null}
-      {camera ? <CameraOverlay prefix={p} /> : null}
+      {camera ? <CameraOverlay prefix={p} lens={frame.lens} /> : null}
+      {!camera && frame.guides ? <FrameOverlay lens={frame.lens} distance={frame.distance} /> : null}
     </svg>
+  )
+}
+
+function FrameOverlay({ lens, distance }: { lens: number; distance: number }) {
+  const label = `FRAME · ${lens} mm · ${distance} cm`
+  return (
+    <g pointerEvents="none">
+      <g stroke="#ffffff" strokeOpacity="0.2" strokeWidth="0.5">
+        <path d="M100 0v520M200 0v520M0 173h300M0 347h300" />
+      </g>
+      <g stroke="var(--st-accent)" strokeWidth="1.1" fill="none" strokeOpacity="0.9">
+        <path d="M24 46V24h22M276 46V24h-22M24 474v22h22M276 474v22h-22" />
+      </g>
+      <rect
+        x="24"
+        y="24"
+        width="252"
+        height="472"
+        fill="none"
+        stroke="var(--st-accent)"
+        strokeOpacity="0.4"
+        strokeWidth="0.6"
+        strokeDasharray="4 3"
+      />
+      <path d="M150 250v20M140 260h20" stroke="var(--st-accent)" strokeWidth="0.7" strokeOpacity="0.75" />
+      <g fontFamily="var(--font-inter), sans-serif">
+        <rect x="30" y="30" width={26 + label.length * 3.5} height="15" fill="#000000" opacity="0.55" />
+        <circle cx="38" cy="37.5" r="2.4" fill="var(--st-accent)" />
+        <text x="45" y="40.5" fontSize="7" fill="#f1f1f1">
+          {label}
+        </text>
+      </g>
+    </g>
   )
 }
 
@@ -564,7 +611,7 @@ function FalseColorOverlay({ prefix }: { prefix: string }) {
   )
 }
 
-function CameraOverlay({ prefix }: { prefix: string }) {
+function CameraOverlay({ prefix, lens }: { prefix: string; lens: number }) {
   return (
     <g pointerEvents="none">
       <g stroke="#ffffff" strokeOpacity="0.18" strokeWidth="0.6">
@@ -576,10 +623,10 @@ function CameraOverlay({ prefix }: { prefix: string }) {
       </g>
       <rect x="22" y="22" width="256" height="476" fill="none" stroke="#ffffff" strokeOpacity="0.12" strokeWidth="0.6" />
       <g fontFamily="var(--font-inter), sans-serif">
-        <rect x="28" y="30" width="84" height="16" fill="#000000" opacity="0.55" />
+        <rect x="28" y="30" width={66 + String(lens).length * 5} height="16" fill="#000000" opacity="0.55" />
         <circle cx="37" cy="38" r="3" fill="var(--st-accent)" />
         <text x="44" y="41" fontSize="7.5" fill="#f1f1f1">
-          CAM A · 85 mm
+          {`CAM A · ${lens} mm`}
         </text>
         <rect x="190" y="478" width="82" height="16" fill="#000000" opacity="0.55" />
         <text x="266" y="489" fontSize="7.5" fill="#cfcfcf" textAnchor="end">

@@ -87,6 +87,23 @@ export type RenderSettings = {
   caustics: boolean
 }
 
+export type CameraFraming = {
+  /** Focal length in millimetres. */
+  lens: number
+  /** Camera-to-subject distance in centimetres. Larger values widen the shot. */
+  distance: number
+  /** Horizontal pan across the frame, −100..100 (% of a full frame). */
+  panX: number
+  /** Vertical pan across the frame, −100..100 (% of a full frame). */
+  panY: number
+  /** Camera roll in degrees. */
+  roll: number
+  /** Draw rule-of-thirds and safe-frame guides over the render view. */
+  guides: boolean
+}
+
+export type FramingPresetId = "full" | "medium" | "close" | "macro"
+
 export type EditorSettings = {
   accent: AccentId
   density: Density

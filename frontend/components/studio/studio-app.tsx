@@ -14,9 +14,11 @@ import { Kbd, TextButton } from "./primitives"
 import { SvgIcon } from "./icons"
 import {
   ACCENTS,
+  DEFAULT_CAMERA_FRAMING,
   DEFAULT_EDITOR_SETTINGS,
   DEFAULT_LIGHTS,
   DEFAULT_RENDER_SETTINGS,
+  FRAMING_PRESETS,
   MOTION_DEFAULTS,
   PRESETS,
   SHORTCUTS,
@@ -27,9 +29,11 @@ import {
 } from "./data"
 import type { StageLook } from "./stage"
 import type {
+  CameraFraming,
   CollapsedSections,
   CompositeLayers,
   EditorSettings,
+  FramingPresetId,
   LeftTab,
   Light,
   LightKind,
@@ -100,6 +104,7 @@ export function StudioApp() {
   const [falseColor, setFalseColor] = useState(false)
   const [zoneSystem, setZoneSystem] = useState(false)
   const [zoom, setZoom] = useState(50)
+  const [framing, setFraming] = useState<CameraFraming>(DEFAULT_CAMERA_FRAMING)
 
   const [panels, setPanels] = useState<Record<PanelId, boolean>>(DEFAULT_PANELS)
   const [focusMode, setFocusMode] = useState(false)
@@ -180,8 +185,9 @@ export function StudioApp() {
   const edited = useMemo(
     () =>
       JSON.stringify(lights) !== JSON.stringify(DEFAULT_LIGHTS) ||
-      JSON.stringify(settings) !== JSON.stringify(DEFAULT_RENDER_SETTINGS),
-    [lights, settings],
+      JSON.stringify(settings) !== JSON.stringify(DEFAULT_RENDER_SETTINGS) ||
+      JSON.stringify(framing) !== JSON.stringify(DEFAULT_CAMERA_FRAMING),
+    [lights, settings, framing],
   )
 
   const sampleProgress = Math.min(1, samples / Math.max(1, settings.samples))
@@ -200,7 +206,7 @@ export function StudioApp() {
   }, [lights, selectedId])
 
   /* ── live render convergence ───────────────────────────── */
-  const sceneKey = useMemo(() => JSON.stringify([lights, settings]), [lights, settings])
+  const sceneKey = useMemo(() => JSON.stringify([lights, settings, framing]), [lights, settings, framing])
   const prevSceneKey = useRef(sceneKey)
   useEffect(() => {
     if (prevSceneKey.current === sceneKey) return
@@ -327,11 +333,32 @@ export function StudioApp() {
     flash(`Reset ${name} to ${kind} defaults`)
   }, [applyLights, beginChange, flash, selected.id, selected.kind, selected.name])
 
+  /* ── camera framing ────────────────────────────────────── */
+  const patchFraming = useCallback((patch: Partial<CameraFraming>) => {
+    setFraming((prev) => ({ ...prev, ...patch }))
+  }, [])
+
+  const resetFraming = useCallback(() => {
+    setFraming(DEFAULT_CAMERA_FRAMING)
+    flash("Camera framing reset")
+  }, [flash])
+
+  const applyFramingPreset = useCallback(
+    (id: FramingPresetId) => {
+      const preset = FRAMING_PRESETS.find((p) => p.id === id)
+      if (!preset) return
+      setFraming((prev) => ({ ...prev, ...preset.framing }))
+      flash(`${preset.label} framing · ${preset.framing.lens} mm at ${preset.framing.distance} cm`)
+    },
+    [flash],
+  )
+
   const resetScene = useCallback(() => {
     beginChange()
     applyLights(() => DEFAULT_LIGHTS.map((l) => ({ ...l })))
     setSelectedId("key")
     setSettings(DEFAULT_RENDER_SETTINGS)
+    setFraming(DEFAULT_CAMERA_FRAMING)
     setLayers({ backdrop: true, reflections: true, label: true, grain: true })
     setPaintMarks([])
     setPaintMode(null)
@@ -698,6 +725,9 @@ export function StudioApp() {
         { label: "A/B compare", checked: abCompare, action: toggleAb },
         { label: "False color", checked: falseColor, action: toggleFalseColor },
         { label: "Zone system", checked: zoneSystem, action: toggleZone },
+        { divider: true },
+        { label: "Frame guides", checked: framing.guides, action: () => patchFraming({ guides: !framing.guides }) },
+        { label: "Reset camera framing", action: resetFraming },
       ],
     },
     {
@@ -888,6 +918,10 @@ export function StudioApp() {
             onZoomCycle={cycleZoom}
             samples={samples}
             target={settings.samples}
+            framing={framing}
+            onFraming={patchFraming}
+            onResetFraming={resetFraming}
+            onFramingPreset={applyFramingPreset}
             onToggleLayer={toggleLayer}
             className="min-h-[190px]"
           />

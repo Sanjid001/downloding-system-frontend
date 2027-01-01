@@ -1,6 +1,8 @@
 import type {
   AccentId,
+  CameraFraming,
   EditorSettings,
+  FramingPresetId,
   GradientType,
   LeftTab,
   Light,
@@ -1178,6 +1180,60 @@ export const RENDER_RANGES: Record<"bounces" | "exposure" | "grain", RangeDef> =
   exposure: { label: "Exposure", min: -3, max: 3, step: 0.05, decimals: 2, defaultValue: 0 },
   grain: { label: "Film grain", min: 0, max: 1, step: 0.01, decimals: 2, defaultValue: 0.16 },
 }
+
+/* ── camera framing ───────────────────────────────────────── */
+
+export const DEFAULT_CAMERA_FRAMING: CameraFraming = {
+  lens: 50,
+  distance: 110,
+  panX: 0,
+  panY: 0,
+  roll: 0,
+  guides: true,
+}
+
+export const FRAMING_RANGES: Record<"lens" | "distance" | "panX" | "panY" | "roll", RangeDef> = {
+  lens: { label: "Lens", min: 24, max: 200, step: 1, decimals: 0, unit: " mm", defaultValue: 50 },
+  distance: { label: "Distance", min: 45, max: 180, step: 1, decimals: 0, unit: " cm", defaultValue: 110 },
+  panX: { label: "Pan X", min: -100, max: 100, step: 1, decimals: 0, unit: "%", defaultValue: 0 },
+  panY: { label: "Pan Y", min: -100, max: 100, step: 1, decimals: 0, unit: "%", defaultValue: 0 },
+  roll: { label: "Roll", min: -15, max: 15, step: 0.5, decimals: 1, unit: "°", defaultValue: 0 },
+}
+
+export const FRAMING_PRESETS: {
+  id: FramingPresetId
+  label: string
+  hint: string
+  framing: Pick<CameraFraming, "lens" | "distance" | "panX" | "panY" | "roll">
+}[] = [
+  {
+    id: "full",
+    label: "Full",
+    hint: "Whole bottle with headroom",
+    framing: { lens: 35, distance: 100, panX: 0, panY: 0, roll: 0 },
+  },
+  {
+    id: "medium",
+    label: "Medium",
+    hint: "Hero product framing",
+    framing: { lens: 50, distance: 110, panX: 0, panY: 0, roll: 0 },
+  },
+  {
+    id: "close",
+    label: "Close",
+    hint: "Label and body detail",
+    framing: { lens: 65, distance: 90, panX: 0, panY: 23, roll: 0 },
+  },
+  {
+    id: "macro",
+    label: "Macro",
+    hint: "Cap and shoulder",
+    framing: { lens: 70, distance: 72, panX: 0, panY: -93, roll: 0 },
+  },
+]
+
+/** Effective magnification of a framing relative to the default render view (1 = default). */
+export const framingScale = (framing: CameraFraming) => clamp((framing.lens / 50) * (110 / framing.distance), 0.4, 4)
 
 export const TONE_FILTER: Record<ToneMap, string> = {
   Filmic: "contrast(1.06) saturate(1.04)",

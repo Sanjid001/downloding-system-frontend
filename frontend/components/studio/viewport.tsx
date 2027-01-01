@@ -5,8 +5,9 @@ import { cn } from "@/lib/utils"
 import { TabStrip } from "./primitives"
 import { SvgIcon } from "./icons"
 import { clamp } from "./data"
+import { CameraFramingPanel } from "./camera-framing"
 import { Ai3dScene, BottleArt, DomeScene, RenderScene, type StageLook } from "./stage"
-import type { CompositeLayers, PaintMark, PaintMode, ViewTab, WorkspaceMode } from "./types"
+import type { CameraFraming, CompositeLayers, FramingPresetId, PaintMark, PaintMode, ViewTab, WorkspaceMode } from "./types"
 
 const VIEW_TABS: { id: ViewTab; label: string }[] = [
   { id: "render", label: "Render view" },
@@ -44,6 +45,10 @@ export function Viewport({
   onZoomCycle,
   samples,
   target,
+  framing,
+  onFraming,
+  onResetFraming,
+  onFramingPreset,
   onToggleLayer,
   className,
 }: {
@@ -63,6 +68,10 @@ export function Viewport({
   onZoomCycle: () => void
   samples: number
   target: number
+  framing: CameraFraming
+  onFraming: (patch: Partial<CameraFraming>) => void
+  onResetFraming: () => void
+  onFramingPreset: (id: FramingPresetId) => void
   onToggleLayer: (key: keyof CompositeLayers, value: boolean) => void
   className?: string
 }) {
@@ -78,7 +87,10 @@ export function Viewport({
   const useAb = abCompare && !isComposite && !showAi3d && !showFilmstrip && viewTab === "render"
   const canPaint = paintMode !== null && workspace === "lighting" && viewTab !== "dome"
   const zoomable = !showFilmstrip && !showAi3d && viewTab !== "dome"
+  const showFraming = zoomable
   const progress = target > 0 ? clamp(samples / target, 0, 1) : 0
+
+  const [framingOpen, setFramingOpen] = useState(true)
 
   /* AI storyboard playback */
   const [playing, setPlaying] = useState(true)
@@ -287,6 +299,7 @@ export function Viewport({
                   abCompare={useAb}
                   abPos={abPos}
                   stage={isComposite ? "composite" : "render"}
+                  framing={framing}
                 />
               </div>
             )}
@@ -396,6 +409,18 @@ export function Viewport({
           </div>
         ) : null}
 
+        {/* camera framing controls */}
+        {showFraming && framingOpen ? (
+          <CameraFramingPanel
+            framing={framing}
+            onFraming={onFraming}
+            onReset={onResetFraming}
+            onPreset={onFramingPreset}
+            onClose={() => setFramingOpen(false)}
+            className="absolute bottom-[10px] left-[10px] z-10"
+          />
+        ) : null}
+
         {/* camera-visible light guides hint */}
         {viewTab === "camera" && !showAi3d && !showFilmstrip ? (
           <span className="pointer-events-none absolute bottom-[10px] left-[10px] border border-[var(--st-ink)] bg-black/55 px-[7px] py-[2px] text-[10px] text-[var(--st-muted)]">
@@ -413,6 +438,20 @@ export function Viewport({
         >
           Fit {zoom}%
         </button>
+        {showFraming ? (
+          <button
+            type="button"
+            onClick={() => setFramingOpen((v) => !v)}
+            aria-expanded={framingOpen}
+            aria-controls="st-framing-panel"
+            title={framingOpen ? "Hide camera framing controls" : "Show camera framing controls"}
+            className="flex cursor-pointer items-center gap-[5px] whitespace-nowrap hover:text-white"
+            data-active={framingOpen ? "true" : undefined}
+          >
+            <SvgIcon name="camera" size={11} />
+            {framing.lens} mm
+          </button>
+        ) : null}
         <span className="hidden whitespace-nowrap sm:inline">{look.settings.resolution}</span>
         <span className="relative h-[5px] flex-1 bg-[var(--st-track)]">
           <span
