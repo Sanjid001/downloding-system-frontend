@@ -1,10 +1,5 @@
-"use client"
-
-import { NexusHubPage } from "@/components/nexus-hub-page"
+import { StudioApp } from "@/components/studio/studio-app"
 
 export default function Home() {
-  return (
-          <div className="theme-dashboard">
-        <NexusHubPage />
-      </div>  )
+  return <StudioApp />
 }

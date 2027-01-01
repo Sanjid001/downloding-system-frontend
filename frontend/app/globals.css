@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import '../styles/studio.css';
+@source not "../build_output";
 
 @custom-variant dark (&:is(.dark *));
 
