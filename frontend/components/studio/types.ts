@@ -100,6 +100,8 @@ export type CameraFraming = {
   roll: number
   /** Draw rule-of-thirds and safe-frame guides over the render view. */
   guides: boolean
+  /** Freeze lens, distance, pan and roll until unlocked. */
+  locked: boolean
 }
 
 export type FramingPresetId = "full" | "medium" | "close" | "macro"

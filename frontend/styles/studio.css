@@ -125,9 +125,25 @@
     cursor: pointer;
   }
 
-  .st-headbtn:hover {
+  .st-headbtn:hover:not(:disabled) {
     background: rgb(255 255 255 / 0.09);
     color: #ffffff;
+  }
+
+  .st-headbtn[data-active='true'] {
+    background: var(--st-accent);
+    color: var(--st-accent-ink);
+  }
+
+  .st-headbtn[data-active='true']:hover:not(:disabled) {
+    background: var(--st-accent);
+    color: var(--st-accent-ink);
+    filter: brightness(1.08);
+  }
+
+  .st-headbtn:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
 
   /* ── panels, headers, tabs ───────────────────────────────── */

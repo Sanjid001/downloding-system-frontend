@@ -41,6 +41,7 @@ export function CameraFramingPanel({
   )
   const panned = framing.panX !== 0 || framing.panY !== 0
   const rolled = framing.roll !== 0
+  const locked = framing.locked
 
   return (
     <div
@@ -64,8 +65,20 @@ export function CameraFramingPanel({
         <button
           type="button"
           className="st-headbtn flex-none"
+          aria-label={locked ? "Unlock camera framing" : "Lock camera framing"}
+          aria-pressed={locked}
+          title={locked ? "Unlock framing" : "Lock framing"}
+          data-active={locked ? "true" : undefined}
+          onClick={() => onFraming({ locked: !locked })}
+        >
+          <SvgIcon name={locked ? "lock" : "unlock"} size={11} />
+        </button>
+        <button
+          type="button"
+          className="st-headbtn flex-none"
           aria-label="Reset camera framing"
-          title="Reset framing"
+          title={locked ? "Framing is locked" : "Reset framing"}
+          disabled={locked}
           onClick={onReset}
         >
           <SvgIcon name="reset" size={11} />
@@ -87,8 +100,9 @@ export function CameraFramingPanel({
             <TextButton
               key={preset.id}
               active={activePreset?.id === preset.id}
+              disabled={locked}
               onClick={() => onPreset(preset.id)}
-              title={preset.hint}
+              title={locked ? "Framing is locked" : preset.hint}
               className="justify-center"
             >
               {preset.label}
@@ -100,6 +114,7 @@ export function CameraFramingPanel({
           <SliderRow
             def={FRAMING_RANGES.lens}
             value={framing.lens}
+            disabled={locked}
             onChange={(lens) => onFraming({ lens })}
             onEditStart={noop}
             resetValue={FRAMING_RANGES.lens.defaultValue}
@@ -107,6 +122,7 @@ export function CameraFramingPanel({
           <SliderRow
             def={FRAMING_RANGES.distance}
             value={framing.distance}
+            disabled={locked}
             onChange={(distance) => onFraming({ distance })}
             onEditStart={noop}
             resetValue={FRAMING_RANGES.distance.defaultValue}
@@ -114,6 +130,7 @@ export function CameraFramingPanel({
           <SliderRow
             def={FRAMING_RANGES.panX}
             value={framing.panX}
+            disabled={locked}
             onChange={(panX) => onFraming({ panX })}
             onEditStart={noop}
             resetValue={0}
@@ -121,6 +138,7 @@ export function CameraFramingPanel({
           <SliderRow
             def={FRAMING_RANGES.panY}
             value={framing.panY}
+            disabled={locked}
             onChange={(panY) => onFraming({ panY })}
             onEditStart={noop}
             resetValue={0}
@@ -128,6 +146,7 @@ export function CameraFramingPanel({
           <SliderRow
             def={FRAMING_RANGES.roll}
             value={framing.roll}
+            disabled={locked}
             onChange={(roll) => onFraming({ roll })}
             onEditStart={noop}
             resetValue={0}
@@ -143,6 +162,7 @@ export function CameraFramingPanel({
           onEditStart={noop}
         />
         <span className="ml-auto whitespace-nowrap text-[10px] text-[var(--st-faint)]">
+          {locked ? "Locked · " : ""}
           {lensClass(framing.lens)}
           {panned && !activePreset ? " · panned" : ""}
           {rolled ? ` · ${framing.roll > 0 ? "+" : ""}${framing.roll.toFixed(1)}°` : ""}

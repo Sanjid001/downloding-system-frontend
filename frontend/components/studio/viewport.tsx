@@ -448,8 +448,9 @@ export function Viewport({
             className="flex cursor-pointer items-center gap-[5px] whitespace-nowrap hover:text-white"
             data-active={framingOpen ? "true" : undefined}
           >
-            <SvgIcon name="camera" size={11} />
+            <SvgIcon name={framing.locked ? "lock" : "camera"} size={11} />
             {framing.lens} mm
+            {framing.locked ? " · locked" : ""}
           </button>
         ) : null}
         <span className="hidden whitespace-nowrap sm:inline">{look.settings.resolution}</span>

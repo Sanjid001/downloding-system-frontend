@@ -18,6 +18,7 @@ import {
   DEFAULT_EDITOR_SETTINGS,
   DEFAULT_LIGHTS,
   DEFAULT_RENDER_SETTINGS,
+  FRAMING_GEOMETRY_KEYS,
   FRAMING_PRESETS,
   MOTION_DEFAULTS,
   PRESETS,
@@ -25,6 +26,7 @@ import {
   applyLightMotion,
   clamp,
   createLight,
+  framingKey,
   resetLightToKind,
 } from "./data"
 import type { StageLook } from "./stage"
@@ -186,7 +188,7 @@ export function StudioApp() {
     () =>
       JSON.stringify(lights) !== JSON.stringify(DEFAULT_LIGHTS) ||
       JSON.stringify(settings) !== JSON.stringify(DEFAULT_RENDER_SETTINGS) ||
-      JSON.stringify(framing) !== JSON.stringify(DEFAULT_CAMERA_FRAMING),
+      framingKey(framing) !== framingKey(DEFAULT_CAMERA_FRAMING),
     [lights, settings, framing],
   )
 
@@ -206,7 +208,7 @@ export function StudioApp() {
   }, [lights, selectedId])
 
   /* ── live render convergence ───────────────────────────── */
-  const sceneKey = useMemo(() => JSON.stringify([lights, settings, framing]), [lights, settings, framing])
+  const sceneKey = useMemo(() => JSON.stringify([lights, settings, framingKey(framing)]), [lights, settings, framing])
   const prevSceneKey = useRef(sceneKey)
   useEffect(() => {
     if (prevSceneKey.current === sceneKey) return
@@ -335,22 +337,34 @@ export function StudioApp() {
 
   /* ── camera framing ────────────────────────────────────── */
   const patchFraming = useCallback((patch: Partial<CameraFraming>) => {
-    setFraming((prev) => ({ ...prev, ...patch }))
+    setFraming((prev) => {
+      const touchesGeometry = FRAMING_GEOMETRY_KEYS.some((key) => patch[key] !== undefined)
+      if (prev.locked && patch.locked !== false && touchesGeometry) return prev
+      return { ...prev, ...patch }
+    })
   }, [])
 
   const resetFraming = useCallback(() => {
+    if (framing.locked) {
+      flash("Camera framing is locked")
+      return
+    }
     setFraming(DEFAULT_CAMERA_FRAMING)
     flash("Camera framing reset")
-  }, [flash])
+  }, [flash, framing.locked])
 
   const applyFramingPreset = useCallback(
     (id: FramingPresetId) => {
+      if (framing.locked) {
+        flash("Camera framing is locked")
+        return
+      }
       const preset = FRAMING_PRESETS.find((p) => p.id === id)
       if (!preset) return
       setFraming((prev) => ({ ...prev, ...preset.framing }))
       flash(`${preset.label} framing · ${preset.framing.lens} mm at ${preset.framing.distance} cm`)
     },
-    [flash],
+    [flash, framing.locked],
   )
 
   const resetScene = useCallback(() => {
@@ -727,7 +741,8 @@ export function StudioApp() {
         { label: "Zone system", checked: zoneSystem, action: toggleZone },
         { divider: true },
         { label: "Frame guides", checked: framing.guides, action: () => patchFraming({ guides: !framing.guides }) },
-        { label: "Reset camera framing", action: resetFraming },
+        { label: "Lock camera framing", checked: framing.locked, action: () => patchFraming({ locked: !framing.locked }) },
+        { label: "Reset camera framing", action: resetFraming, disabled: framing.locked },
       ],
     },
     {

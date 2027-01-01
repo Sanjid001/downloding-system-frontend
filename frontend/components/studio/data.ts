@@ -1190,6 +1190,7 @@ export const DEFAULT_CAMERA_FRAMING: CameraFraming = {
   panY: 0,
   roll: 0,
   guides: true,
+  locked: false,
 }
 
 export const FRAMING_RANGES: Record<"lens" | "distance" | "panX" | "panY" | "roll", RangeDef> = {
@@ -1234,6 +1235,13 @@ export const FRAMING_PRESETS: {
 
 /** Effective magnification of a framing relative to the default render view (1 = default). */
 export const framingScale = (framing: CameraFraming) => clamp((framing.lens / 50) * (110 / framing.distance), 0.4, 4)
+
+/** Framing values that affect the image, excluding the lock flag. */
+export const FRAMING_GEOMETRY_KEYS = ["lens", "distance", "panX", "panY", "roll"] as const
+
+/** Stable key for framing changes that invalidate the render, ignoring the lock toggle. */
+export const framingKey = (framing: CameraFraming) =>
+  JSON.stringify([framing.lens, framing.distance, framing.panX, framing.panY, framing.roll, framing.guides])
 
 export const TONE_FILTER: Record<ToneMap, string> = {
   Filmic: "contrast(1.06) saturate(1.04)",
